@@ -1,0 +1,13 @@
+{
+  "key": "dividends-002611",
+  "url": "https://fundf10.eastmoney.com/fhsp_002611.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:48:09.238694+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/fhsp_002611.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "c3bc1d7787ec5de5d26a3b5d717c4fee84e7c973acf22d46e69555c46822331a",
+  "bytes": 44079,
+  "elapsed_seconds": 0.156
+}

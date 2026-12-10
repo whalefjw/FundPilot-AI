@@ -1,0 +1,13 @@
+{
+  "key": "quarter-pdf-001549",
+  "url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984033_1.pdf",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T08:03:18.652432+00:00",
+  "tls_verified": true,
+  "final_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984033_1.pdf",
+  "content_type": "application/pdf",
+  "sha256": "13fbb589bc729d7dc51626602aa64005abc9426144bcaedf268e9c00870074d3",
+  "bytes": 725965,
+  "elapsed_seconds": 0.235
+}

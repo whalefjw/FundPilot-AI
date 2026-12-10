@@ -103,6 +103,8 @@ def validate_candidate(request, candidate, dataset):
         fund = dataset.funds[fund_id]
         if fund["is_public_fund"] is not True:
             raise ValidationError(f"{fund_id}: not a public fund")
+        if fund["asset_class"] not in class_weights:
+            raise ValidationError("Research-only fund category needs an approved allocation policy")
         class_weights[fund["asset_class"]] += weight
     targets = request["illustrative_asset_class_targets"]
     for asset, target in targets.items():

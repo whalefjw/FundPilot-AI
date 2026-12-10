@@ -50,7 +50,7 @@ def disclosed_positions(profile):
             raise ValidationError("Unknown published security identifier")
         code = str(row["股票代码" if kind == "stock" else "债券代码"]).strip()
         code = re.sub(r"\.(IB|SH|SZ)$", "", code)
-        if not re.fullmatch(r"\d{6,8}", code):
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.\-]{0,15}", code):
             raise ValidationError("Published security code cannot be normalized safely")
         weight = float(row["占净值比例"]) / 100
         if not math.isfinite(weight) or weight < 0:

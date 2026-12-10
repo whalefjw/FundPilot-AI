@@ -6,11 +6,11 @@
 
 ## 当前可用功能
 
-版本 **0.4.1**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话。
+版本 **0.5.0**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话，主要交付为可离线打开的HTML报告。
 
-默认研究入口使用真实数据，不存在接口失败后切换模拟数据的路径。2026-12-10 已封存 13 只真实基金、90 个同花顺行业、沪深300基准、CPI/PMI/LPR、公开费用和持仓，以及中证官网月度估值资料。基金共有 954 个对齐观测，2023-01-03 至 2026-12-08；行业历史截至 2026-12-09。覆盖范围是这个小型基金池，尚非全市场选基。
+默认研究入口使用真实数据，不存在接口失败后切换模拟数据的路径。2026-12-10已取得30,751个公开基金/份额目录条目，将详细数据研究池扩展到50只，并封存90个同花顺行业、沪深300基准、宏观与公开披露。目录不是可买清单或全市场优选。基金有954个共同观测，2023-01-03至2026-12-08；行业历史截至2026-12-09。
 
-配置研究包括实际费用、经理披露、净值收益相关性、部分公开直接持仓重叠、行业强弱/趋势/宽度和申购限制。行业信号用于观察，尚未获准据此自动调整战略权重。ETF 完整穿透、日频行业估值/拥挤度和客户渠道交易成本仍有缺口，不能由模型编造。
+配置研究包括费用、经理、相关性、证券重叠、行业强弱/趋势/宽度和申购限制。本轮核实26只联接基金与21只目标ETF的关系，并继续追溯已披露股票和黄金合约。网页显示真实已识别比例与未知部分，提供配置/现金情景切换、收益/回撤图、基金筛选与并排比较。完整实时穿透、日频行业估值/拥挤度和客户渠道费用仍有缺口。
 
 ## 先试插件入口
 
@@ -20,7 +20,7 @@
 
 实际使用时换成本次客户的需求。CLI 可通过 `/skills` 选择该 Skill，或通过 `$` 菜单提及；桌面使用技能/插件选择器。没有注册名为 `/fundpilot` 的原生命令。缺少关键需求时入口会合并追问，不套用示例参数，也不要求客户手填 JSON。
 
-安装与完整步骤见 [插件教程](docs/codex-plugin-guide.md)，Controller 原理和验证见 [第四步教程](docs/step4-guide.md)。
+安装与完整步骤见[插件教程](docs/codex-plugin-guide.md)，本轮新功能见[第五步教程](docs/step5-guide.md)。直接查看[HTML计算预览](examples/outputs/step5-preview/report.html)。本轮脚本启动的Codex子进程持续出现路由发现超时，恢复任务已停在安全检查点；用户反馈独立终端正常，两种执行环境的差异尚未解决。新版完整研究与独立审核未完成，预览保留未审核状态。此前第四步的实际审核记录仍保留。
 
 ## 环境与运行
 
@@ -49,6 +49,9 @@ python scripts/collect_real_data.py --output data/real/new-snapshot
 
 | 文件 | 用途 |
 | --- | --- |
+| [第五步教程](docs/step5-guide.md) | 基金扩池、多层穿透、网页阅读与运行方式 |
+| [HTML计算预览](examples/outputs/step5-preview/report.html) | 真实数据、交互图表和目录；新版模型审核待网络恢复 |
+| [第五步验证](docs/step5-verification.md) | 实际独立审核、浏览器与测试证据 |
 | [第四步教程](docs/step4-guide.md) | 本次 Controller、真实数据、恢复和改进过程 |
 | [插件教程](docs/codex-plugin-guide.md) | 安装、按次输入需求、状态命令和七个 Skills |
 | [数据来源与缺口](docs/data-sources.md) | 用户 report 的结论、替代源、口径和更新要求 |
@@ -59,7 +62,7 @@ python scripts/collect_real_data.py --output data/real/new-snapshot
 | [开发计划](docs/development-plan.md) / [产品路线](docs/product-roadmap.md) | 已完成工作和后续验收条件 |
 | [计算方法](docs/calculation-methods.md) | 指标、资产约束、资金舍入和历史路径 |
 
-`src/fundpilot/` 为通用核心；`plugins/fundpilot/` 为插件、角色、提示词、Skills 和打包 runtime；`data/real/` 保存有 SHA256 的真实源文件；`evidence/step4/` 保存验证记录。`data/synthetic/`、第二/三步演示只保留作历史教学与数学测试；生产研究入口不会回退使用它们。
+`src/fundpilot/`为通用核心；`plugins/fundpilot/`为插件、角色、提示词、Skills及runtime；`config/fund-universe.json`配置数据研究池；`data/real/`保存真实来源与SHA256；`evidence/step4/`和`evidence/step5/`保存验证记录。Node/Playwright仅用于开发时浏览器检查，打开报告不需要Node、服务器或CDN。历史模拟数据只保留作教学和数学测试。
 
 ## 开发与提交
 

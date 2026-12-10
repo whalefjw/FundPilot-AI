@@ -1,0 +1,13 @@
+{
+  "key": "fees-001631",
+  "url": "https://fundf10.eastmoney.com/jjfl_001631.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:50:41.429928+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jjfl_001631.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "506b3f73b3cbae1319bbc5bd27e51a81f26bdec4567b5c1a1fbfc86d021f8fef",
+  "bytes": 45679,
+  "elapsed_seconds": 0.234
+}

@@ -1,0 +1,18 @@
+{
+  "key": "periodic-002611",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "002611",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:49:48.261916+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=002611&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "4b3d42f136eb90eb942b346a82c30b9792183e758155d7dbebf6ee34ee8f553b",
+  "bytes": 5746,
+  "elapsed_seconds": 0.031
+}

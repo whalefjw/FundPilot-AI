@@ -1,0 +1,50 @@
+// Browser verification only. Runtime reports have no npm dependency.
+const fs=require('fs');
+const path=require('path');
+const {pathToFileURL}=require('url');
+const {chromium}=require(path.resolve(process.argv[2]));
+const report=path.resolve(process.argv[3]),output=path.resolve(process.argv[4]);
+(async()=>{
+ fs.mkdirSync(output,{recursive:true});
+ const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+ const errors=[],requests=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())});
+ await page.goto(pathToFileURL(report).href);
+ await page.waitForFunction(()=>document.querySelectorAll('#fund-body tr').length>0);
+ const count=await page.locator('#fund-body tr').count();
+ if(!await page.locator('#history-chart .curve').count())throw Error('No historical chart');
+ await page.screenshot({path:path.join(output,'desktop.png')});
+ await page.getByRole('button',{name:'当前资金安排',exact:true}).click();
+ if(!(await page.locator('#allocation-body').innerText()).includes('客户现金'))throw Error('Conditional cash allocation absent');
+ await page.getByRole('button',{name:'距历史高点的跌幅',exact:true}).click();
+ await page.locator('#fund-search').fill('110020');
+ if(await page.locator('#fund-body tr').count()!==1)throw Error('Fund filter failed');
+ await page.locator('#fund-body input').check();
+ await page.locator('#fund-search').fill('000051');
+ await page.locator('#fund-body input').check();
+ if(await page.locator('#comparison th').count()!==3)throw Error('Two-fund comparison failed');
+ await page.locator('#fund-search').fill('');
+ await page.locator('#exposure-fund').selectOption('110020');
+ await page.locator('#exposure details summary').click();
+ const paths=await page.locator('#exposure-paths .path').count();
+ await page.locator('#directory summary').click();
+ await page.locator('#catalogue-search').fill('110020');
+ const catalogueMatches=await page.locator('#catalogue-body tr').count();
+ await page.locator('#rotation-mode').selectOption('relative');
+ await page.locator('#rotation-mode').selectOption('score');
+ const sectorScores=await page.locator('#sector-bars .numeric').allTextContents();
+ if(sectorScores.some(s=>Number(s)>100||Number(s)<0))throw Error('Sector score displayed outside 0-100');
+ await page.setViewportSize({width:390,height:844});
+ await page.getByRole('button',{name:'战略目标',exact:true}).click();
+ await page.locator('h1').scrollIntoViewIfNeeded();
+ await page.screenshot({path:path.join(output,'mobile.png')});
+ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
+ const result={report:path.basename(report),detailedFundRows:count,linkedPathRows:paths,catalogueSearchMatches:catalogueMatches,
+  desktopViewport:[1440,1000],mobileViewport:[390,844],mobileOverflow:overflow,consoleErrors:errors,externalRequests:requests,
+  allocationToggle:true,drawdownToggle:true,fundSearch:true,twoFundComparison:true,industryMetricToggle:true};
+ fs.writeFileSync(path.join(output,'browser-check.json'),JSON.stringify(result,null,2)+'\n');
+ await browser.close();console.log(JSON.stringify(result));
+ if(errors.length||overflow||requests.length)process.exit(2);
+})().catch(error=>{console.error(error);process.exit(2)});

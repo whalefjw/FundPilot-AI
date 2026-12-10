@@ -1,0 +1,20 @@
+{
+  "key": "target-stocks-510020-4ba9a49d636c",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "jjcc",
+    "code": "510020",
+    "rt": "0.6718387669174211",
+    "topline": "100",
+    "year": "2026",
+    "month": ""
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T08:03:39.507955+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=510020&rt=0.6718387669174211&topline=100&year=2026&month=",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "b7a42322632c31ecfe6f5416c1ee7ec7d5b8c2984fc1f6de4d7a232c8af48172",
+  "bytes": 26865,
+  "elapsed_seconds": 0.563
+}

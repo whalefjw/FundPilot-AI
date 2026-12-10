@@ -1,0 +1,17 @@
+{
+  "key": "industry-001717-c5e18c59fde0",
+  "url": "https://api.fund.eastmoney.com/f10/HYPZ/",
+  "parameters": {
+    "fundCode": "001717",
+    "year": "2026",
+    "callback": "jQuery183006997159478989867_1648016188499"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:56:50.635811+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/HYPZ/?fundCode=001717&year=2026&callback=jQuery183006997159478989867_1648016188499",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "60c94c52cc9d4091eb6f113bf71d15c13790bd0520771526d5196e280f4f8282",
+  "bytes": 6286,
+  "elapsed_seconds": 0.062
+}

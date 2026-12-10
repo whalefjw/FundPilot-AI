@@ -1,0 +1,20 @@
+{
+  "key": "target-stocks-159934-b5ab96a465ed",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "jjcc",
+    "code": "159934",
+    "rt": "0.8245986826044032",
+    "topline": "100",
+    "year": "2026",
+    "month": ""
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:51:40.606280+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159934&rt=0.8245986826044032&topline=100&year=2026&month=",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "2dafda7d9536acad9d9b10d3b46534ca21a2acb1c238fee96515991242065d52",
+  "bytes": 50,
+  "elapsed_seconds": 0.093
+}

@@ -1,0 +1,18 @@
+{
+  "key": "periodic-000248",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "000248",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:50:20.313709+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=000248&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "46bd7f875a47200959f88b2d710c65e4fc97aedb4a2f5f218f1c58554d876862",
+  "bytes": 6466,
+  "elapsed_seconds": 0.047
+}

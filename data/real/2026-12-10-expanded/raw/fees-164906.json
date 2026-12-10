@@ -1,0 +1,13 @@
+{
+  "key": "fees-164906",
+  "url": "https://fundf10.eastmoney.com/jjfl_164906.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:47:41.200053+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jjfl_164906.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "3d77845825fca51b5939e0f444b7acdd930bcaf60aceee9f1feac3f886e01cfb",
+  "bytes": 46641,
+  "elapsed_seconds": 0.094
+}

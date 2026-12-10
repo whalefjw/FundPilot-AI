@@ -1,0 +1,18 @@
+{
+  "key": "periodic-518800",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "518800",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:54:45.840281+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=518800&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "e87ecc3dc6f9670e248f4deb502c67bcb7fa665f608d79bc4cd402872700b3bb",
+  "bytes": 5366,
+  "elapsed_seconds": 0.047
+}

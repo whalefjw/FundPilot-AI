@@ -1,0 +1,13 @@
+{
+  "key": "official-csi300-factsheet",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300factsheet.pdf",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T06:08:44.034767+00:00",
+  "tls_verified": true,
+  "final_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300factsheet.pdf",
+  "content_type": "application/pdf",
+  "sha256": "18bd56ec3c61893409fb8e0d59bf5c5282e649b51244e6a0e59a00a3b9608e9e",
+  "bytes": 454679,
+  "elapsed_seconds": 1.985
+}

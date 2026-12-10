@@ -1,0 +1,17 @@
+{
+  "key": "industry-163406-aa1c3fdc9f38",
+  "url": "https://api.fund.eastmoney.com/f10/HYPZ/",
+  "parameters": {
+    "fundCode": "163406",
+    "year": "2026",
+    "callback": "jQuery183006997159478989867_1648016188499"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:55:30.450954+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/HYPZ/?fundCode=163406&year=2026&callback=jQuery183006997159478989867_1648016188499",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "7787debb60842f32219175ce5990dbf62917d31039cf842a118a9675e2d300b5",
+  "bytes": 7141,
+  "elapsed_seconds": 0.032
+}

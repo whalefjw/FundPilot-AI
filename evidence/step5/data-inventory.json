@@ -1,0 +1,44 @@
+{
+  "version": "0.5.0",
+  "snapshot": "data/real/2026-12-10-expanded",
+  "snapshot_seal_sha256": "059948ef28b16c81d091b748b21598864c4daff20fc222f594a091558e038be2",
+  "data_kind": "real",
+  "catalogue_entries": 30751,
+  "detailed_fund_data_count": 50,
+  "lookthrough_parent_funds": 26,
+  "lookthrough_target_funds": 21,
+  "lookthrough_nodes": 47,
+  "stock_and_bond_disclosures_are_partial": true,
+  "period": "2026-09-30 for current lookthrough nodes",
+  "aligned_observations": 954,
+  "fund_start": "2023-01-03",
+  "fund_end": "2026-12-08",
+  "sector_count": 90,
+  "sealed_files": 1434,
+  "unavailable_fields": {
+    "050013": [
+      {
+        "field": "hold-050013",
+        "status": "unavailable_not_assumed_zero",
+        "reason": "Public source returned no records"
+      },
+      {
+        "field": "industry-050013",
+        "status": "unavailable_not_assumed_zero",
+        "reason": "Length mismatch: Expected axis has 1 elements, new values have 17 elements"
+      }
+    ]
+  },
+  "source_visual_checks": [
+    {
+      "fund_id": "000961",
+      "pdf_page": 11,
+      "checked": "target ETF NAV ratio 90.23%"
+    },
+    {
+      "fund_id": "159937",
+      "pdf_page": 13,
+      "checked": "Au99.99 NAV ratio 100.00%"
+    }
+  ]
+}

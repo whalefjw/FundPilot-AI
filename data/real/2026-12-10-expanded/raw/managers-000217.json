@@ -1,0 +1,13 @@
+{
+  "key": "managers-000217",
+  "url": "https://fundf10.eastmoney.com/jjjl_000217.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:48:01.219944+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jjjl_000217.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "27b74a3f4a5df3637cbe95c5656afa049411751b2a0af9112debe758309d6b73",
+  "bytes": 64670,
+  "elapsed_seconds": 0.156
+}

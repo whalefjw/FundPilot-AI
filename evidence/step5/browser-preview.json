@@ -1,0 +1,23 @@
+{
+  "report": "report.html",
+  "detailedFundRows": 50,
+  "linkedPathRows": 11,
+  "catalogueSearchMatches": 1,
+  "desktopViewport": [
+    1440,
+    1000
+  ],
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "mobileOverflow": false,
+  "consoleErrors": [],
+  "externalRequests": [],
+  "allocationToggle": true,
+  "drawdownToggle": true,
+  "fundSearch": true,
+  "twoFundComparison": true,
+  "industryMetricToggle": true,
+  "delivery_scope": "Explicit calculations-only preview; new live model audit handled by a separate run"
+}

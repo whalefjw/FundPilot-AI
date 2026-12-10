@@ -8,6 +8,21 @@ sys.path.insert(0, str(ROOT / "src"))
 from fundpilot.real_data import collect
 from fundpilot.sources import SnapshotClient, dump_json
 from fundpilot.validation import ValidationError
+from fundpilot.validation import load_json
+from fundpilot.sources import js_json
+
+
+def collect_catalogue(root):
+    root = Path(root)
+    if (root / "sealed.json").exists():
+        raise ValidationError("Cannot update a sealed catalogue")
+    client = SnapshotClient(root / "raw")
+    rows = js_json(client.text("fund-catalogue", "https://fund.eastmoney.com/js/fundcode_search.js"), "r")
+    if len(rows) < 1000 or len({row[0] for row in rows}) != len(rows):
+        raise ValidationError("Public catalogue is incomplete or contains duplicate identities")
+    dump_json(root / "fund-catalogue.json", {"source_url": "https://fund.eastmoney.com/js/fundcode_search.js",
+        "scope": "source-platform catalogue entries including share classes; not all independently researched or verified purchasable",
+        "rows": [{"fund_id": r[0], "name": r[2], "source_type": r[3]} for r in rows]})
 
 
 def collect_supplements(root):
@@ -45,7 +60,13 @@ if __name__ == "__main__":
     parser.add_argument("--end", default=(today-timedelta(days=1)).isoformat())
     parser.add_argument("--funds-only", action="store_true")
     parser.add_argument("--sectors-only", action="store_true")
+    parser.add_argument("--universe", type=Path, default=ROOT / "config/fund-universe.json")
     args = parser.parse_args()
     if not args.funds_only and not args.sectors_only:
+        collect_catalogue(args.output)
         collect_supplements(args.output)
-    collect(args.output, args.start, args.end, funds_only=args.funds_only, sectors_only=args.sectors_only)
+        collect(args.output, args.start, args.end, funds_only=True, universe=load_json(args.universe)["funds"])
+        from collect_lookthrough import collect as collect_lookthrough
+        collect_lookthrough(args.output)
+    collect(args.output, args.start, args.end, funds_only=args.funds_only, sectors_only=args.sectors_only,
+            universe=load_json(args.universe)["funds"])

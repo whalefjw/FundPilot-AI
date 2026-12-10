@@ -5,7 +5,10 @@
 *.md text eol=lf
 *.yaml text eol=lf
 *.toml text eol=lf
+*.html text eol=lf
+*.cjs text eol=lf
 *.txt text eol=lf
 .gitattributes text eol=lf
 *.raw binary
 *.pdf binary
+data/real/**/lookthrough/reports/*.txt binary

@@ -1,0 +1,13 @@
+{
+  "key": "fees-000478",
+  "url": "https://fundf10.eastmoney.com/jjfl_000478.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:53:41.712131+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jjfl_000478.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "10dddc7bb6952188045366a49d28f8107b5c9e9fd512068216e8130f2ffd2e9e",
+  "bytes": 45856,
+  "elapsed_seconds": 0.203
+}

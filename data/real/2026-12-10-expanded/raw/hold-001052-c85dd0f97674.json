@@ -1,0 +1,20 @@
+{
+  "key": "hold-001052-c85dd0f97674",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "jjcc",
+    "code": "001052",
+    "rt": "0.4884482435496579",
+    "topline": "100",
+    "year": "2026",
+    "month": ""
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:49:09.282549+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=001052&rt=0.4884482435496579&topline=100&year=2026&month=",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "64ce31bb53183050b3f1f9bbfcacb71633137033adb6e8caf21235cf292b7a7e",
+  "bytes": 9564,
+  "elapsed_seconds": 0.141
+}

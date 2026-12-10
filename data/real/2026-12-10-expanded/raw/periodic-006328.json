@@ -1,0 +1,18 @@
+{
+  "key": "periodic-006328",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "006328",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T08:03:10.266475+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=006328&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "26f881df7624bfca7d0029fab2248394c616aa0dc09fd62f732f2a83679d2c64",
+  "bytes": 7246,
+  "elapsed_seconds": 0.062
+}

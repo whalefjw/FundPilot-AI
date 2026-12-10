@@ -1,0 +1,13 @@
+{
+  "key": "nav-001632",
+  "url": "https://fund.eastmoney.com/pingzhongdata/001632.js",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:50:53.536350+00:00",
+  "tls_verified": true,
+  "final_url": "https://fund.eastmoney.com/pingzhongdata/001632.js",
+  "content_type": "application/javascript",
+  "sha256": "2706d7fc5830225130bd348016d3803b46e98ffed24a0064a2d3c21d690d6418",
+  "bytes": 435835,
+  "elapsed_seconds": 0.079
+}

@@ -280,8 +280,12 @@ def run(folder, runner=None):
                         report_path = folder / "report.md"
                         with report_path.open("w", encoding="utf-8", newline="\n") as stream:
                             stream.write(render(evidence, load_json(research_path), review))
+                        from .html_report import render_html
+                        html_path = folder / "report.html"
+                        with html_path.open("w", encoding="utf-8", newline="\n") as stream:
+                            stream.write(render_html(evidence, load_json(research_path), review))
                         state["artifacts"] = {"evidence": str(evidence_path), "research": str(research_path),
-                                              "review": str(review_path), "report": str(report_path)}
+                                              "review": str(review_path), "report": str(report_path), "html": str(html_path)}
                         state["delivery_hashes"] = {key: sha256(path) for key, path in state["artifacts"].items()}
                         state["status"] = "AWAITING_HUMAN"
                         save(folder, state, "reviewed_candidate_frozen_for_human")

@@ -1,0 +1,3273 @@
+{
+  "as_of_date": "2026-09-30",
+  "nodes": {
+    "000051": {
+      "as_of_date": "2026-09-30",
+      "name": "华夏沪深300ETF联接A",
+      "securities": [
+        {
+          "security_id": "stock:688825",
+          "name": "长鑫科技",
+          "kind": "stock",
+          "nav_weight": 0.0008,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300308",
+          "name": "中际旭创",
+          "kind": "stock",
+          "nav_weight": 0.0004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300750",
+          "name": "宁德时代",
+          "kind": "stock",
+          "nav_weight": 0.0004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300502",
+          "name": "新易盛",
+          "kind": "stock",
+          "nav_weight": 0.0003,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000333",
+          "name": "美的集团",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601318",
+          "name": "中国平安",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002371",
+          "name": "北方华创",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002475",
+          "name": "立讯精密",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300059",
+          "name": "东方财富",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "510330",
+          "nav_weight": 0.9295,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830988414_1.pdf",
+        "announcement_id": "AN202610271830988414",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "华夏沪深300交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "110020": {
+      "as_of_date": "2026-09-30",
+      "name": "易方达沪深300ETF联接A",
+      "securities": [
+        {
+          "security_id": "stock:688825",
+          "name": "长鑫科技",
+          "kind": "stock",
+          "nav_weight": 0.0005,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300308",
+          "name": "中际旭创",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300750",
+          "name": "宁德时代",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601088",
+          "name": "中国神华",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300502",
+          "name": "新易盛",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601318",
+          "name": "中国平安",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000333",
+          "name": "美的集团",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601899",
+          "name": "紫金矿业",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "510310",
+          "nav_weight": 0.9258,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830959092_1.pdf",
+        "announcement_id": "AN202610271830959092",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "050025": {
+      "as_of_date": "2026-09-30",
+      "name": "博时标普500ETF联接A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "513500",
+          "nav_weight": 0.9235,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984284_1.pdf",
+        "announcement_id": "AN202610271830984284",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "博时标普500交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "161130": {
+      "as_of_date": "2026-09-30",
+      "name": "易方达纳斯达克100ETF联接(QDII-LOF)A(人民币)",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "159696",
+          "nav_weight": 0.9305,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610261830942921_1.pdf",
+        "announcement_id": "AN202610261830942921",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "易方达纳斯达克100交易型开放式指数证券投资基金联接基金(LOF)2026年第3季度报告"
+      }
+    },
+    "000216": {
+      "as_of_date": "2026-09-30",
+      "name": "华安黄金ETF联接A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "518880",
+          "nav_weight": 0.9253,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830988179_1.pdf",
+        "announcement_id": "AN202610271830988179",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "华安易富黄金交易型开放式证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "000217": {
+      "as_of_date": "2026-09-30",
+      "name": "华安黄金ETF联接C",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "518880",
+          "nav_weight": 0.9253,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830988179_1.pdf",
+        "announcement_id": "AN202610271830988179",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "华安易富黄金交易型开放式证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "000218": {
+      "as_of_date": "2026-09-30",
+      "name": "国泰黄金ETF联接A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "518800",
+          "nav_weight": 0.9347,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830985228_1.pdf",
+        "announcement_id": "AN202610271830985228",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "国泰黄金交易型开放式证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "000307": {
+      "as_of_date": "2026-09-30",
+      "name": "易方达黄金ETF联接A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "159934",
+          "nav_weight": 0.9159,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830959050_1.pdf",
+        "announcement_id": "AN202610271830959050",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "易方达黄金交易型开放式证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "159696": {
+      "as_of_date": "2026-09-30",
+      "name": "纳指ETF易方达",
+      "securities": [
+        {
+          "security_id": "stock:NVDA",
+          "name": "英伟达",
+          "kind": "stock",
+          "nav_weight": 0.07980000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AAPL",
+          "name": "苹果",
+          "kind": "stock",
+          "nav_weight": 0.0705,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:MSFT",
+          "name": "微软",
+          "kind": "stock",
+          "nav_weight": 0.0552,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:MU",
+          "name": "美光科技",
+          "kind": "stock",
+          "nav_weight": 0.0482,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AMD",
+          "name": "超威半导体",
+          "kind": "stock",
+          "nav_weight": 0.04,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AMZN",
+          "name": "亚马逊",
+          "kind": "stock",
+          "nav_weight": 0.039,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:META",
+          "name": "Meta Platforms Inc-A",
+          "kind": "stock",
+          "nav_weight": 0.0313,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:GOOGL",
+          "name": "谷歌-A",
+          "kind": "stock",
+          "nav_weight": 0.029300000000000003,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:GOOG",
+          "name": "谷歌-C",
+          "kind": "stock",
+          "nav_weight": 0.0273,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:TSLA",
+          "name": "特斯拉",
+          "kind": "stock",
+          "nav_weight": 0.027000000000000003,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:SPCX",
+          "name": "SpaceX",
+          "kind": "stock",
+          "nav_weight": 0.0259,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_159696.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "510310": {
+      "as_of_date": "2026-09-30",
+      "name": "沪深300ETF易方达",
+      "securities": [
+        {
+          "security_id": "stock:300308",
+          "name": "中际旭创",
+          "kind": "stock",
+          "nav_weight": 0.0359,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.031200000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300750",
+          "name": "宁德时代",
+          "kind": "stock",
+          "nav_weight": 0.0305,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601318",
+          "name": "中国平安",
+          "kind": "stock",
+          "nav_weight": 0.0226,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300502",
+          "name": "新易盛",
+          "kind": "stock",
+          "nav_weight": 0.021400000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.0203,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601899",
+          "name": "紫金矿业",
+          "kind": "stock",
+          "nav_weight": 0.0195,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603259",
+          "name": "药明康德",
+          "kind": "stock",
+          "nav_weight": 0.016399999999999998,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000333",
+          "name": "美的集团",
+          "kind": "stock",
+          "nav_weight": 0.0155,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600900",
+          "name": "长江电力",
+          "kind": "stock",
+          "nav_weight": 0.0139,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601868",
+          "name": "中国能建",
+          "kind": "stock",
+          "nav_weight": 0.0013,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_510310.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "510330": {
+      "as_of_date": "2026-09-30",
+      "name": "沪深300ETF华夏",
+      "securities": [
+        {
+          "security_id": "stock:300308",
+          "name": "中际旭创",
+          "kind": "stock",
+          "nav_weight": 0.0352,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.030699999999999998,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300750",
+          "name": "宁德时代",
+          "kind": "stock",
+          "nav_weight": 0.03,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601318",
+          "name": "中国平安",
+          "kind": "stock",
+          "nav_weight": 0.0222,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300502",
+          "name": "新易盛",
+          "kind": "stock",
+          "nav_weight": 0.0212,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.0199,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601899",
+          "name": "紫金矿业",
+          "kind": "stock",
+          "nav_weight": 0.0192,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603259",
+          "name": "药明康德",
+          "kind": "stock",
+          "nav_weight": 0.0161,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000333",
+          "name": "美的集团",
+          "kind": "stock",
+          "nav_weight": 0.0152,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600900",
+          "name": "长江电力",
+          "kind": "stock",
+          "nav_weight": 0.013600000000000001,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_510330.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "513500": {
+      "as_of_date": "2026-09-30",
+      "name": "标普500ETF博时",
+      "securities": [
+        {
+          "security_id": "stock:NVDA",
+          "name": "英伟达",
+          "kind": "stock",
+          "nav_weight": 0.0812,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AAPL",
+          "name": "苹果",
+          "kind": "stock",
+          "nav_weight": 0.07139999999999999,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:MSFT",
+          "name": "微软",
+          "kind": "stock",
+          "nav_weight": 0.0559,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AMZN",
+          "name": "亚马逊",
+          "kind": "stock",
+          "nav_weight": 0.0359,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:GOOGL",
+          "name": "谷歌-A",
+          "kind": "stock",
+          "nav_weight": 0.0297,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AVGO",
+          "name": "博通",
+          "kind": "stock",
+          "nav_weight": 0.0245,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:GOOG",
+          "name": "谷歌-C",
+          "kind": "stock",
+          "nav_weight": 0.023799999999999998,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:META",
+          "name": "Meta Platforms Inc-A",
+          "kind": "stock",
+          "nav_weight": 0.0235,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:MU",
+          "name": "美光科技",
+          "kind": "stock",
+          "nav_weight": 0.0177,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:TSLA",
+          "name": "特斯拉",
+          "kind": "stock",
+          "nav_weight": 0.0147,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AMD",
+          "name": "超威半导体",
+          "kind": "stock",
+          "nav_weight": 0.0147,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_513500.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "000961": {
+      "as_of_date": "2026-09-30",
+      "name": "天弘沪深300ETF联接A",
+      "securities": [
+        {
+          "security_id": "stock:688825",
+          "name": "长鑫科技",
+          "kind": "stock",
+          "nav_weight": 0.0014000000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300308",
+          "name": "中际旭创",
+          "kind": "stock",
+          "nav_weight": 0.001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300750",
+          "name": "宁德时代",
+          "kind": "stock",
+          "nav_weight": 0.0009,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.0008,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300502",
+          "name": "新易盛",
+          "kind": "stock",
+          "nav_weight": 0.0006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601318",
+          "name": "中国平安",
+          "kind": "stock",
+          "nav_weight": 0.0006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.0005,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601899",
+          "name": "紫金矿业",
+          "kind": "stock",
+          "nav_weight": 0.0005,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603259",
+          "name": "药明康德",
+          "kind": "stock",
+          "nav_weight": 0.0004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000333",
+          "name": "美的集团",
+          "kind": "stock",
+          "nav_weight": 0.0004,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "515330",
+          "nav_weight": 0.9023,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984041_1.pdf",
+        "announcement_id": "AN202610271830984041",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "天弘沪深300交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "270042": {
+      "as_of_date": "2026-09-30",
+      "name": "广发纳斯达克100ETF联接人民币(QDII)A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "159941",
+          "nav_weight": 0.9061,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830977495_1.pdf",
+        "announcement_id": "AN202610271830977495",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "广发纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)2026年第3季度报告"
+      }
+    },
+    "002610": {
+      "as_of_date": "2026-09-30",
+      "name": "博时黄金ETF联接A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "159937",
+          "nav_weight": 0.9106000000000001,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984461_1.pdf",
+        "announcement_id": "AN202610271830984461",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "博时黄金交易型开放式证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "002611": {
+      "as_of_date": "2026-09-30",
+      "name": "博时黄金ETF联接C",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "159937",
+          "nav_weight": 0.9106000000000001,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984461_1.pdf",
+        "announcement_id": "AN202610271830984461",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "博时黄金交易型开放式证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "001630": {
+      "as_of_date": "2026-09-30",
+      "name": "天弘中证计算机ETF联接C",
+      "securities": [
+        {
+          "security_id": "stock:002415",
+          "name": "海康威视",
+          "kind": "stock",
+          "nav_weight": 0.0036,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603019",
+          "name": "中科曙光",
+          "kind": "stock",
+          "nav_weight": 0.0036,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300857",
+          "name": "协创数据",
+          "kind": "stock",
+          "nav_weight": 0.0026,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301308",
+          "name": "江波龙",
+          "kind": "stock",
+          "nav_weight": 0.0023,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002230",
+          "name": "科大讯飞",
+          "kind": "stock",
+          "nav_weight": 0.0022,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000938",
+          "name": "紫光股份",
+          "kind": "stock",
+          "nav_weight": 0.0022,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000977",
+          "name": "浪潮信息",
+          "kind": "stock",
+          "nav_weight": 0.0021,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300033",
+          "name": "同花顺",
+          "kind": "stock",
+          "nav_weight": 0.0018,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300442",
+          "name": "润泽科技",
+          "kind": "stock",
+          "nav_weight": 0.0016,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688111",
+          "name": "金山办公",
+          "kind": "stock",
+          "nav_weight": 0.0015,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "159998",
+          "nav_weight": 0.9029,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984025_1.pdf",
+        "announcement_id": "AN202610271830984025",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "天弘中证计算机主题交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "001594": {
+      "as_of_date": "2026-09-30",
+      "name": "天弘中证银行ETF联接A",
+      "securities": [
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.0032,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601166",
+          "name": "兴业银行",
+          "kind": "stock",
+          "nav_weight": 0.0019,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601398",
+          "name": "工商银行",
+          "kind": "stock",
+          "nav_weight": 0.0017000000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601328",
+          "name": "交通银行",
+          "kind": "stock",
+          "nav_weight": 0.0013,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601288",
+          "name": "农业银行",
+          "kind": "stock",
+          "nav_weight": 0.0013,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600919",
+          "name": "江苏银行",
+          "kind": "stock",
+          "nav_weight": 0.0012,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002142",
+          "name": "宁波银行",
+          "kind": "stock",
+          "nav_weight": 0.0009,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000001",
+          "name": "平安银行",
+          "kind": "stock",
+          "nav_weight": 0.0009,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600000",
+          "name": "浦发银行",
+          "kind": "stock",
+          "nav_weight": 0.0008,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601229",
+          "name": "上海银行",
+          "kind": "stock",
+          "nav_weight": 0.0006,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "515290",
+          "nav_weight": 0.9278,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984027_1.pdf",
+        "announcement_id": "AN202610271830984027",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "天弘中证银行交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "001595": {
+      "as_of_date": "2026-09-30",
+      "name": "天弘中证银行ETF联接C",
+      "securities": [
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.0032,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601166",
+          "name": "兴业银行",
+          "kind": "stock",
+          "nav_weight": 0.0019,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601398",
+          "name": "工商银行",
+          "kind": "stock",
+          "nav_weight": 0.0017000000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601328",
+          "name": "交通银行",
+          "kind": "stock",
+          "nav_weight": 0.0013,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601288",
+          "name": "农业银行",
+          "kind": "stock",
+          "nav_weight": 0.0013,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600919",
+          "name": "江苏银行",
+          "kind": "stock",
+          "nav_weight": 0.0012,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002142",
+          "name": "宁波银行",
+          "kind": "stock",
+          "nav_weight": 0.0009,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000001",
+          "name": "平安银行",
+          "kind": "stock",
+          "nav_weight": 0.0009,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600000",
+          "name": "浦发银行",
+          "kind": "stock",
+          "nav_weight": 0.0008,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601229",
+          "name": "上海银行",
+          "kind": "stock",
+          "nav_weight": 0.0006,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "515290",
+          "nav_weight": 0.9278,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984027_1.pdf",
+        "announcement_id": "AN202610271830984027",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "天弘中证银行交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "001631": {
+      "as_of_date": "2026-09-30",
+      "name": "天弘中证食品饮料ETF联接A",
+      "securities": [
+        {
+          "security_id": "stock:600887",
+          "name": "伊利股份",
+          "kind": "stock",
+          "nav_weight": 0.0046,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.0042,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000858",
+          "name": "五粮液",
+          "kind": "stock",
+          "nav_weight": 0.0037,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600809",
+          "name": "山西汾酒",
+          "kind": "stock",
+          "nav_weight": 0.0022,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603288",
+          "name": "海天味业",
+          "kind": "stock",
+          "nav_weight": 0.0021,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000568",
+          "name": "泸州老窖",
+          "kind": "stock",
+          "nav_weight": 0.0021,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:605499",
+          "name": "东鹏饮料",
+          "kind": "stock",
+          "nav_weight": 0.0012,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000895",
+          "name": "双汇发展",
+          "kind": "stock",
+          "nav_weight": 0.001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600298",
+          "name": "安琪酵母",
+          "kind": "stock",
+          "nav_weight": 0.0009,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002304",
+          "name": "洋河股份",
+          "kind": "stock",
+          "nav_weight": 0.0009,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "159736",
+          "nav_weight": 0.907,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984024_1.pdf",
+        "announcement_id": "AN202610271830984024",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "天弘中证食品饮料交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "001632": {
+      "as_of_date": "2026-09-30",
+      "name": "天弘中证食品饮料ETF联接C",
+      "securities": [
+        {
+          "security_id": "stock:600887",
+          "name": "伊利股份",
+          "kind": "stock",
+          "nav_weight": 0.0046,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.0042,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000858",
+          "name": "五粮液",
+          "kind": "stock",
+          "nav_weight": 0.0037,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600809",
+          "name": "山西汾酒",
+          "kind": "stock",
+          "nav_weight": 0.0022,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603288",
+          "name": "海天味业",
+          "kind": "stock",
+          "nav_weight": 0.0021,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000568",
+          "name": "泸州老窖",
+          "kind": "stock",
+          "nav_weight": 0.0021,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:605499",
+          "name": "东鹏饮料",
+          "kind": "stock",
+          "nav_weight": 0.0012,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000895",
+          "name": "双汇发展",
+          "kind": "stock",
+          "nav_weight": 0.001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600298",
+          "name": "安琪酵母",
+          "kind": "stock",
+          "nav_weight": 0.0009,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002304",
+          "name": "洋河股份",
+          "kind": "stock",
+          "nav_weight": 0.0009,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "159736",
+          "nav_weight": 0.907,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984024_1.pdf",
+        "announcement_id": "AN202610271830984024",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "天弘中证食品饮料交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "000248": {
+      "as_of_date": "2026-09-30",
+      "name": "汇添富中证主要消费ETF联接A",
+      "securities": [
+        {
+          "security_id": "stock:600887",
+          "name": "伊利股份",
+          "kind": "stock",
+          "nav_weight": 0.0028000000000000004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002714",
+          "name": "牧原股份",
+          "kind": "stock",
+          "nav_weight": 0.0027,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.0025,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000858",
+          "name": "五粮液",
+          "kind": "stock",
+          "nav_weight": 0.0022,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300498",
+          "name": "温氏股份",
+          "kind": "stock",
+          "nav_weight": 0.0019,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600809",
+          "name": "山西汾酒",
+          "kind": "stock",
+          "nav_weight": 0.0014000000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603288",
+          "name": "海天味业",
+          "kind": "stock",
+          "nav_weight": 0.0013,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000568",
+          "name": "泸州老窖",
+          "kind": "stock",
+          "nav_weight": 0.0013,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002311",
+          "name": "海大集团",
+          "kind": "stock",
+          "nav_weight": 0.0008,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:605499",
+          "name": "东鹏饮料",
+          "kind": "stock",
+          "nav_weight": 0.0007000000000000001,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "159928",
+          "nav_weight": 0.9190999999999999,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830985625_1.pdf",
+        "announcement_id": "AN202610271830985625",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "汇添富中证主要消费交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "159736": {
+      "as_of_date": "2026-09-30",
+      "name": "食品饮料ETF天弘",
+      "securities": [
+        {
+          "security_id": "stock:600887",
+          "name": "伊利股份",
+          "kind": "stock",
+          "nav_weight": 0.10869999999999999,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.1007,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000858",
+          "name": "五粮液",
+          "kind": "stock",
+          "nav_weight": 0.0885,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600809",
+          "name": "山西汾酒",
+          "kind": "stock",
+          "nav_weight": 0.0519,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603288",
+          "name": "海天味业",
+          "kind": "stock",
+          "nav_weight": 0.0509,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000568",
+          "name": "泸州老窖",
+          "kind": "stock",
+          "nav_weight": 0.049,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:605499",
+          "name": "东鹏饮料",
+          "kind": "stock",
+          "nav_weight": 0.0279,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000895",
+          "name": "双汇发展",
+          "kind": "stock",
+          "nav_weight": 0.0226,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600298",
+          "name": "安琪酵母",
+          "kind": "stock",
+          "nav_weight": 0.021,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002304",
+          "name": "洋河股份",
+          "kind": "stock",
+          "nav_weight": 0.0207,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300999",
+          "name": "金龙鱼",
+          "kind": "stock",
+          "nav_weight": 0.0132,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000799",
+          "name": "酒鬼酒",
+          "kind": "stock",
+          "nav_weight": 0.0077,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600559",
+          "name": "老白干酒",
+          "kind": "stock",
+          "nav_weight": 0.0074,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000860",
+          "name": "顺鑫农业",
+          "kind": "stock",
+          "nav_weight": 0.005,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002570",
+          "name": "贝因美",
+          "kind": "stock",
+          "nav_weight": 0.0044,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600199",
+          "name": "金种子酒",
+          "kind": "stock",
+          "nav_weight": 0.0034000000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600197",
+          "name": "伊力特",
+          "kind": "stock",
+          "nav_weight": 0.0024,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001248",
+          "name": "华润新能源",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301666",
+          "name": "大普微",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688808",
+          "name": "联讯仪器",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301660",
+          "name": "粤芯半导体",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688820",
+          "name": "盛合晶微",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_159736.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "159928": {
+      "as_of_date": "2026-09-30",
+      "name": "消费ETF汇添富",
+      "securities": [
+        {
+          "security_id": "stock:600887",
+          "name": "伊利股份",
+          "kind": "stock",
+          "nav_weight": 0.1072,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002714",
+          "name": "牧原股份",
+          "kind": "stock",
+          "nav_weight": 0.10460000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.0993,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000858",
+          "name": "五粮液",
+          "kind": "stock",
+          "nav_weight": 0.0873,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300498",
+          "name": "温氏股份",
+          "kind": "stock",
+          "nav_weight": 0.0726,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600809",
+          "name": "山西汾酒",
+          "kind": "stock",
+          "nav_weight": 0.0509,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603288",
+          "name": "海天味业",
+          "kind": "stock",
+          "nav_weight": 0.0499,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000568",
+          "name": "泸州老窖",
+          "kind": "stock",
+          "nav_weight": 0.048,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002311",
+          "name": "海大集团",
+          "kind": "stock",
+          "nav_weight": 0.031200000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:605499",
+          "name": "东鹏饮料",
+          "kind": "stock",
+          "nav_weight": 0.0274,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000895",
+          "name": "双汇发展",
+          "kind": "stock",
+          "nav_weight": 0.0222,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600298",
+          "name": "安琪酵母",
+          "kind": "stock",
+          "nav_weight": 0.020499999999999997,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002304",
+          "name": "洋河股份",
+          "kind": "stock",
+          "nav_weight": 0.0203,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600600",
+          "name": "青岛啤酒",
+          "kind": "stock",
+          "nav_weight": 0.016,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600737",
+          "name": "中粮糖业",
+          "kind": "stock",
+          "nav_weight": 0.0141,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000729",
+          "name": "燕京啤酒",
+          "kind": "stock",
+          "nav_weight": 0.013999999999999999,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600873",
+          "name": "梅花生物",
+          "kind": "stock",
+          "nav_weight": 0.0132,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300999",
+          "name": "金龙鱼",
+          "kind": "stock",
+          "nav_weight": 0.013000000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603605",
+          "name": "珀莱雅",
+          "kind": "stock",
+          "nav_weight": 0.011699999999999999,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601118",
+          "name": "海南橡胶",
+          "kind": "stock",
+          "nav_weight": 0.0098,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002299",
+          "name": "圣农发展",
+          "kind": "stock",
+          "nav_weight": 0.0087,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300146",
+          "name": "汤臣倍健",
+          "kind": "stock",
+          "nav_weight": 0.0086,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600132",
+          "name": "重庆啤酒",
+          "kind": "stock",
+          "nav_weight": 0.0083,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600598",
+          "name": "北大荒",
+          "kind": "stock",
+          "nav_weight": 0.008100000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688363",
+          "name": "华熙生物",
+          "kind": "stock",
+          "nav_weight": 0.0076,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300957",
+          "name": "贝泰妮",
+          "kind": "stock",
+          "nav_weight": 0.0062,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301498",
+          "name": "乖宝宠物",
+          "kind": "stock",
+          "nav_weight": 0.0042,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002461",
+          "name": "珠江啤酒",
+          "kind": "stock",
+          "nav_weight": 0.0034000000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688825",
+          "name": "长鑫科技",
+          "kind": "stock",
+          "nav_weight": 0.0008,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001246",
+          "name": "力勤资源",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301666",
+          "name": "大普微",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688820",
+          "name": "盛合晶微",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688836",
+          "name": "宇树科技",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_159928.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "159934": {
+      "as_of_date": "2026-09-30",
+      "name": "黄金ETF易方达",
+      "securities": [
+        {
+          "security_id": "gold:SGE:AU9999",
+          "name": "上海黄金交易所 Au99.99 现货合约",
+          "kind": "gold",
+          "nav_weight": 0.9998
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610261830942926_1.pdf",
+        "announcement_id": "AN202610261830942926",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "易方达黄金交易型开放式证券投资基金2026年第3季度报告"
+      }
+    },
+    "159937": {
+      "as_of_date": "2026-09-30",
+      "name": "黄金ETF博时",
+      "securities": [
+        {
+          "security_id": "gold:SGE:AU9999",
+          "name": "上海黄金交易所 Au99.99 现货合约",
+          "kind": "gold",
+          "nav_weight": 1.0
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610261830930699_1.pdf",
+        "announcement_id": "AN202610261830930699",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "博时黄金交易型开放式证券投资基金2026年第3季度报告"
+      }
+    },
+    "159941": {
+      "as_of_date": "2026-09-30",
+      "name": "纳指ETF广发",
+      "securities": [
+        {
+          "security_id": "stock:NVDA",
+          "name": "英伟达",
+          "kind": "stock",
+          "nav_weight": 0.076,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AAPL",
+          "name": "苹果",
+          "kind": "stock",
+          "nav_weight": 0.06709999999999999,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:MSFT",
+          "name": "微软",
+          "kind": "stock",
+          "nav_weight": 0.0526,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:MU",
+          "name": "美光科技",
+          "kind": "stock",
+          "nav_weight": 0.04650000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AMD",
+          "name": "超威半导体",
+          "kind": "stock",
+          "nav_weight": 0.0385,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:AMZN",
+          "name": "亚马逊",
+          "kind": "stock",
+          "nav_weight": 0.0371,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:META",
+          "name": "Meta Platforms Inc-A",
+          "kind": "stock",
+          "nav_weight": 0.0302,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:GOOGL",
+          "name": "谷歌-A",
+          "kind": "stock",
+          "nav_weight": 0.0279,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:GOOG",
+          "name": "谷歌-C",
+          "kind": "stock",
+          "nav_weight": 0.026000000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:TSLA",
+          "name": "特斯拉",
+          "kind": "stock",
+          "nav_weight": 0.025699999999999997,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:INTC",
+          "name": "英特尔",
+          "kind": "stock",
+          "nav_weight": 0.0241,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_159941.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "159998": {
+      "as_of_date": "2026-09-30",
+      "name": "计算机ETF天弘",
+      "securities": [
+        {
+          "security_id": "stock:002415",
+          "name": "海康威视",
+          "kind": "stock",
+          "nav_weight": 0.0781,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603019",
+          "name": "中科曙光",
+          "kind": "stock",
+          "nav_weight": 0.077,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300857",
+          "name": "协创数据",
+          "kind": "stock",
+          "nav_weight": 0.0564,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301308",
+          "name": "江波龙",
+          "kind": "stock",
+          "nav_weight": 0.050499999999999996,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000938",
+          "name": "紫光股份",
+          "kind": "stock",
+          "nav_weight": 0.0471,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002230",
+          "name": "科大讯飞",
+          "kind": "stock",
+          "nav_weight": 0.0471,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000977",
+          "name": "浪潮信息",
+          "kind": "stock",
+          "nav_weight": 0.0446,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300033",
+          "name": "同花顺",
+          "kind": "stock",
+          "nav_weight": 0.039,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300442",
+          "name": "润泽科技",
+          "kind": "stock",
+          "nav_weight": 0.0347,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688111",
+          "name": "金山办公",
+          "kind": "stock",
+          "nav_weight": 0.0337,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688825",
+          "name": "长鑫科技",
+          "kind": "stock",
+          "nav_weight": 0.006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688801",
+          "name": "燧原科技",
+          "kind": "stock",
+          "nav_weight": 0.0006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001248",
+          "name": "华润新能源",
+          "kind": "stock",
+          "nav_weight": 0.0003,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301666",
+          "name": "大普微",
+          "kind": "stock",
+          "nav_weight": 0.0003,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688808",
+          "name": "联讯仪器",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_159998.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "515290": {
+      "as_of_date": "2026-09-30",
+      "name": "银行ETF天弘",
+      "securities": [
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.15130000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601166",
+          "name": "兴业银行",
+          "kind": "stock",
+          "nav_weight": 0.0933,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601398",
+          "name": "工商银行",
+          "kind": "stock",
+          "nav_weight": 0.0818,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601328",
+          "name": "交通银行",
+          "kind": "stock",
+          "nav_weight": 0.0632,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601288",
+          "name": "农业银行",
+          "kind": "stock",
+          "nav_weight": 0.061200000000000004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600919",
+          "name": "江苏银行",
+          "kind": "stock",
+          "nav_weight": 0.0555,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600000",
+          "name": "浦发银行",
+          "kind": "stock",
+          "nav_weight": 0.038599999999999995,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002142",
+          "name": "宁波银行",
+          "kind": "stock",
+          "nav_weight": 0.035699999999999996,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000001",
+          "name": "平安银行",
+          "kind": "stock",
+          "nav_weight": 0.034300000000000004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601229",
+          "name": "上海银行",
+          "kind": "stock",
+          "nav_weight": 0.0296,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001248",
+          "name": "华润新能源",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301666",
+          "name": "大普微",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301660",
+          "name": "粤芯半导体",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001399",
+          "name": "惠科股份",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001246",
+          "name": "力勤资源",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_515290.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "515330": {
+      "as_of_date": "2026-09-30",
+      "name": "沪深300ETF天弘",
+      "securities": [
+        {
+          "security_id": "stock:300308",
+          "name": "中际旭创",
+          "kind": "stock",
+          "nav_weight": 0.036000000000000004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.031400000000000004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300750",
+          "name": "宁德时代",
+          "kind": "stock",
+          "nav_weight": 0.030699999999999998,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601318",
+          "name": "中国平安",
+          "kind": "stock",
+          "nav_weight": 0.0227,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300502",
+          "name": "新易盛",
+          "kind": "stock",
+          "nav_weight": 0.0217,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.0204,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601899",
+          "name": "紫金矿业",
+          "kind": "stock",
+          "nav_weight": 0.0196,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603259",
+          "name": "药明康德",
+          "kind": "stock",
+          "nav_weight": 0.0165,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:000333",
+          "name": "美的集团",
+          "kind": "stock",
+          "nav_weight": 0.015600000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600900",
+          "name": "长江电力",
+          "kind": "stock",
+          "nav_weight": 0.0139,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688825",
+          "name": "长鑫科技",
+          "kind": "stock",
+          "nav_weight": 0.0013,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688801",
+          "name": "燧原科技",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001248",
+          "name": "华润新能源",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301666",
+          "name": "大普微",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688808",
+          "name": "联讯仪器",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_515330.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "518800": {
+      "as_of_date": "2026-09-30",
+      "name": "黄金ETF国泰",
+      "securities": [
+        {
+          "security_id": "gold:SGE:AU9999",
+          "name": "上海黄金交易所 Au99.99 现货合约",
+          "kind": "gold",
+          "nav_weight": 0.9995
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610261830936598_1.pdf",
+        "announcement_id": "AN202610261830936598",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "国泰黄金交易型开放式证券投资基金2026年第3季度报告"
+      }
+    },
+    "518880": {
+      "as_of_date": "2026-09-30",
+      "name": "黄金ETF华安",
+      "securities": [
+        {
+          "security_id": "gold:SGE:AU9999",
+          "name": "上海黄金交易所 Au99.99 现货合约",
+          "kind": "gold",
+          "nav_weight": 0.9979
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610261830936726_1.pdf",
+        "announcement_id": "AN202610261830936726",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "华安易富黄金交易型开放式证券投资基金2026年第3季度报告"
+      }
+    },
+    "000071": {
+      "as_of_date": "2026-09-30",
+      "name": "华夏恒生ETF联接A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "159920",
+          "nav_weight": 0.9161,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830988408_1.pdf",
+        "announcement_id": "AN202610271830988408",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "恒生交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "006327": {
+      "as_of_date": "2026-09-30",
+      "name": "易方达中证海外互联网50ETF联接(QDII)A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "513050",
+          "nav_weight": 0.9367,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830958662_1.pdf",
+        "announcement_id": "AN202610271830958662",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "易方达中证海外中国互联网50交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "006328": {
+      "as_of_date": "2026-09-30",
+      "name": "易方达中证海外互联网50ETF联接(QDII)C",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "513050",
+          "nav_weight": 0.9367,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830958662_1.pdf",
+        "announcement_id": "AN202610271830958662",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "易方达中证海外中国互联网50交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "001052": {
+      "as_of_date": "2026-09-30",
+      "name": "华夏中证500ETF联接A",
+      "securities": [
+        {
+          "security_id": "stock:920162",
+          "name": "莫森泰克",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:920157",
+          "name": "宇特光电",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "512500",
+          "nav_weight": 0.9039,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830988556_1.pdf",
+        "announcement_id": "AN202610271830988556",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "华夏中证500交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "001549": {
+      "as_of_date": "2026-09-30",
+      "name": "天弘上证50ETF联接C",
+      "securities": [
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.0034999999999999996,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601318",
+          "name": "中国平安",
+          "kind": "stock",
+          "nav_weight": 0.0026,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.0023,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601899",
+          "name": "紫金矿业",
+          "kind": "stock",
+          "nav_weight": 0.0023,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603259",
+          "name": "药明康德",
+          "kind": "stock",
+          "nav_weight": 0.0019,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600900",
+          "name": "长江电力",
+          "kind": "stock",
+          "nav_weight": 0.0016,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688256",
+          "name": "寒武纪",
+          "kind": "stock",
+          "nav_weight": 0.0015,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601166",
+          "name": "兴业银行",
+          "kind": "stock",
+          "nav_weight": 0.0014000000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601398",
+          "name": "工商银行",
+          "kind": "stock",
+          "nav_weight": 0.0012,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600030",
+          "name": "中信证券",
+          "kind": "stock",
+          "nav_weight": 0.0012,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "530000",
+          "nav_weight": 0.902,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984033_1.pdf",
+        "announcement_id": "AN202610271830984033",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "天弘上证50交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "001593": {
+      "as_of_date": "2026-09-30",
+      "name": "天弘创业板ETF联接C",
+      "securities": [
+        {
+          "security_id": "stock:300308",
+          "name": "中际旭创",
+          "kind": "stock",
+          "nav_weight": 0.0017000000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300750",
+          "name": "宁德时代",
+          "kind": "stock",
+          "nav_weight": 0.0017000000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300502",
+          "name": "新易盛",
+          "kind": "stock",
+          "nav_weight": 0.0012,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300059",
+          "name": "东方财富",
+          "kind": "stock",
+          "nav_weight": 0.0005,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300408",
+          "name": "三环集团",
+          "kind": "stock",
+          "nav_weight": 0.0004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300394",
+          "name": "天孚通信",
+          "kind": "stock",
+          "nav_weight": 0.0003,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300274",
+          "name": "阳光电源",
+          "kind": "stock",
+          "nav_weight": 0.0003,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301308",
+          "name": "江波龙",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300476",
+          "name": "胜宏科技",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300124",
+          "name": "汇川技术",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [
+        {
+          "fund_id": "159977",
+          "nav_weight": 0.9340999999999999,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984028_1.pdf",
+        "announcement_id": "AN202610271830984028",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "天弘创业板交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "050013": {
+      "as_of_date": "2026-09-30",
+      "name": "博时上证超大盘ETF联接A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "510020",
+          "nav_weight": 0.9481999999999999,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984369_1.pdf",
+        "announcement_id": "AN202610271830984369",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "博时上证超级大盘交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      }
+    },
+    "159920": {
+      "as_of_date": "2026-09-30",
+      "name": "恒生ETF华夏",
+      "securities": [
+        {
+          "security_id": "stock:00005",
+          "name": "汇丰控股",
+          "kind": "stock",
+          "nav_weight": 0.07440000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:00700",
+          "name": "腾讯控股",
+          "kind": "stock",
+          "nav_weight": 0.0739,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:09988",
+          "name": "阿里巴巴-W",
+          "kind": "stock",
+          "nav_weight": 0.0731,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:00939",
+          "name": "建设银行",
+          "kind": "stock",
+          "nav_weight": 0.0525,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:01299",
+          "name": "友邦保险",
+          "kind": "stock",
+          "nav_weight": 0.0424,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:01398",
+          "name": "工商银行",
+          "kind": "stock",
+          "nav_weight": 0.0354,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:00941",
+          "name": "中国移动",
+          "kind": "stock",
+          "nav_weight": 0.0276,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:00388",
+          "name": "香港交易所",
+          "kind": "stock",
+          "nav_weight": 0.026000000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:01810",
+          "name": "小米集团-W",
+          "kind": "stock",
+          "nav_weight": 0.0253,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:03988",
+          "name": "中国银行",
+          "kind": "stock",
+          "nav_weight": 0.0241,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_159920.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "159977": {
+      "as_of_date": "2026-09-30",
+      "name": "创业板ETF天弘",
+      "securities": [
+        {
+          "security_id": "stock:300750",
+          "name": "宁德时代",
+          "kind": "stock",
+          "nav_weight": 0.1393,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300308",
+          "name": "中际旭创",
+          "kind": "stock",
+          "nav_weight": 0.12789999999999999,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300502",
+          "name": "新易盛",
+          "kind": "stock",
+          "nav_weight": 0.08839999999999999,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300059",
+          "name": "东方财富",
+          "kind": "stock",
+          "nav_weight": 0.0418,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300394",
+          "name": "天孚通信",
+          "kind": "stock",
+          "nav_weight": 0.0298,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300408",
+          "name": "三环集团",
+          "kind": "stock",
+          "nav_weight": 0.026699999999999998,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300476",
+          "name": "胜宏科技",
+          "kind": "stock",
+          "nav_weight": 0.0236,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300274",
+          "name": "阳光电源",
+          "kind": "stock",
+          "nav_weight": 0.0223,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300604",
+          "name": "长川科技",
+          "kind": "stock",
+          "nav_weight": 0.02,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300124",
+          "name": "汇川技术",
+          "kind": "stock",
+          "nav_weight": 0.0191,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001248",
+          "name": "华润新能源",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301666",
+          "name": "大普微",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:301660",
+          "name": "粤芯半导体",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001399",
+          "name": "惠科股份",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:001246",
+          "name": "力勤资源",
+          "kind": "stock",
+          "nav_weight": 0.0,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_159977.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "510020": {
+      "as_of_date": "2026-09-30",
+      "name": "超大盘ETF博时",
+      "securities": [
+        {
+          "security_id": "stock:603259",
+          "name": "药明康德",
+          "kind": "stock",
+          "nav_weight": 0.085,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600150",
+          "name": "中国船舶",
+          "kind": "stock",
+          "nav_weight": 0.0547,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601398",
+          "name": "工商银行",
+          "kind": "stock",
+          "nav_weight": 0.0538,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.052300000000000006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601899",
+          "name": "紫金矿业",
+          "kind": "stock",
+          "nav_weight": 0.0518,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601288",
+          "name": "农业银行",
+          "kind": "stock",
+          "nav_weight": 0.051699999999999996,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600900",
+          "name": "长江电力",
+          "kind": "stock",
+          "nav_weight": 0.0506,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600030",
+          "name": "中信证券",
+          "kind": "stock",
+          "nav_weight": 0.0504,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601318",
+          "name": "中国平安",
+          "kind": "stock",
+          "nav_weight": 0.050300000000000004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600276",
+          "name": "恒瑞医药",
+          "kind": "stock",
+          "nav_weight": 0.0501,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688801",
+          "name": "燧原科技",
+          "kind": "stock",
+          "nav_weight": 0.0006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688808",
+          "name": "联讯仪器",
+          "kind": "stock",
+          "nav_weight": 0.0006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688820",
+          "name": "盛合晶微",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688828",
+          "name": "国仪公司",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688635",
+          "name": "长进光子",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_510020.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "512500": {
+      "as_of_date": "2026-09-30",
+      "name": "中证500ETF华夏",
+      "securities": [
+        {
+          "security_id": "stock:688498",
+          "name": "源杰科技",
+          "kind": "stock",
+          "nav_weight": 0.0165,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300604",
+          "name": "长川科技",
+          "kind": "stock",
+          "nav_weight": 0.0109,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688347",
+          "name": "华虹宏力",
+          "kind": "stock",
+          "nav_weight": 0.009000000000000001,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:300857",
+          "name": "协创数据",
+          "kind": "stock",
+          "nav_weight": 0.0088,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688361",
+          "name": "中科飞测",
+          "kind": "stock",
+          "nav_weight": 0.0088,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002281",
+          "name": "光迅科技",
+          "kind": "stock",
+          "nav_weight": 0.008199999999999999,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002436",
+          "name": "兴森科技",
+          "kind": "stock",
+          "nav_weight": 0.0072,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688120",
+          "name": "华海清科",
+          "kind": "stock",
+          "nav_weight": 0.0070999999999999995,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:002008",
+          "name": "大族激光",
+          "kind": "stock",
+          "nav_weight": 0.0068000000000000005,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600988",
+          "name": "赤峰黄金",
+          "kind": "stock",
+          "nav_weight": 0.0068000000000000005,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_512500.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "513050": {
+      "as_of_date": "2026-09-30",
+      "name": "中概互联网ETF易方达",
+      "securities": [
+        {
+          "security_id": "stock:00700",
+          "name": "腾讯控股",
+          "kind": "stock",
+          "nav_weight": 0.3118,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:09988",
+          "name": "阿里巴巴-W",
+          "kind": "stock",
+          "nav_weight": 0.272,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:PDD",
+          "name": "拼多多",
+          "kind": "stock",
+          "nav_weight": 0.0692,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:01810",
+          "name": "小米集团-W",
+          "kind": "stock",
+          "nav_weight": 0.0599,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:03690",
+          "name": "美团-W",
+          "kind": "stock",
+          "nav_weight": 0.0582,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:09999",
+          "name": "网易",
+          "kind": "stock",
+          "nav_weight": 0.0483,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:09618",
+          "name": "京东集团-SW",
+          "kind": "stock",
+          "nav_weight": 0.0339,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:09961",
+          "name": "携程集团-S",
+          "kind": "stock",
+          "nav_weight": 0.026099999999999998,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:09888",
+          "name": "百度集团-W",
+          "kind": "stock",
+          "nav_weight": 0.024399999999999998,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:02423",
+          "name": "贝壳-W",
+          "kind": "stock",
+          "nav_weight": 0.0123,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_513050.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "530000": {
+      "as_of_date": "2026-09-30",
+      "name": "上证50ETF天弘",
+      "securities": [
+        {
+          "security_id": "stock:600519",
+          "name": "贵州茅台",
+          "kind": "stock",
+          "nav_weight": 0.0833,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601318",
+          "name": "中国平安",
+          "kind": "stock",
+          "nav_weight": 0.0601,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600036",
+          "name": "招商银行",
+          "kind": "stock",
+          "nav_weight": 0.054000000000000006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601899",
+          "name": "紫金矿业",
+          "kind": "stock",
+          "nav_weight": 0.0519,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603259",
+          "name": "药明康德",
+          "kind": "stock",
+          "nav_weight": 0.0438,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600900",
+          "name": "长江电力",
+          "kind": "stock",
+          "nav_weight": 0.0369,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688256",
+          "name": "寒武纪",
+          "kind": "stock",
+          "nav_weight": 0.0335,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601166",
+          "name": "兴业银行",
+          "kind": "stock",
+          "nav_weight": 0.0323,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601398",
+          "name": "工商银行",
+          "kind": "stock",
+          "nav_weight": 0.028300000000000002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600030",
+          "name": "中信证券",
+          "kind": "stock",
+          "nav_weight": 0.026699999999999998,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688825",
+          "name": "长鑫科技",
+          "kind": "stock",
+          "nav_weight": 0.0051,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688801",
+          "name": "燧原科技",
+          "kind": "stock",
+          "nav_weight": 0.0006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688808",
+          "name": "联讯仪器",
+          "kind": "stock",
+          "nav_weight": 0.0003,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688781",
+          "name": "视涯科技",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688820",
+          "name": "盛合晶微",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_530000.html",
+        "scope": "published securities, not full current holdings"
+      }
+    },
+    "050024": {
+      "as_of_date": "2026-09-30",
+      "name": "博时上证自然资源ETF联接A",
+      "securities": [],
+      "children": [
+        {
+          "fund_id": "510410",
+          "nav_weight": 0.9447,
+          "weight_basis": "NAV"
+        }
+      ],
+      "source": {
+        "source_url": "https://pdf.dfcfw.com/pdf/H2_AN202610271830984502_1.pdf",
+        "announcement_id": "AN202610271830984502",
+        "published_at": "2026-10-27",
+        "as_of_date": "2026-09-30",
+        "title": "博时上证自然资源交易型开放式指数证券投资基金联接基金2026年第3季度报告"
+      },
+      "omitted_direct_holdings_period": "2026-03-31"
+    },
+    "510410": {
+      "as_of_date": "2026-09-30",
+      "name": "资源ETF博时",
+      "securities": [
+        {
+          "security_id": "stock:601899",
+          "name": "紫金矿业",
+          "kind": "stock",
+          "nav_weight": 0.0545,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601857",
+          "name": "中国石油",
+          "kind": "stock",
+          "nav_weight": 0.0525,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:603993",
+          "name": "洛阳钼业",
+          "kind": "stock",
+          "nav_weight": 0.0512,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600176",
+          "name": "中国巨石",
+          "kind": "stock",
+          "nav_weight": 0.0492,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601088",
+          "name": "中国神华",
+          "kind": "stock",
+          "nav_weight": 0.0483,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601225",
+          "name": "陕西煤业",
+          "kind": "stock",
+          "nav_weight": 0.048,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600938",
+          "name": "中国海油",
+          "kind": "stock",
+          "nav_weight": 0.0415,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600028",
+          "name": "中国石化",
+          "kind": "stock",
+          "nav_weight": 0.04,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:600111",
+          "name": "北方稀土",
+          "kind": "stock",
+          "nav_weight": 0.038599999999999995,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:601600",
+          "name": "中国铝业",
+          "kind": "stock",
+          "nav_weight": 0.0368,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688801",
+          "name": "燧原科技",
+          "kind": "stock",
+          "nav_weight": 0.0006,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688808",
+          "name": "联讯仪器",
+          "kind": "stock",
+          "nav_weight": 0.0004,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688781",
+          "name": "视涯科技",
+          "kind": "stock",
+          "nav_weight": 0.0003,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688820",
+          "name": "盛合晶微",
+          "kind": "stock",
+          "nav_weight": 0.0002,
+          "source_scope": "direct published securities"
+        },
+        {
+          "security_id": "stock:688836",
+          "name": "宇树科技",
+          "kind": "stock",
+          "nav_weight": 0.0001,
+          "source_scope": "direct published securities"
+        }
+      ],
+      "children": [],
+      "source": {
+        "source_url": "https://fundf10.eastmoney.com/ccmx_510410.html",
+        "scope": "published securities, not full current holdings"
+      }
+    }
+  },
+  "failures": [],
+  "scope": "issuer-authored quarter reports plus same-quarter published securities; partial coverage only"
+}

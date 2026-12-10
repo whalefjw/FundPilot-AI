@@ -1,0 +1,13 @@
+{
+  "key": "fund-catalogue",
+  "url": "https://fund.eastmoney.com/js/fundcode_search.js",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:41:58.912360+00:00",
+  "tls_verified": true,
+  "final_url": "https://fund.eastmoney.com/js/fundcode_search.js",
+  "content_type": "application/javascript",
+  "sha256": "79928476be244e67b31a4cc5adbf154c6ec3e6506650803004190059097b912a",
+  "bytes": 3504577,
+  "elapsed_seconds": 3.36
+}

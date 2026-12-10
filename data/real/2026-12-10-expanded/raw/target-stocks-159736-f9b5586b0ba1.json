@@ -1,0 +1,20 @@
+{
+  "key": "target-stocks-159736-f9b5586b0ba1",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "jjcc",
+    "code": "159736",
+    "rt": "0.9808088364652006",
+    "topline": "100",
+    "year": "2026",
+    "month": ""
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:58:32.498553+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=159736&rt=0.9808088364652006&topline=100&year=2026&month=",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "de07807810a22ffdc8415e3a0b9838c8b65ea9c114deeefe5891c51a4723b908",
+  "bytes": 67927,
+  "elapsed_seconds": 0.297
+}

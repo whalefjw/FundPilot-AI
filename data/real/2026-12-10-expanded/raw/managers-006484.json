@@ -1,0 +1,13 @@
+{
+  "key": "managers-006484",
+  "url": "https://fundf10.eastmoney.com/jjjl_006484.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T05:52:57.905878+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jjjl_006484.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "8c28dbf81fa697d9796d958a40c7ff2f507d0318b3f978d96a05a9b8b7046ef2",
+  "bytes": 71386,
+  "elapsed_seconds": 0.329
+}

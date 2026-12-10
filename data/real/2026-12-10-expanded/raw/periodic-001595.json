@@ -1,0 +1,18 @@
+{
+  "key": "periodic-001595",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "001595",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:50:08.304377+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=001595&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "f5a3dde573f48d362b2fa37719d77e00f4d8c6f876a35944852aa1666b6e0b7a",
+  "bytes": 6106,
+  "elapsed_seconds": 0.031
+}

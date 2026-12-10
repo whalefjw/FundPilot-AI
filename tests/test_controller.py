@@ -111,6 +111,11 @@ class ControllerTests(unittest.TestCase):
         with self.assertRaises(ValidationError):c.accept(self.folder,True)
         self.assertEqual(load_json(self.folder/'state.json')['status'],'AWAITING_HUMAN')
 
+    def test_html_change_invalidates_acceptance(self):
+        self.new();c.run(self.folder,runner=self.runner)
+        (self.folder/'report.html').write_text('changed HTML after review')
+        with self.assertRaises(ValidationError):c.accept(self.folder,True)
+
     def test_live_lock_and_cancel_do_not_dispatch(self):
         self.new()
         with c.run_lock(self.folder):

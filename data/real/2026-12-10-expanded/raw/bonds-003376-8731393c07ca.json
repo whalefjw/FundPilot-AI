@@ -1,0 +1,18 @@
+{
+  "key": "bonds-003376-8731393c07ca",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "zqcc",
+    "code": "003376",
+    "rt": "0.5688686528236057",
+    "year": "2026"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:46:04.955958+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=zqcc&code=003376&rt=0.5688686528236057&year=2026",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "d61c61c7eb8b5c68967b660531cf1ca0b76daf1fff863328727f0db81a6aac92",
+  "bytes": 3895,
+  "elapsed_seconds": 0.11
+}

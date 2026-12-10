@@ -1,0 +1,18 @@
+{
+  "key": "periodic-270042",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "270042",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:49:28.205021+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=270042&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "8148a05ccd805dd9255f0461973d0c38d1609c7d18b485b322c39f057f13d6cd",
+  "bytes": 6527,
+  "elapsed_seconds": 0.047
+}

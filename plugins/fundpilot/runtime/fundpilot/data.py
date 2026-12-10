@@ -9,6 +9,7 @@ from datetime import date
 from .validation import ValidationError, iso_date, load_json, mapping, number, required, text
 
 ASSET_CLASSES = {"domestic_equity", "bond", "overseas_equity", "gold", "cash"}
+RESEARCH_ASSET_CLASSES = ASSET_CLASSES | {"mixed"}
 
 
 @dataclass(frozen=True)
@@ -83,7 +84,7 @@ def load_dataset(manifest_path):
         if fund_id in funds:
             raise ValidationError(f"Duplicate fund_id: {fund_id}")
         text(required(fund, "name"), "name")
-        if text(required(fund, "asset_class"), "asset_class") not in ASSET_CLASSES:
+        if text(required(fund, "asset_class"), "asset_class") not in RESEARCH_ASSET_CLASSES:
             raise ValidationError(f"{fund_id}: unsupported asset_class")
         if required(fund, "is_public_fund") is not True:
             raise ValidationError(f"{fund_id}: not a public-fund fixture")

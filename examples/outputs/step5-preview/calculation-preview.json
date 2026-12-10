@@ -1,0 +1,72 @@
+{
+  "role": "calculation_preview_not_agent_research",
+  "data_kind": "real",
+  "evidence_sha256": "221a5e7b1da51febdb7d98b1775ab6d08b1dd511547cd2e518c9443986876d09",
+  "client_fit": "本页是计算预览，未完成本轮模型研究与独立审核。输入资金100,000.00元，期限5年。课程验证参数不代表真实客户情况。",
+  "market_view": "公开宏观与估值资料已保存。这里未生成新的市场研究判断；资料观察期不同，不能直接拼成同一时点交易信号。",
+  "rotation_view": "图中展示程序计算的行业相对强弱和趋势条件。它们用于观察，不是上涨概率；本页未据此改变战略权重。",
+  "allocation_view": "候选来自公开战略模板及核心同类组内的费用、历史波动排序，不是最优组合证明。当前申购受限资金先留客户现金，临时现金情景另行计算；尚未经过本轮独立审核。",
+  "fund_selection": [
+    {
+      "fund_id": "110020",
+      "assessment": "程序计算：样本区间累计收益13.57%，历史最大回撤21.42%。属于模板候选；关于经理、风格和替代选择的本轮模型意见尚未生成。",
+      "evidence_ids": [
+        "fund.110020.cumulative_return",
+        "fund.110020.max_drawdown"
+      ]
+    },
+    {
+      "fund_id": "006409",
+      "assessment": "程序计算：样本区间累计收益11.13%，历史最大回撤0.57%。属于模板候选；关于经理、风格和替代选择的本轮模型意见尚未生成。",
+      "evidence_ids": [
+        "fund.006409.cumulative_return",
+        "fund.006409.max_drawdown"
+      ]
+    },
+    {
+      "fund_id": "006491",
+      "assessment": "程序计算：样本区间累计收益11.34%，历史最大回撤0.64%。属于模板候选；关于经理、风格和替代选择的本轮模型意见尚未生成。",
+      "evidence_ids": [
+        "fund.006491.cumulative_return",
+        "fund.006491.max_drawdown"
+      ]
+    },
+    {
+      "fund_id": "050025",
+      "assessment": "程序计算：样本区间累计收益75.96%，历史最大回撤17.64%。属于模板候选；关于经理、风格和替代选择的本轮模型意见尚未生成。",
+      "evidence_ids": [
+        "fund.050025.cumulative_return",
+        "fund.050025.max_drawdown"
+      ]
+    },
+    {
+      "fund_id": "002610",
+      "assessment": "程序计算：样本区间累计收益86.24%，历史最大回撤38.83%。属于模板候选；关于经理、风格和替代选择的本轮模型意见尚未生成。",
+      "evidence_ids": [
+        "fund.002610.cumulative_return",
+        "fund.002610.max_drawdown"
+      ]
+    },
+    {
+      "fund_id": "000198",
+      "assessment": "程序计算：样本区间累计收益5.50%，历史最大回撤0.00%。属于模板候选；关于经理、风格和替代选择的本轮模型意见尚未生成。",
+      "evidence_ids": [
+        "fund.000198.cumulative_return",
+        "fund.000198.max_drawdown"
+      ]
+    }
+  ],
+  "claims": [],
+  "limits": [
+    "本页仅展示冻结真实数据的程序计算，不能当作已独立审核的研究报告。",
+    "持仓为披露时点的部分证券，未知部分不归一化、不视为现金；并未完整覆盖期货名义敞口。",
+    "当前目标权重重放历史与零收益现金情景均不是策略回测，不预测未来亏损上限。"
+  ],
+  "missing_data": [
+    "customer_channel_specific_transaction_costs",
+    "complete_ETF_lookthrough",
+    "daily_industry_valuations_and_crowding",
+    "historical_point_in_time_constituents",
+    "本轮模型研究与独立审核待完成。"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "key": "periodic-050025",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "050025",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:49:24.201202+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=050025&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "58afdd5b12da89900fbeab32e70d3753e6c0f5947e13a983c7d6a8b4c3b6d556",
+  "bytes": 6206,
+  "elapsed_seconds": 0.203
+}

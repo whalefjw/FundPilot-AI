@@ -1,6 +1,6 @@
 # Codex 本地插件使用教程
 
-本项目使用 `fundpilot@fundpilot-local`，当前版本 0.4.1。插件是 Skills、角色合同、提示词和 Python runtime 的组合，没有额外的 MCP 服务器，也不依赖 Kimi Code。模型调用使用本机 Codex 已登录配置。
+本项目使用 `fundpilot@fundpilot-local`，当前版本0.5.0。插件是Skills、角色合同、提示词和Python runtime的组合，没有额外MCP服务器，不依赖Kimi Code。模型调用使用本机Codex已登录配置；完整研究输出report.html。
 
 ## 第一步：安装或刷新
 
@@ -13,7 +13,7 @@ codex plugin add fundpilot@fundpilot-local --json
 codex plugin list --marketplace fundpilot-local --json
 ```
 
-marketplace 已添加时只需刷新 plugin。当前聊天不保证热加载新技能，后续会话在插件/技能选择器中选择 FundPilot 即可。本机已验证安装版本 0.4.1。
+marketplace已添加时只需刷新plugin。当前聊天不保证热加载新技能，后续会话在插件/技能选择器中选择FundPilot即可。本机已安装0.5.0。
 
 ## 第二步：在入口后输入本次需求
 
@@ -60,6 +60,8 @@ python scripts/run_workflow.py cancel --run-dir runs/my-research
 ```
 
 start 默认读取 `data/real/latest.json`；可用 `--snapshot` 明确指定快照。每次新研究使用新目录。暂停/取消在安全检查点生效，不会强制中断正在完成的模型调用。恢复保留有效的研究文件、已用预算和审核记录；输入或代码变更进入 `NEEDS_RECONCILIATION`，不能手改状态绕过。
+
+主要报告为report.html，可以离线打开，切换配置/临时现金场景、查看历史风险与底层穿透，并筛选比较基金。HTML、Markdown和结构化证据共同冻结；网页被改动也会使人工接受检查失败。详见[第五步教程](step5-guide.md)。
 
 默认最多3轮、6次模型调用、1800秒；每次模型限360秒。预算耗尽、失败或取消不能以恢复命令清零。报告到 `AWAITING_HUMAN` 后才向用户展示冻结版本。
 

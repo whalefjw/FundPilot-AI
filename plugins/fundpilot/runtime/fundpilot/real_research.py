@@ -11,6 +11,7 @@ from pathlib import Path
 from .cli import analyze, sha256
 from .data import FundSeries, load_dataset
 from .diagnostics import correlation_matrix, holding_overlap, trading_disclosure
+from .lookthrough import portfolio_exposure, expand_fund
 from .metrics import summarize
 from .portfolio import validate_request, validate_weights
 from .real_data import verify_snapshot
@@ -24,6 +25,7 @@ POLICIES = {
     "moderate": {"domestic_equity": .30, "bond": .40, "overseas_equity": .15, "gold": .10, "cash": .05},
     "growth": {"domestic_equity": .50, "bond": .20, "overseas_equity": .20, "gold": .05, "cash": .05},
 }
+CORE_PEERS = {"csi300", "policy_bank_1_3y", "policy_bank_7_10y", "sp500", "gold", "money_market"}
 
 
 def normalize_request(intake):
@@ -66,6 +68,10 @@ def normalize_request(intake):
                                "max_single_fund_weight": intake.get("max_single_fund_weight", .30)},
                "policy": "disclosed strategic template; no tactical sector tilt or return guarantee",
                "original_request_text": intake["original_request_text"]}
+    if "focus_fund_codes" in intake:
+        if not isinstance(intake["focus_fund_codes"], list) or any(not isinstance(code,str) or not re.fullmatch(r"\d{6}",code) for code in intake["focus_fund_codes"]):
+            raise ValidationError("Focus funds must be a list of six-digit code strings")
+        request["focus_fund_codes"] = intake["focus_fund_codes"]
     validate_request(request)
     return request
 
@@ -84,7 +90,7 @@ def candidate_for(dataset, profiles, request):
             continue
         eligible = []
         for code, profile in profiles.items():
-            if profile["asset_class"] != asset or profile["peer_group"] in {"computer_sector", "active_consumption"}:
+            if profile["asset_class"] != asset or profile["peer_group"] not in CORE_PEERS:
                 continue
             if request["investment_horizon_years"] < 3 and profile["peer_group"] == "policy_bank_7_10y":
                 continue
@@ -120,11 +126,24 @@ def prepare_real(snapshot, run_dir, intake):
     calculations, _ = analyze(run_dir / "normalized-request.json", run_dir / "candidate.json", snapshot / "manifest.json")
     rotation = sector_rotation(snapshot / "market.json")
     macro = load_json(snapshot / "macro.json")
+    shortlist = set(candidate["weights"]) | ({"000051", "110020", "000961", "003358", "006484", "006409", "006491", "050025", "270042", "000216", "002610", "000198", "001630", "110022", "161725", "005827", "163406"} & set(profiles))
+    focus = intake.get("focus_fund_codes", [])
+    if not isinstance(focus, list) or any(code not in profiles for code in focus):
+        raise ValidationError("Requested focus fund is outside the validated pool; collect its data before research")
+    shortlist.update(focus)
+    if len(shortlist) > 25:
+        raise ValidationError("Too many detailed focus funds for one review; split the research request")
     facts = {}
     for code, metrics in calculations["fund_metrics"].items():
+        profile = profiles[code]
+        if code not in shortlist:
+            facts[f"fund.{code}.screening"] = {"name": profile["name"], "asset_class": profile["asset_class"],
+                "peer_group": profile["peer_group"], "metrics": metrics,
+                "fees": {key: profile["profile"].get(key) for key in ("管理费率", "托管费率", "销售服务费率")},
+                "scope": "screening metrics only; no individual manager/holdings assessment in this model packet"}
+            continue
         for key, value in metrics.items():
             facts[f"fund.{code}.{key}"] = value
-        profile = profiles[code]
         for key in ("name", "asset_class", "peer_group", "holdings_scope"):
             facts[f"fund.{code}.{key}"] = profile[key]
         for label, source_key in (("management_fee", "管理费率"), ("custody_fee", "托管费率"), ("service_fee", "销售服务费率")):
@@ -149,8 +168,8 @@ def prepare_real(snapshot, run_dir, intake):
     facts["portfolio.selection_rule"] = candidate["selection_evidence"]
     facts["portfolio.asset_class_weights"] = calculations["initial_asset_class_weights"]
     facts["portfolio.initial_budget_cents"] = calculations["initial_budget_cents"]
-    facts["portfolio.observed_return_correlations"] = correlation_matrix(dataset.series)
-    facts["portfolio.disclosed_holding_overlap"] = holding_overlap(profiles, candidate["weights"])
+    facts["portfolio.observed_return_correlations"] = correlation_matrix({code: dataset.series[code] for code in sorted(shortlist)})
+    facts["portfolio.disclosed_holding_overlap"] = holding_overlap({code: profiles[code] for code in sorted(shortlist)}, candidate["weights"])
     trading = {code: trading_disclosure(snapshot, code) for code in profiles}
     for code, disclosure in trading.items():
         facts[f"fund.{code}.subscription_disclosure"] = disclosure
@@ -158,6 +177,20 @@ def prepare_real(snapshot, run_dir, intake):
     facts["portfolio.execution_conditions"] = {"candidate_kind": "strategic research allocation; not an executable order",
         "barriers": barriers, "affected_target_weight": sum(candidate["weights"][code] for code in barriers),
         "action": "Do not subscribe to suspended funds or assume quotas allow target budgets; keep affected funds as uninvested client cash pending a newly reviewed feasible alternative or verified reopening. No automatic replacement."}
+    nodes = load_json(snapshot / "lookthrough.json")["nodes"] if (snapshot / "lookthrough.json").exists() else {}
+    exposure = portfolio_exposure(profiles, nodes, candidate["weights"])
+    facts["portfolio.lookthrough"] = {key: value for key, value in exposure.items() if key != "funds"}
+    for code in sorted(shortlist):
+        expanded = expand_fund(code, profiles, nodes)
+        facts[f"fund.{code}.lookthrough"] = {key: value for key, value in expanded.items() if key != "paths"}
+    catalogue = load_json(snapshot / "fund-catalogue.json") if (snapshot / "fund-catalogue.json").exists() else {"rows": []}
+    facts["scope.coverage"] = {"catalogue_entries": len(catalogue["rows"]), "validated_funds": len(profiles),
+        "detailed_review_fund_ids": sorted(shortlist), "policy": "catalogue entries include share classes; strategic core uses CSI300, policy-bank bonds, S&P500, gold and money market. Nasdaq100 and other thematic, enhanced or mixed peers are comparisons/watchlist, not automatic replacements for a cheaper fee."}
+    facts["scope.unavailable_fund_disclosures"] = {code: profile["unavailable_fields"] for code,profile in profiles.items() if profile.get("unavailable_fields")}
+    from .presentation import build_presentation
+    presentation = build_presentation(dataset, profiles, candidate["weights"], trading, nodes, catalogue, calculations, rotation)
+    facts["portfolio.temporary_cash_metrics"] = presentation["paths"]["temporary"]["metrics"]
+    facts["portfolio.temporary_cash_metrics"]["method"] = "current subscription barriers applied retrospectively; blocked allocations earn zero as uninvested cash; not actual historic client performance"
     for row in rotation["sectors"]:
         for key in ("relative_strength_score", "relative_momentum_63", "watchlist_eligible"):
             facts[f"sector.{row['sector_id']}.{key}"] = row[key]
@@ -210,6 +243,7 @@ def prepare_real(snapshot, run_dir, intake):
     evidence = {"schema_version": "1.0", "data_kind": "real", "as_of_date": seal["collected_at_utc"][:10],
                 "request": request, "calculations": calculations, "rotation": rotation, "facts": facts,
                 "snapshot_sha256": sha256(snapshot / "sealed.json"),
+                "presentation": presentation,
                 "scope": f"current {len(profiles)}-fund universe, not whole-market fund selection or a historical strategy backtest"}
     evidence["evidence_sha256"] = canonical_hash(evidence)
     return evidence

@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from fundpilot.research import AREAS, bind_schema, check_research, check_review, prepare, verify_evidence
+from fundpilot.research import AREAS, bind_schema, check_research, check_review, prepare, verify_evidence, canonical_hash
 from fundpilot.rotation import sector_rotation
 from fundpilot.validation import ValidationError
 
@@ -48,6 +48,14 @@ class ResearchTests(unittest.TestCase):
         evidence["facts"]["portfolio.cumulative_return"] = 1.0
         with self.assertRaises(ValidationError):
             verify_evidence(evidence)
+
+    def test_oversized_reference_schema_is_blocked_before_model_dispatch(self):
+        evidence=copy.deepcopy(self.evidence)
+        evidence['facts'].update({f'unit.reference.{index}':index for index in range(901)})
+        evidence.pop('evidence_sha256')
+        evidence['evidence_sha256']=canonical_hash(evidence)
+        with self.assertRaisesRegex(ValidationError,'Too many evidence IDs'):
+            bind_schema(ROOT/'plugins/fundpilot','research',evidence)
 
     def test_valid_research_handoff(self):
         self.assertEqual(check_research(self.evidence, self.research())["claims"], 1)

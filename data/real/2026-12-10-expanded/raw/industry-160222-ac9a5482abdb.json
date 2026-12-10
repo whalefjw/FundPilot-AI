@@ -1,0 +1,17 @@
+{
+  "key": "industry-160222-ac9a5482abdb",
+  "url": "https://api.fund.eastmoney.com/f10/HYPZ/",
+  "parameters": {
+    "fundCode": "160222",
+    "year": "2026",
+    "callback": "jQuery183006997159478989867_1648016188499"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:53:10.443809+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/HYPZ/?fundCode=160222&year=2026&callback=jQuery183006997159478989867_1648016188499",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "32b9d829b576c9827f6296e2322ec3021dd558e6474b8010b31db3eef0b6b532",
+  "bytes": 5183,
+  "elapsed_seconds": 0.047
+}

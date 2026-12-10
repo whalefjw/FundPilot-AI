@@ -1,0 +1,17 @@
+{
+  "key": "industry-000248-73a7258f11dc",
+  "url": "https://api.fund.eastmoney.com/f10/HYPZ/",
+  "parameters": {
+    "fundCode": "000248",
+    "year": "2026",
+    "callback": "jQuery183006997159478989867_1648016188499"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:51:50.144916+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/HYPZ/?fundCode=000248&year=2026&callback=jQuery183006997159478989867_1648016188499",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "59183eceb64369dc676695b5dfdeeb90a14a71590ddd560d1b5bfd684787149a",
+  "bytes": 3061,
+  "elapsed_seconds": 0.047
+}

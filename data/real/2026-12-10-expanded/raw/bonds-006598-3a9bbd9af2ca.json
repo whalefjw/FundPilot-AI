@@ -1,0 +1,18 @@
+{
+  "key": "bonds-006598-3a9bbd9af2ca",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "zqcc",
+    "code": "006598",
+    "rt": "0.1494964222715635",
+    "year": "2026"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:46:25.025383+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=zqcc&code=006598&rt=0.1494964222715635&year=2026",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "10fdc82cf4f453bbe821b90e930da02e3b6bfdf90d6bc01f6cb7735c26917b31",
+  "bytes": 3921,
+  "elapsed_seconds": 0.094
+}

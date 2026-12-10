@@ -1,0 +1,18 @@
+{
+  "key": "periodic-001632",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "001632",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:50:16.307467+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=001632&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "1644af52942dfb26b323ccd870b5d910d7b40a084b768ddeb37f53a2df8e2c36",
+  "bytes": 6346,
+  "elapsed_seconds": 0.047
+}

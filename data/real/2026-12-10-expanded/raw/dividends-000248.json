@@ -1,0 +1,13 @@
+{
+  "key": "dividends-000248",
+  "url": "https://fundf10.eastmoney.com/fhsp_000248.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:51:37.471766+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/fhsp_000248.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "de58a9aec42eb0d5d7e24c520ed5abcc9c8baec0214fcd9df4d0cd18fe69d47e",
+  "bytes": 44253,
+  "elapsed_seconds": 0.187
+}

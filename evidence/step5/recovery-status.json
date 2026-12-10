@@ -1,0 +1,18 @@
+{
+  "status": "EXHAUSTED",
+  "calls": 1,
+  "round": 2,
+  "active_worker": null,
+  "revision": 9,
+  "budget": {
+    "max_rounds": 3,
+    "max_calls": 6,
+    "seconds": 1800,
+    "call_timeout": 360
+  },
+  "input_fingerprint": "b2b6a609aa4209183c765d12b0ce4fbd56309c69acf804aec93920923eb550b6",
+  "user_reported_standalone_cli_works": true,
+  "subprocess_connectivity_still_unresolved": true,
+  "human_accepted": false,
+  "calculation_preview": "examples/outputs/step5-preview/report.html"
+}

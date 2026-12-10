@@ -1,0 +1,18 @@
+{
+  "key": "periodic-000216",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "000216",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:49:36.219555+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=000216&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "1f146c4d18f1d6b00f6d1369f4997d333be414706b964e5bac44896965db0b89",
+  "bytes": 5908,
+  "elapsed_seconds": 0.047
+}

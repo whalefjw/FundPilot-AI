@@ -144,13 +144,16 @@ def fund_index(client, code, start, end):
                     "corporate_actions": actions, "source_rows": len(rows)}
 
 
-def collect(root, start="2023-01-01", end="2026-12-09", sectors=True, funds_only=False, sectors_only=False):
+def collect(root, start="2023-01-01", end="2026-12-09", sectors=True, funds_only=False, sectors_only=False, universe=None):
     import akshare as ak
     root = Path(root)
     if (root / "sealed.json").exists():
         raise ValidationError("Sealed snapshots are immutable; use a new snapshot")
     root.mkdir(parents=True, exist_ok=True)
-    scope = {"start": start, "end": end, "fund_codes": [code for code, _, _ in FUNDS]}
+    specs = [list(row) for row in (universe if universe is not None else FUNDS)]
+    if len({code for code, _, _ in specs}) != len(specs):
+        raise ValidationError("Duplicate fund codes in requested universe")
+    scope = {"start": start, "end": end, "fund_codes": [code for code, _, _ in specs], "fund_specs": specs}
     scope_path = root / "snapshot-request.json"
     if scope_path.exists() and load_json(scope_path) != scope:
         raise ValidationError("Resume parameters changed; use a new snapshot directory")
@@ -160,10 +163,12 @@ def collect(root, start="2023-01-01", end="2026-12-09", sectors=True, funds_only
     failures = []
     details = {}
     all_series = {}
-    for code, asset, peer in ([] if sectors_only else FUNDS):
+    for code, asset, peer in ([] if sectors_only else specs):
         destination = root / "funds" / (code + ".json")
         if destination.exists():
             item = load_json(destination)
+            item.update(asset_class=asset, peer_group=peer)
+            dump_json(destination, item)
             details[code], all_series[code] = item, [tuple(row) for row in item["series"]]
             print(code, "cached", flush=True)
             continue
@@ -173,16 +178,26 @@ def collect(root, start="2023-01-01", end="2026-12-09", sectors=True, funds_only
             fees = html_tables(client, f"fees-{code}", f"https://fundf10.eastmoney.com/jjfl_{code}.html")
             managers = html_tables(client, f"managers-{code}", f"https://fundf10.eastmoney.com/jjjl_{code}.html")
             holdings, industries = [], []
-            if asset == "domestic_equity":
-                holdings = client.ak_call(f"hold-{code}", ak.fund_portfolio_hold_em, symbol=code, date=end[:4])
-                industries = client.ak_call(f"industry-{code}", ak.fund_portfolio_industry_allocation_em, symbol=code, date=end[:4])
+            unavailable = []
+            def disclosed(key, function, **kwargs):
+                try:
+                    return client.ak_call(key, function, **kwargs)
+                except (ValidationError, ValueError) as exc:
+                    if isinstance(exc, ValidationError) and str(exc) != "Public source returned no records":
+                        raise
+                    unavailable.append({"field": key, "status": "unavailable_not_assumed_zero", "reason": str(exc)[:180]})
+                    return []
+            if asset in {"domestic_equity", "mixed"}:
+                holdings = disclosed(f"hold-{code}", ak.fund_portfolio_hold_em, symbol=code, date=end[:4])
+                industries = disclosed(f"industry-{code}", ak.fund_portfolio_industry_allocation_em, symbol=code, date=end[:4])
             elif asset == "bond":
-                holdings = client.ak_call(f"bonds-{code}", ak.fund_portfolio_bond_hold_em, symbol=code, date=end[:4])
+                holdings = disclosed(f"bonds-{code}", ak.fund_portfolio_bond_hold_em, symbol=code, date=end[:4])
             item = {"fund_id": code, "name": fields["基金简称"], "asset_class": asset, "peer_group": peer,
                     "is_public_fund": True, "profile": fields, "fee_tables": fees, "manager_tables": managers,
                     "reported_holdings": holdings, "reported_industry_allocation": industries,
                     "holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
                     "return_method": method, "series": values,
+                    "unavailable_fields": unavailable,
                     "source_url": f"https://fundf10.eastmoney.com/jbgk_{code}.html"}
             if code == "110022":
                 item["official_fee_tables"] = html_tables(client, "official-fees-110022",
@@ -243,7 +258,8 @@ def normalize(root, details=None, all_series=None, start="2023-01-01", end="2026
     if details is None:
         details = {path.stem: load_json(path) for path in (root / "funds").glob("*.json")}
         all_series = {code: [tuple(row) for row in item["series"]] for code, item in details.items()}
-    if set(details) != {code for code, _, _ in FUNDS}:
+    requested = load_json(root / "snapshot-request.json")["fund_codes"] if (root / "snapshot-request.json").exists() else [code for code, _, _ in FUNDS]
+    if set(details) != set(requested):
         raise ValidationError("Required fund universe is incomplete")
     common = sorted(set.intersection(*(set(date for date, _ in rows) for rows in all_series.values())))
     if len(common) < 253:

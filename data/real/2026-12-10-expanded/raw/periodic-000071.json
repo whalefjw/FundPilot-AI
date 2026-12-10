@@ -1,0 +1,18 @@
+{
+  "key": "periodic-000071",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "000071",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T08:03:02.265759+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=000071&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "9e6428552a802d148fcaf7d1a10c813e2c40fd98536790c786d74509443a87bd",
+  "bytes": 5966,
+  "elapsed_seconds": 0.312
+}

@@ -1,0 +1,18 @@
+{
+  "key": "periodic-159937",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "159937",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:54:53.871386+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=159937&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "fd9d4b5f9af50872a8d688cd629313b8aa2336bf0c1d17d26d62962ba47b1b4d",
+  "bytes": 5366,
+  "elapsed_seconds": 0.031
+}

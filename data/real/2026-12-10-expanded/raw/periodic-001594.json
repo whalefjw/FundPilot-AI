@@ -1,0 +1,18 @@
+{
+  "key": "periodic-001594",
+  "url": "https://api.fund.eastmoney.com/f10/JJGG",
+  "parameters": {
+    "fundcode": "001594",
+    "pageIndex": 1,
+    "pageSize": 20,
+    "type": "3"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:50:04.298728+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=001594&pageIndex=1&pageSize=20&type=3",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "5a2f99e029faa7c1caf311a9b6dc8cef1713e0583804bae22722a3a7162050bc",
+  "bytes": 6106,
+  "elapsed_seconds": 0.047
+}

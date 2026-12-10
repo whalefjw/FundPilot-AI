@@ -1,0 +1,41 @@
+{
+  "status": "EXHAUSTED",
+  "calls": 3,
+  "round": 4,
+  "budget": {
+    "max_rounds": 3,
+    "max_calls": 6,
+    "seconds": 1800,
+    "call_timeout": 360
+  },
+  "attempts": [
+    {
+      "round": "round-1",
+      "session_ids": [
+        "01a25f07-b0bc-7293-9056-72b037f00872"
+      ],
+      "completed": false,
+      "error": "workspace routing discovery timed out"
+    },
+    {
+      "round": "round-2",
+      "session_ids": [
+        "01a25f0b-578e-7841-8ccc-111bcc8d942b"
+      ],
+      "completed": false,
+      "error": "workspace routing discovery timed out"
+    },
+    {
+      "round": "round-3",
+      "session_ids": [
+        "01a25f0e-fd6c-7a90-aa14-1e65425c6aff"
+      ],
+      "completed": false,
+      "error": "workspace routing discovery timed out"
+    }
+  ],
+  "human_accepted": false,
+  "critic_called": false,
+  "code_version": "0.5.0",
+  "note": "Initial task exhausted on actual connection failures. User later confirmed connectivity; a separate new run was started, without resetting this run."
+}

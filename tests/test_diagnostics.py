@@ -84,6 +84,18 @@ class DiagnosticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, "Unsupported client constraints"):
             normalize_request(intake)
 
+    def test_overseas_core_does_not_silently_switch_to_nasdaq(self):
+        snapshot=ROOT/'data/real/2026-12-10-v2'
+        profiles={p.stem:json.loads(p.read_text(encoding='utf-8')) for p in (snapshot/'funds').glob('*.json')}
+        # A deliberate unit counterexample: even a zero-fee Nasdaq fund cannot
+        # replace the broad-US benchmark just because its test fee is cheaper.
+        for key in ['管理费率','托管费率','销售服务费率']:
+            profiles['270042']['profile'][key]='0.00%'
+        intake=json.loads((ROOT/'examples/requests/verification_request.json').read_text(encoding='utf-8'))
+        candidate=candidate_for(load_dataset(snapshot/'manifest.json'),profiles,normalize_request(intake))
+        self.assertIn('050025',candidate['weights'])
+        self.assertNotIn('270042',candidate['weights'])
+
 
 if __name__ == "__main__":
     unittest.main()

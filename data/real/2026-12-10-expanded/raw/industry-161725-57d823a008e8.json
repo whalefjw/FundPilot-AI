@@ -1,0 +1,17 @@
+{
+  "key": "industry-161725-57d823a008e8",
+  "url": "https://api.fund.eastmoney.com/f10/HYPZ/",
+  "parameters": {
+    "fundCode": "161725",
+    "year": "2026",
+    "callback": "jQuery183006997159478989867_1648016188499"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T07:52:50.567628+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/HYPZ/?fundCode=161725&year=2026&callback=jQuery183006997159478989867_1648016188499",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "afa5da2678ee6a315cd4c27726a5301fcb297f1389a9ecf0c8293986f0e5ea4d",
+  "bytes": 6802,
+  "elapsed_seconds": 0.078
+}
