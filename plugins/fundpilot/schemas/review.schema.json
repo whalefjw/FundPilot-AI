@@ -25,7 +25,8 @@
     "delivery_status": {
       "type": "string",
       "enum": [
-        "DEMO_ONLY_NOT_FOR_REAL_INVESTMENT"
+        "DEMO_ONLY_NOT_FOR_REAL_INVESTMENT",
+        "REAL_DATA_RESEARCH_DRAFT"
       ]
     },
     "coverage": {

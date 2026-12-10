@@ -1,0 +1,7 @@
+interface:
+  display_name: "FundPilot start"
+  short_description: "Start real-data fund research"
+policy:
+  products:
+    - CODEX
+  allow_implicit_invocation: false

@@ -1,0 +1,14 @@
+{
+  "pause_status": "PAUSED",
+  "calls_at_pause": 1,
+  "round_at_pause": 1,
+  "state_revision_at_pause": 7,
+  "research_sha256_before_resume": "2ec9b68a059bcdfa6035d8159f742bdf5ca9d0d39ce88049f66f150767630995",
+  "evidence_sha256_before_resume": "05103feae3f36e1760e9a76e245a9b6256b5b58c255c6431610b2665ff8d47b7",
+  "input_fingerprint": "00c7d4e11c76ca6883ff771ddbad638302bf051ec1a2733b5bf18e3de040bba2",
+  "note": "Actual production Controller and real Codex session, not the unit-test runner double.",
+  "final_status": "AWAITING_HUMAN",
+  "calls_after_resume": 2,
+  "research_reused": true,
+  "evidence_reused": true
+}

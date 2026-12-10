@@ -1,0 +1,11 @@
+{
+  "request_id": "verification-real-data-001",
+  "is_fictional": true,
+  "capital": 100000,
+  "investment_horizon_years": 5,
+  "risk_preference": "moderate",
+  "liquidity_reserve_ratio": 0.05,
+  "historical_drawdown_review_threshold": 0.15,
+  "max_single_fund_weight": 0.3,
+  "original_request_text": "Course workflow verification example: CNY 100000, five years, moderate risk, five percent liquidity reserve, fifteen percent historical drawdown review threshold. Not the actual user profile."
+}

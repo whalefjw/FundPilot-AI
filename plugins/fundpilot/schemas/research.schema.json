@@ -18,13 +18,15 @@
     "data_kind": {
       "type": "string",
       "enum": [
-        "synthetic"
+        "synthetic",
+        "real"
       ]
     },
     "status": {
       "type": "string",
       "enum": [
-        "DEMO_ONLY"
+        "DEMO_ONLY",
+        "RESEARCH_ONLY"
       ]
     },
     "client_fit": {

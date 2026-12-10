@@ -5,10 +5,10 @@ description: "Use FundPilot in a selected local workspace to research fund choic
 
 使用本 Skill 时向用户说明正在使用 FundPilot。读取 [角色合同](../../references/roles.md)、[产品范围](../../references/product-scope.md) 和 [工具调用顺序](../../references/tool-guide.md)。
 
-确认用户指定的 FundPilot 工作区和研究截至日期。不得默认将示例客户当作真实用户。当前工具仅支持模拟数据；真实选基请求若缺适配数据，明确不足并保留研究计划，不伪造推荐。
+确认工作区和研究截至日期，优先使用 start 入口收集本次需求，并读取 [真实工作流](../../references/live-workflow.md)。正式入口使用已封存真实数据；不足时补采或停止，禁止模拟回退。
 
-按 prepare → research-prompt → 生成研究 → check-research → 新上下文 Critic → check-review 顺序执行。现有计算必须通过 Python 工具；模型分析重点为同类选择、市场与板块证据、配置权衡及失效条件。研究结构见 [research schema](../../schemas/research.schema.json)。
+Controller 按真实证据 → 研究 → 代码 Gate → 新上下文 Critic → 代码 Gate → 待人工验收执行。按预算修复并保留失败记录；计算使用 Python，模型负责解释同类选择、市场与板块、配置权衡。结构见 [research schema](../../schemas/research.schema.json)。
 
 独立审核必须是全新上下文中的实际模型调用。不要在同一段回答里“扮演审核者”并声称独立。宿主不能隔离上下文时，记录审核未完成。不要自行创建用户可见新聊天；在明确授权的运行方式内使用本机新 Codex 进程或宿主支持的隔离任务。
 
-检查失败时停在草稿状态，指出需要修复的字段；不绕过检查或修改验收规则。运行预算、自动修复和恢复由后续 Controller 提供，本 Skill 不声称已经实现它们。
+检查失败时由 Controller 在预算内修复；耗尽即停止。不得绕过检查或修改验收规则，不能手工编辑状态来模拟恢复或验收。

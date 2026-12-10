@@ -6,10 +6,15 @@ from .validation import ValidationError, iso_date, load_json, mapping, required,
 
 def sector_rotation(path):
     data = load_json(path)
-    if required(data, "data_kind") != "synthetic":
-        raise ValidationError("Sector adapter currently accepts synthetic evidence only")
-    if required(data, "series_kind") != "total_return_index":
-        raise ValidationError("Sector returns require total_return_index")
+    kind = required(data, "data_kind")
+    if kind == "real":
+        from pathlib import Path
+        from .real_data import verify_snapshot
+        verify_snapshot(Path(path).parent)
+    elif kind != "synthetic":
+        raise ValidationError("Unsupported market provenance")
+    if required(data, "series_kind") != ("price_index" if kind == "real" else "total_return_index"):
+        raise ValidationError("Sector series_kind must match its declared provenance")
     as_of = iso_date(required(data, "as_of_date"), "as_of_date")
     dates = tuple(iso_date(day, "market dates") for day in required(data, "dates"))
     if len(dates) < 127 or dates[-1] != as_of:
@@ -51,11 +56,11 @@ def sector_rotation(path):
             score += weight * 100 * (lower + (equal - 1) / 2) / (len(results) - 1)
         record["relative_strength_score"] = score
     return {
-        "data_kind": "synthetic", "as_of_date": as_of.isoformat(),
+        "data_kind": kind, "as_of_date": as_of.isoformat(), "series_kind": data["series_kind"],
         "benchmark_id": bench.fund_id,
         "method": "20% RS21 + 50% RS63 + 30% RS126 percentile; trend/RS63 watchlist filter",
         "limitations": ["Unvalidated project heuristic, not a forecast or a buy instruction.",
-                        "No valuation, macro, breadth or fund-holdings evidence in this fixture.",
+                        "Sector price signals do not establish fund holdings or forecast returns.",
                         "Signals are observed at the close; no same-close executable trading claim."],
         "sectors": sorted(results, key=lambda row: (-row["relative_strength_score"], row["sector_id"])),
     }

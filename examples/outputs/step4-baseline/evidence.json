@@ -1,0 +1,5774 @@
+{
+  "schema_version": "1.0",
+  "data_kind": "real",
+  "as_of_date": "2026-12-10",
+  "request": {
+    "schema_version": "1.0",
+    "request_id": "verification-real-data-001",
+    "is_fictional": true,
+    "currency": "CNY",
+    "capital": 100000,
+    "investment_horizon_years": 5,
+    "risk_preference": "moderate",
+    "liquidity_reserve_ratio": 0.05,
+    "historical_drawdown_review_threshold": 0.15,
+    "drawdown_threshold_is_future_guarantee": false,
+    "human_acceptance_required": true,
+    "illustrative_asset_class_targets": {
+      "domestic_equity": 0.3,
+      "bond": 0.4,
+      "overseas_equity": 0.15,
+      "gold": 0.1,
+      "cash": 0.05
+    },
+    "constraints": {
+      "public_mutual_funds_only": true,
+      "allow_leverage": false,
+      "allow_short_selling": false,
+      "max_single_fund_weight": 0.3
+    },
+    "policy": "disclosed strategic template; no tactical sector tilt or return guarantee",
+    "original_request_text": "Course workflow verification example: CNY 100000, five years, moderate risk, five percent liquidity reserve, fifteen percent historical drawdown review threshold. Not the actual user profile."
+  },
+  "calculations": {
+    "schema_version": "1.0",
+    "core_version": "0.4.0",
+    "status": "CALCULATIONS_ONLY_NOT_AGENT_REVIEWED",
+    "data_kind": "real",
+    "request_id": "verification-real-data-001",
+    "as_of_date": "2026-12-08",
+    "method": {
+      "series_kind": "total_return_index",
+      "portfolio_strategy": "buy_and_hold_fractional_units_no_rebalancing",
+      "volatility": "sample_stdev_of_simple_returns_times_sqrt_periods_per_year",
+      "max_drawdown": "positive_loss_from_running_peak",
+      "weight_tolerance": 1e-09,
+      "fee_treatment": "operating_fees_embedded_trading_costs_excluded",
+      "capital_rounding": "largest_remainder_to_cents; illustrative budget only",
+      "liquidity": "initial_cash_bucket_only; no redemption or future reserve guarantee"
+    },
+    "input_sha256": {
+      "request": "39d07fc56a1f1df35aedf9830a03f94d3bab0ea5cb57523b24c1c4a33296956c",
+      "candidate": "ec7c11b34117eda634ef83d9064048c4cb3f89c12ce5259df53870702e843363",
+      "manifest": "387099ad723f329007a7665460cbdb8cdca98ccf9a43dd49e246576f99150f2c",
+      "values": "ef2c3c8f66b6adb15c1d67d6258fcdf91dafefbcd6cce2788f281855c19feb2c"
+    },
+    "fund_metrics": {
+      "000051": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 0.1322488875920942,
+        "annualized_volatility": 0.16587693806462486,
+        "max_drawdown": 0.21635919696147543,
+        "periods_per_year": 252
+      },
+      "110020": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 0.13567873457421786,
+        "annualized_volatility": 0.1634243875723614,
+        "max_drawdown": 0.21417252963174016,
+        "periods_per_year": 252
+      },
+      "003358": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 0.19905324961258497,
+        "annualized_volatility": 0.020226386299628668,
+        "max_drawdown": 0.02770912903467382,
+        "periods_per_year": 252
+      },
+      "006484": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 0.12395028438121769,
+        "annualized_volatility": 0.008878523935875,
+        "max_drawdown": 0.010705402007088693,
+        "periods_per_year": 252
+      },
+      "050025": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 0.7596237530963361,
+        "annualized_volatility": 0.1471133687465641,
+        "max_drawdown": 0.17639735825965863,
+        "periods_per_year": 252
+      },
+      "270042": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 1.2263014703634676,
+        "annualized_volatility": 0.21160515229409357,
+        "max_drawdown": 0.22504695364735983,
+        "periods_per_year": 252
+      },
+      "000216": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 0.8951242571582869,
+        "annualized_volatility": 0.19490477402720463,
+        "max_drawdown": 0.39118905842947616,
+        "periods_per_year": 252
+      },
+      "002610": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 0.8624480304418312,
+        "annualized_volatility": 0.1919675312058425,
+        "max_drawdown": 0.3883030197761841,
+        "periods_per_year": 252
+      },
+      "000198": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 0.05500520247332563,
+        "annualized_volatility": 0.0007937747544267844,
+        "max_drawdown": 0.0,
+        "periods_per_year": 252
+      },
+      "001630": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": 0.0011594202898523864,
+        "annualized_volatility": 0.33033320640911606,
+        "max_drawdown": 0.5040581848845784,
+        "periods_per_year": 252
+      },
+      "110022": {
+        "start_date": "2023-01-03",
+        "end_date": "2026-12-08",
+        "observations": 954,
+        "return_periods": 953,
+        "cumulative_return": -0.23140495867768707,
+        "annualized_volatility": 0.1767149023918165,
+        "max_drawdown": 0.40150995195607564,
+        "periods_per_year": 252
+      }
+    },
+    "portfolio_metrics": {
+      "start_date": "2023-01-03",
+      "end_date": "2026-12-08",
+      "observations": 954,
+      "return_periods": 953,
+      "cumulative_return": 0.30824295330332574,
+      "annualized_volatility": 0.06806672419386449,
+      "max_drawdown": 0.11041336901746635,
+      "periods_per_year": 252
+    },
+    "initial_weights": {
+      "110020": 0.3,
+      "006484": 0.2,
+      "003358": 0.2,
+      "050025": 0.15,
+      "002610": 0.1,
+      "000198": 0.05
+    },
+    "initial_asset_class_weights": {
+      "gold": 0.1,
+      "overseas_equity": 0.15,
+      "cash": 0.05,
+      "domestic_equity": 0.3,
+      "bond": 0.4
+    },
+    "initial_budget_cents": {
+      "110020": 3000000,
+      "006484": 2000000,
+      "003358": 2000000,
+      "050025": 1500000,
+      "002610": 1000000,
+      "000198": 500000
+    },
+    "historical_drawdown_review_threshold": 0.15,
+    "historical_drawdown_threshold_exceeded": false,
+    "checks": {
+      "input_data": "passed",
+      "initial_allocation_constraints": "passed"
+    },
+    "warnings": [
+      "REAL public-data descriptive research; historical current-weight path is not a selection-strategy backtest.",
+      "No Agent review or human acceptance has occurred.",
+      "Historical risk does not bound future losses; cash weights may drift."
+    ]
+  },
+  "rotation": {
+    "data_kind": "real",
+    "as_of_date": "2026-12-09",
+    "series_kind": "price_index",
+    "benchmark_id": "CSI300_SINA_PRICE",
+    "method": "20% RS21 + 50% RS63 + 30% RS126 percentile; trend/RS63 watchlist filter",
+    "limitations": [
+      "Unvalidated project heuristic, not a forecast or a buy instruction.",
+      "Sector price signals do not establish fund holdings or forecast returns.",
+      "Signals are observed at the close; no same-close executable trading claim."
+    ],
+    "sectors": [
+      {
+        "sector_id": "THS_881155",
+        "name": "银行",
+        "momentum_21": 0.005284838421254268,
+        "relative_momentum_21": 0.020870270797949564,
+        "momentum_63": 0.04400669883433639,
+        "relative_momentum_63": 0.1662956524777447,
+        "momentum_126": 0.11939067507463119,
+        "relative_momentum_126": 0.2898464850112712,
+        "above_ma_126": true,
+        "watchlist_eligible": true,
+        "relative_strength_score": 98.98876404494382
+      },
+      {
+        "sector_id": "THS_881273",
+        "name": "白酒",
+        "momentum_21": -0.004979826116472963,
+        "relative_momentum_21": 0.010605606260222333,
+        "momentum_63": 0.06598620125031318,
+        "relative_momentum_63": 0.18827515489372149,
+        "momentum_126": 0.04494135797058263,
+        "relative_momentum_126": 0.21539716790722263,
+        "above_ma_126": true,
+        "watchlist_eligible": true,
+        "relative_strength_score": 98.08988764044943
+      },
+      {
+        "sector_id": "THS_881132",
+        "name": "黑色家电",
+        "momentum_21": 0.06645170409842405,
+        "relative_momentum_21": 0.08203713647511934,
+        "momentum_63": 0.03646599408732176,
+        "relative_momentum_63": 0.15875494773073007,
+        "momentum_126": -0.005635878822953466,
+        "relative_momentum_126": 0.16481993111368654,
+        "above_ma_126": true,
+        "watchlist_eligible": true,
+        "relative_strength_score": 97.19101123595506
+      },
+      {
+        "sector_id": "THS_881173",
+        "name": "小家电",
+        "momentum_21": -0.02289696010885267,
+        "relative_momentum_21": -0.007311527732157375,
+        "momentum_63": 0.01777218839471839,
+        "relative_momentum_63": 0.1400611420381267,
+        "momentum_126": -0.03338568243757023,
+        "relative_momentum_126": 0.13707012749906977,
+        "above_ma_126": true,
+        "watchlist_eligible": true,
+        "relative_strength_score": 94.26966292134831
+      },
+      {
+        "sector_id": "THS_881156",
+        "name": "保险",
+        "momentum_21": 0.023075906418603687,
+        "relative_momentum_21": 0.03866133879529898,
+        "momentum_63": -0.07066506221573676,
+        "relative_momentum_63": 0.05162389142767154,
+        "momentum_126": 0.09075082273484725,
+        "relative_momentum_126": 0.26120663267148725,
+        "above_ma_126": true,
+        "watchlist_eligible": true,
+        "relative_strength_score": 93.82022471910112
+      },
+      {
+        "sector_id": "THS_881148",
+        "name": "港口航运",
+        "momentum_21": -0.0042403769447644235,
+        "relative_momentum_21": 0.011345055431930873,
+        "momentum_63": -0.07265524479731011,
+        "relative_momentum_63": 0.04963370884609819,
+        "momentum_126": -0.01687385604134406,
+        "relative_momentum_126": 0.15358195389529594,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 91.12359550561798
+      },
+      {
+        "sector_id": "THS_881102",
+        "name": "养殖业",
+        "momentum_21": -0.02382377820940962,
+        "relative_momentum_21": -0.008238345832714322,
+        "momentum_63": -0.08490869091359143,
+        "relative_momentum_63": 0.03738026272981687,
+        "momentum_126": 0.003876824689521108,
+        "relative_momentum_126": 0.1743326346261611,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 90.3370786516854
+      },
+      {
+        "sector_id": "THS_881133",
+        "name": "饮料制造",
+        "momentum_21": -0.0386374027402524,
+        "relative_momentum_21": -0.023051970363557106,
+        "momentum_63": -0.056258482811387234,
+        "relative_momentum_63": 0.06603047083202107,
+        "momentum_126": -0.04200631448321912,
+        "relative_momentum_126": 0.12844949545342088,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 88.98876404494382
+      },
+      {
+        "sector_id": "THS_881149",
+        "name": "公路铁路运输",
+        "momentum_21": -0.05674162599087407,
+        "relative_momentum_21": -0.04115619361417877,
+        "momentum_63": -0.03749495581026785,
+        "relative_momentum_63": 0.08479399783314046,
+        "momentum_126": -0.029000877872606745,
+        "relative_momentum_126": 0.14145493206403326,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 88.65168539325842
+      },
+      {
+        "sector_id": "THS_881151",
+        "name": "机场航运",
+        "momentum_21": -0.05671933626926007,
+        "relative_momentum_21": -0.04113390389256477,
+        "momentum_63": -0.034215926906077665,
+        "relative_momentum_63": 0.08807302673733064,
+        "momentum_126": -0.08947885515327547,
+        "relative_momentum_126": 0.08097695478336453,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 85.3932584269663
+      },
+      {
+        "sector_id": "THS_881134",
+        "name": "食品加工制造",
+        "momentum_21": -0.055749963424116866,
+        "relative_momentum_21": -0.04016453104742157,
+        "momentum_63": -0.06328978145924025,
+        "relative_momentum_63": 0.05899917218416806,
+        "momentum_126": -0.07556962641126441,
+        "relative_momentum_126": 0.09488618352537559,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 84.38202247191012
+      },
+      {
+        "sector_id": "THS_881272",
+        "name": "软件开发",
+        "momentum_21": -0.03657377108531035,
+        "relative_momentum_21": -0.02098833870861505,
+        "momentum_63": -0.09111349199551688,
+        "relative_momentum_63": 0.031175461647891423,
+        "momentum_126": -0.12096372145402845,
+        "relative_momentum_126": 0.04949208848261155,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 80.0
+      },
+      {
+        "sector_id": "THS_881143",
+        "name": "医药商业",
+        "momentum_21": -0.07693732527324515,
+        "relative_momentum_21": -0.06135189289654985,
+        "momentum_63": -0.0918679413393696,
+        "relative_momentum_63": 0.030421012304038708,
+        "momentum_126": -0.06061268410032916,
+        "relative_momentum_126": 0.10984312583631084,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 78.53932584269663
+      },
+      {
+        "sector_id": "THS_881271",
+        "name": "IT服务",
+        "momentum_21": -0.02678909478818836,
+        "relative_momentum_21": -0.011203662411493065,
+        "momentum_63": -0.08931875798944733,
+        "relative_momentum_63": 0.032970195653960976,
+        "momentum_126": -0.14949590555110448,
+        "relative_momentum_126": 0.02095990438553552,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 78.42696629213484
+      },
+      {
+        "sector_id": "THS_881152",
+        "name": "物流",
+        "momentum_21": -0.07185258615897605,
+        "relative_momentum_21": -0.056267153782280754,
+        "momentum_63": -0.11066049427745561,
+        "relative_momentum_63": 0.011628459365952692,
+        "momentum_126": -0.1033757704264423,
+        "relative_momentum_126": 0.0670800395101977,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 74.71910112359551
+      },
+      {
+        "sector_id": "THS_881274",
+        "name": "影视院线",
+        "momentum_21": -0.2111150303014102,
+        "relative_momentum_21": -0.19552959792471492,
+        "momentum_63": 0.011186878749846363,
+        "relative_momentum_63": 0.13347583239325467,
+        "momentum_126": -0.036881695790391356,
+        "relative_momentum_126": 0.13357411414624865,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 74.71910112359551
+      },
+      {
+        "sector_id": "THS_881164",
+        "name": "文化传媒",
+        "momentum_21": -0.15492649249446178,
+        "relative_momentum_21": -0.13934106011776648,
+        "momentum_63": -0.04104360767634119,
+        "relative_momentum_63": 0.08124534596706712,
+        "momentum_126": -0.05605801007189537,
+        "relative_momentum_126": 0.11439779986474463,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 73.03370786516854
+      },
+      {
+        "sector_id": "THS_881268",
+        "name": "工程机械",
+        "momentum_21": -0.048312199251148935,
+        "relative_momentum_21": -0.03272676687445364,
+        "momentum_63": -0.0956149766838128,
+        "relative_momentum_63": 0.026673976959595502,
+        "momentum_126": -0.16021805848764448,
+        "relative_momentum_126": 0.010237751448995525,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 72.92134831460675
+      },
+      {
+        "sector_id": "THS_881269",
+        "name": "轨交设备",
+        "momentum_21": -0.05714777151732797,
+        "relative_momentum_21": -0.041562339140632676,
+        "momentum_63": -0.11091101580370644,
+        "relative_momentum_63": 0.011377937839701868,
+        "momentum_126": -0.13583132131825115,
+        "relative_momentum_126": 0.03462448861838885,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 72.80898876404494
+      },
+      {
+        "sector_id": "THS_881141",
+        "name": "中药",
+        "momentum_21": -0.08254172532197557,
+        "relative_momentum_21": -0.06695629294528027,
+        "momentum_63": -0.1141529927889402,
+        "relative_momentum_63": 0.008135960854468105,
+        "momentum_126": -0.08117549338913621,
+        "relative_momentum_126": 0.08928031654750379,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 72.35955056179775
+      },
+      {
+        "sector_id": "THS_881175",
+        "name": "医疗服务",
+        "momentum_21": -0.1234258171929733,
+        "relative_momentum_21": -0.107840384816278,
+        "momentum_63": -0.10541448689333732,
+        "relative_momentum_63": 0.016874466750070982,
+        "momentum_126": 0.07181931725427404,
+        "relative_momentum_126": 0.24227512719091404,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 72.02247191011236
+      },
+      {
+        "sector_id": "THS_881182",
+        "name": "美容护理",
+        "momentum_21": -0.0525025664148967,
+        "relative_momentum_21": -0.036917134038201405,
+        "momentum_63": -0.1167912784747881,
+        "relative_momentum_63": 0.0054976751686202086,
+        "momentum_126": -0.13867668993255156,
+        "relative_momentum_126": 0.031779120004088446,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 71.68539325842697
+      },
+      {
+        "sector_id": "THS_881157",
+        "name": "证券",
+        "momentum_21": -0.04802306939557344,
+        "relative_momentum_21": -0.03243763701887814,
+        "momentum_63": -0.14555350510406695,
+        "relative_momentum_63": -0.023264551460658645,
+        "momentum_126": -0.06186132844416392,
+        "relative_momentum_126": 0.10859448149247608,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 71.34831460674158
+      },
+      {
+        "sector_id": "THS_881135",
+        "name": "纺织制造",
+        "momentum_21": -0.07726546830720926,
+        "relative_momentum_21": -0.061680035930513966,
+        "momentum_63": -0.11796630529858787,
+        "relative_momentum_63": 0.0043226483448204345,
+        "momentum_126": -0.09492652944274682,
+        "relative_momentum_126": 0.07552928049389318,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 70.89887640449439
+      },
+      {
+        "sector_id": "THS_881160",
+        "name": "旅游及酒店",
+        "momentum_21": -0.04305666563731814,
+        "relative_momentum_21": -0.02747123326062284,
+        "momentum_63": -0.13441657644014715,
+        "relative_momentum_63": -0.012127622796738846,
+        "momentum_126": -0.11017644291284756,
+        "relative_momentum_126": 0.06027936702379244,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 70.89887640449439
+      },
+      {
+        "sector_id": "THS_881103",
+        "name": "农产品加工",
+        "momentum_21": -0.08533957610181686,
+        "relative_momentum_21": -0.06975414372512156,
+        "momentum_63": -0.12585657309573195,
+        "relative_momentum_63": -0.003567619452323645,
+        "momentum_126": -0.07325891895972725,
+        "relative_momentum_126": 0.09719689097691275,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 70.4494382022472
+      },
+      {
+        "sector_id": "THS_881130",
+        "name": "计算机设备",
+        "momentum_21": -0.028340535863853655,
+        "relative_momentum_21": -0.012755103487158359,
+        "momentum_63": -0.12965642279410217,
+        "relative_momentum_63": -0.007367469150693862,
+        "momentum_126": -0.15621917192139956,
+        "relative_momentum_126": 0.014236638015240444,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 70.2247191011236
+      },
+      {
+        "sector_id": "THS_881131",
+        "name": "白色家电",
+        "momentum_21": -0.037295612732097694,
+        "relative_momentum_21": -0.021710180355402398,
+        "momentum_63": -0.13097009826775174,
+        "relative_momentum_63": -0.00868114462434344,
+        "momentum_126": -0.15993456444608578,
+        "relative_momentum_126": 0.01052124549055422,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 67.86516853932584
+      },
+      {
+        "sector_id": "THS_881146",
+        "name": "燃气",
+        "momentum_21": -0.07034645693141028,
+        "relative_momentum_21": -0.05476102455471499,
+        "momentum_63": -0.12861815281584354,
+        "relative_momentum_63": -0.00632919917243524,
+        "momentum_126": -0.1376791272963387,
+        "relative_momentum_126": 0.03277668264030131,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 66.85393258426967
+      },
+      {
+        "sector_id": "THS_881128",
+        "name": "汽车服务及其他",
+        "momentum_21": -0.0862129965919255,
+        "relative_momentum_21": -0.0706275642152302,
+        "momentum_63": -0.13040770291043557,
+        "relative_momentum_63": -0.00811874926702727,
+        "momentum_126": -0.10584642800790789,
+        "relative_momentum_126": 0.06460938192873211,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 65.61797752808988
+      },
+      {
+        "sector_id": "THS_881283",
+        "name": "多元金融",
+        "momentum_21": -0.050342831999791615,
+        "relative_momentum_21": -0.03475739962309632,
+        "momentum_63": -0.1469793328459741,
+        "relative_momentum_63": -0.024690379202565782,
+        "momentum_126": -0.13507476311321276,
+        "relative_momentum_126": 0.03538104682342724,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 64.04494382022472
+      },
+      {
+        "sector_id": "THS_881162",
+        "name": "通信服务",
+        "momentum_21": -0.031246145111201495,
+        "relative_momentum_21": -0.0156607127345062,
+        "momentum_63": -0.1325065635882362,
+        "relative_momentum_63": -0.010217609944827899,
+        "momentum_126": -0.20619307894414418,
+        "relative_momentum_126": -0.03573726900750418,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 63.48314606741573
+      },
+      {
+        "sector_id": "THS_881158",
+        "name": "零售",
+        "momentum_21": -0.08787855467664807,
+        "relative_momentum_21": -0.07229312229995277,
+        "momentum_63": -0.13111059234329903,
+        "relative_momentum_63": -0.008821638699890721,
+        "momentum_126": -0.11838108451722151,
+        "relative_momentum_126": 0.05207472541941849,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 62.69662921348315
+      },
+      {
+        "sector_id": "THS_881136",
+        "name": "服装家纺",
+        "momentum_21": -0.0612159266364104,
+        "relative_momentum_21": -0.045630494259715104,
+        "momentum_63": -0.14314436298650557,
+        "relative_momentum_63": -0.020855409343097264,
+        "momentum_126": -0.16214854691803648,
+        "relative_momentum_126": 0.008307263018603517,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 60.56179775280899
+      },
+      {
+        "sector_id": "THS_881145",
+        "name": "电力",
+        "momentum_21": -0.06696091114044622,
+        "relative_momentum_21": -0.051375478763750926,
+        "momentum_63": -0.11713373843702812,
+        "relative_momentum_63": 0.0051552152063801815,
+        "momentum_126": -0.24443523384487842,
+        "relative_momentum_126": -0.07397942390823842,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 58.764044943820224
+      },
+      {
+        "sector_id": "THS_881178",
+        "name": "教育",
+        "momentum_21": -0.06919272221626427,
+        "relative_momentum_21": -0.05360728983956897,
+        "momentum_63": -0.16791966369383804,
+        "relative_momentum_63": -0.045630710050429735,
+        "momentum_126": -0.07794913456709884,
+        "relative_momentum_126": 0.09250667536954116,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 58.764044943820224
+      },
+      {
+        "sector_id": "THS_881107",
+        "name": "油气开采及服务",
+        "momentum_21": -0.054340478209767396,
+        "relative_momentum_21": -0.0387550458330721,
+        "momentum_63": -0.16142659692110617,
+        "relative_momentum_63": -0.039137643277697864,
+        "momentum_126": -0.1367703344726795,
+        "relative_momentum_126": 0.0336854754639605,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 57.528089887640455
+      },
+      {
+        "sector_id": "THS_881144",
+        "name": "医疗器械",
+        "momentum_21": -0.10194223220913035,
+        "relative_momentum_21": -0.08635679983243505,
+        "momentum_63": -0.14224455244822443,
+        "relative_momentum_63": -0.01995559880481612,
+        "momentum_126": -0.13362294948123266,
+        "relative_momentum_126": 0.036832860455407346,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 56.51685393258427
+      },
+      {
+        "sector_id": "THS_881142",
+        "name": "生物制品",
+        "momentum_21": -0.11607095053793848,
+        "relative_momentum_21": -0.10048551816124318,
+        "momentum_63": -0.1503943610752655,
+        "relative_momentum_63": -0.028105407431857188,
+        "momentum_126": -0.07106359613476787,
+        "relative_momentum_126": 0.09939221380187213,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 56.067415730337075
+      },
+      {
+        "sector_id": "THS_881179",
+        "name": "其他社会服务",
+        "momentum_21": -0.06885954380391335,
+        "relative_momentum_21": -0.05327411142721805,
+        "momentum_63": -0.14647571042202123,
+        "relative_momentum_63": -0.024186756778612928,
+        "momentum_126": -0.1958359305024716,
+        "relative_momentum_126": -0.02538012056583161,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 55.84269662921348
+      },
+      {
+        "sector_id": "THS_881139",
+        "name": "家居用品",
+        "momentum_21": -0.07227818564680433,
+        "relative_momentum_21": -0.05669275327010903,
+        "momentum_63": -0.1524148381441921,
+        "relative_momentum_63": -0.030125884500783795,
+        "momentum_126": -0.17525572009274726,
+        "relative_momentum_126": -0.004799910156107257,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 54.044943820224724
+      },
+      {
+        "sector_id": "THS_881105",
+        "name": "煤炭开采加工",
+        "momentum_21": -0.07177415330657755,
+        "relative_momentum_21": -0.05618872092988225,
+        "momentum_63": -0.15473054094345007,
+        "relative_momentum_63": -0.03244158730004176,
+        "momentum_126": -0.20326855053407122,
+        "relative_momentum_126": -0.03281274059743122,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 51.46067415730337
+      },
+      {
+        "sector_id": "THS_881275",
+        "name": "游戏",
+        "momentum_21": -0.18398872698347923,
+        "relative_momentum_21": -0.16840329460678394,
+        "momentum_63": -0.1453805678852319,
+        "relative_momentum_63": -0.0230916142418236,
+        "momentum_126": -0.13653887836526002,
+        "relative_momentum_126": 0.03391693157137998,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 50.0
+      },
+      {
+        "sector_id": "THS_881140",
+        "name": "化学制药",
+        "momentum_21": -0.10416715909491847,
+        "relative_momentum_21": -0.08858172671822317,
+        "momentum_63": -0.16747731719853054,
+        "relative_momentum_63": -0.045188363555122235,
+        "momentum_126": -0.10474693158992454,
+        "relative_momentum_126": 0.06570887834671546,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 49.21348314606742
+      },
+      {
+        "sector_id": "THS_881165",
+        "name": "综合",
+        "momentum_21": -0.08928807177255937,
+        "relative_momentum_21": -0.07370263939586408,
+        "momentum_63": -0.15972757339603805,
+        "relative_momentum_63": -0.03743861975262974,
+        "momentum_126": -0.17863749469375634,
+        "relative_momentum_126": -0.008181684757116336,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 46.17977528089888
+      },
+      {
+        "sector_id": "THS_881117",
+        "name": "通用设备",
+        "momentum_21": -0.0749064451070186,
+        "relative_momentum_21": -0.05932101273032331,
+        "momentum_63": -0.16775161928535431,
+        "relative_momentum_63": -0.04546266564194601,
+        "momentum_126": -0.21565806226450457,
+        "relative_momentum_126": -0.04520225232786457,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 44.831460674157306
+      },
+      {
+        "sector_id": "THS_881115",
+        "name": "建筑材料",
+        "momentum_21": -0.09993472690940797,
+        "relative_momentum_21": -0.08434929453271267,
+        "momentum_63": -0.1542448922695273,
+        "relative_momentum_63": -0.03195593862611901,
+        "momentum_126": -0.21112357959368577,
+        "relative_momentum_126": -0.04066776965704577,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 43.82022471910112
+      },
+      {
+        "sector_id": "THS_881112",
+        "name": "钢铁",
+        "momentum_21": -0.07723377540897791,
+        "relative_momentum_21": -0.061648343032282615,
+        "momentum_63": -0.1754528624044065,
+        "relative_momentum_63": -0.05316390876099819,
+        "momentum_126": -0.20965523987606915,
+        "relative_momentum_126": -0.03919942993942915,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 42.359550561797754
+      },
+      {
+        "sector_id": "THS_881121",
+        "name": "半导体",
+        "momentum_21": -0.013874661027796886,
+        "relative_momentum_21": 0.00171077134889841,
+        "momentum_63": -0.19547576260757116,
+        "relative_momentum_63": -0.07318680896416285,
+        "momentum_126": -0.22076961765735537,
+        "relative_momentum_126": -0.050313807720715364,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 41.12359550561798
+      },
+      {
+        "sector_id": "THS_881177",
+        "name": "互联网电商",
+        "momentum_21": -0.12728918110468312,
+        "relative_momentum_21": -0.11170374872798783,
+        "momentum_63": -0.1712634346492361,
+        "relative_momentum_63": -0.0489744810058278,
+        "momentum_126": -0.1501032677357479,
+        "relative_momentum_126": 0.02035254220089211,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 40.561797752808985
+      },
+      {
+        "sector_id": "THS_881125",
+        "name": "汽车整车",
+        "momentum_21": -0.09221277773197278,
+        "relative_momentum_21": -0.07662734535527749,
+        "momentum_63": -0.15456249665818533,
+        "relative_momentum_63": -0.03227354301477703,
+        "momentum_126": -0.24821828191470352,
+        "relative_momentum_126": -0.07776247197806352,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 40.33707865168539
+      },
+      {
+        "sector_id": "THS_881153",
+        "name": "房地产",
+        "momentum_21": -0.0926950553751913,
+        "relative_momentum_21": -0.077109622998496,
+        "momentum_63": -0.17254789506012214,
+        "relative_momentum_63": -0.05025894141671383,
+        "momentum_126": -0.2051756688360895,
+        "relative_momentum_126": -0.03471985889944951,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 40.0
+      },
+      {
+        "sector_id": "THS_881263",
+        "name": "农化制品",
+        "momentum_21": -0.06061787924404416,
+        "relative_momentum_21": -0.04503244686734886,
+        "momentum_63": -0.19772740252836551,
+        "relative_momentum_63": -0.07543844888495721,
+        "momentum_126": -0.17282984961909087,
+        "relative_momentum_126": -0.002374039682450868,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 39.662921348314605
+      },
+      {
+        "sector_id": "THS_881265",
+        "name": "塑料制品",
+        "momentum_21": -0.08093338075878942,
+        "relative_momentum_21": -0.06534794838209412,
+        "momentum_63": -0.17483211889394024,
+        "relative_momentum_63": -0.05254316525053193,
+        "momentum_126": -0.22230372640249207,
+        "relative_momentum_126": -0.05184791646585207,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 39.325842696629216
+      },
+      {
+        "sector_id": "THS_881277",
+        "name": "电机",
+        "momentum_21": -0.1026807290464633,
+        "relative_momentum_21": -0.08709529666976801,
+        "momentum_63": -0.1450559313913865,
+        "relative_momentum_63": -0.0227669777479782,
+        "momentum_126": -0.28013156023558794,
+        "relative_momentum_126": -0.10967575029894794,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 39.32584269662921
+      },
+      {
+        "sector_id": "THS_881180",
+        "name": "石油加工贸易",
+        "momentum_21": -0.0932826479913692,
+        "relative_momentum_21": -0.07769721561467391,
+        "momentum_63": -0.17676309458362394,
+        "relative_momentum_63": -0.05447414094021563,
+        "momentum_126": -0.17377646182721096,
+        "relative_momentum_126": -0.003320651890570958,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 38.98876404494382
+      },
+      {
+        "sector_id": "THS_881101",
+        "name": "种植业与林业",
+        "momentum_21": -0.07766363323408498,
+        "relative_momentum_21": -0.06207820085738969,
+        "momentum_63": -0.2129141487373334,
+        "relative_momentum_63": -0.09062519509392508,
+        "momentum_126": -0.11619971902439197,
+        "relative_momentum_126": 0.054256090912248034,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 38.31460674157303
+      },
+      {
+        "sector_id": "THS_881270",
+        "name": "元件",
+        "momentum_21": -0.03961273442091162,
+        "relative_momentum_21": -0.024027302044216325,
+        "momentum_63": -0.1927421007898279,
+        "relative_momentum_63": -0.07045314714641959,
+        "momentum_126": -0.2548254442548815,
+        "relative_momentum_126": -0.08436963431824152,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 37.19101123595506
+      },
+      {
+        "sector_id": "THS_881126",
+        "name": "汽车零部件",
+        "momentum_21": -0.10280254207303974,
+        "relative_momentum_21": -0.08721710969634444,
+        "momentum_63": -0.16074609855789634,
+        "relative_momentum_63": -0.03845714491448804,
+        "momentum_126": -0.2426018065551513,
+        "relative_momentum_126": -0.07214599661851129,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 36.40449438202248
+      },
+      {
+        "sector_id": "THS_881174",
+        "name": "厨卫电器",
+        "momentum_21": -0.15035705925348308,
+        "relative_momentum_21": -0.1347716268767878,
+        "momentum_63": -0.17699832753398204,
+        "relative_momentum_63": -0.05470937389057373,
+        "momentum_126": -0.1431746452589877,
+        "relative_momentum_126": 0.027281164677652292,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 36.17977528089888
+      },
+      {
+        "sector_id": "THS_881169",
+        "name": "贵金属",
+        "momentum_21": -0.060015806395474436,
+        "relative_momentum_21": -0.04443037401877914,
+        "momentum_63": -0.28752424075980376,
+        "relative_momentum_63": -0.16523528711639546,
+        "momentum_126": -0.11504667742776153,
+        "relative_momentum_126": 0.05540913250887847,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 35.842696629213485
+      },
+      {
+        "sector_id": "THS_881108",
+        "name": "化学原料",
+        "momentum_21": -0.07312904161571632,
+        "relative_momentum_21": -0.05754360923902102,
+        "momentum_63": -0.20386547323374693,
+        "relative_momentum_63": -0.08157651959033863,
+        "momentum_126": -0.18232207573235837,
+        "relative_momentum_126": -0.011866265795718367,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 35.73033707865169
+      },
+      {
+        "sector_id": "THS_881116",
+        "name": "建筑装饰",
+        "momentum_21": -0.09336884934582135,
+        "relative_momentum_21": -0.07778341696912605,
+        "momentum_63": -0.17617936533340406,
+        "relative_momentum_63": -0.053890411689995754,
+        "momentum_126": -0.21291340089036215,
+        "relative_momentum_126": -0.042457590953722146,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 35.61797752808989
+      },
+      {
+        "sector_id": "THS_881137",
+        "name": "造纸",
+        "momentum_21": -0.08841705469604955,
+        "relative_momentum_21": -0.07283162231935425,
+        "momentum_63": -0.18343084942797394,
+        "relative_momentum_63": -0.061141895784565636,
+        "momentum_126": -0.21251814850703776,
+        "relative_momentum_126": -0.04206233857039776,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 34.60674157303371
+      },
+      {
+        "sector_id": "THS_881109",
+        "name": "化学制品",
+        "momentum_21": -0.08039623514812233,
+        "relative_momentum_21": -0.06481080277142703,
+        "momentum_63": -0.18861258917389168,
+        "relative_momentum_63": -0.06632363553048337,
+        "momentum_126": -0.22124816506474543,
+        "relative_momentum_126": -0.050792355128105426,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 34.26966292134831
+      },
+      {
+        "sector_id": "THS_881159",
+        "name": "贸易",
+        "momentum_21": -0.10964474183254425,
+        "relative_momentum_21": -0.09405930945584895,
+        "momentum_63": -0.15911850736198363,
+        "relative_momentum_63": -0.036829553718575325,
+        "momentum_126": -0.265917838998457,
+        "relative_momentum_126": -0.095462029061817,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 33.93258426966292
+      },
+      {
+        "sector_id": "THS_881171",
+        "name": "自动化设备",
+        "momentum_21": -0.08639758151641663,
+        "relative_momentum_21": -0.07081214913972134,
+        "momentum_63": -0.1732726868436204,
+        "relative_momentum_63": -0.0509837332002121,
+        "momentum_126": -0.27855906651718165,
+        "relative_momentum_126": -0.10810325658054165,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 33.258426966292134
+      },
+      {
+        "sector_id": "THS_881138",
+        "name": "包装印刷",
+        "momentum_21": -0.08919665481877426,
+        "relative_momentum_21": -0.07361122244207896,
+        "momentum_63": -0.1875382562625263,
+        "relative_momentum_63": -0.06524930261911799,
+        "momentum_126": -0.21713065710927681,
+        "relative_momentum_126": -0.04667484717263681,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 32.58426966292134
+      },
+      {
+        "sector_id": "THS_881122",
+        "name": "光学光电子",
+        "momentum_21": -0.08610804819368412,
+        "relative_momentum_21": -0.07052261581698882,
+        "momentum_63": -0.18162089767988177,
+        "relative_momentum_63": -0.05933194403647346,
+        "momentum_126": -0.2772673599517903,
+        "relative_momentum_126": -0.1068115500151503,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 29.55056179775281
+      },
+      {
+        "sector_id": "THS_881118",
+        "name": "专用设备",
+        "momentum_21": -0.09040284163276036,
+        "relative_momentum_21": -0.07481740925606506,
+        "momentum_63": -0.19381547996703696,
+        "relative_momentum_63": -0.07152652632362866,
+        "momentum_126": -0.24583440490362252,
+        "relative_momentum_126": -0.07537859496698252,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 27.41573033707865
+      },
+      {
+        "sector_id": "THS_881129",
+        "name": "通信设备",
+        "momentum_21": -0.029368114969225312,
+        "relative_momentum_21": -0.013782682592530016,
+        "momentum_63": -0.23152472164219984,
+        "relative_momentum_63": -0.10923576799879153,
+        "momentum_126": -0.3090241684949473,
+        "relative_momentum_126": -0.1385683585583073,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 25.617977528089888
+      },
+      {
+        "sector_id": "THS_881276",
+        "name": "军工电子",
+        "momentum_21": -0.09771995308069115,
+        "relative_momentum_21": -0.08213452070399585,
+        "momentum_63": -0.17964045830165898,
+        "relative_momentum_63": -0.057351504658250674,
+        "momentum_126": -0.28833820748058026,
+        "relative_momentum_126": -0.11788239754394025,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 25.50561797752809
+      },
+      {
+        "sector_id": "THS_881278",
+        "name": "电网设备",
+        "momentum_21": -0.0853040098154213,
+        "relative_momentum_21": -0.069718577438726,
+        "momentum_63": -0.19736782036987321,
+        "relative_momentum_63": -0.07507886672646491,
+        "momentum_126": -0.2835206001304884,
+        "relative_momentum_126": -0.11306479019384841,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 24.494382022471914
+      },
+      {
+        "sector_id": "THS_881266",
+        "name": "橡胶制品",
+        "momentum_21": -0.08494185930671672,
+        "relative_momentum_21": -0.06935642693002142,
+        "momentum_63": -0.210172462004233,
+        "relative_momentum_63": -0.0878835083608247,
+        "momentum_126": -0.25903886307611856,
+        "relative_momentum_126": -0.08858305313947856,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 24.04494382022472
+      },
+      {
+        "sector_id": "THS_881166",
+        "name": "军工装备",
+        "momentum_21": -0.11832645010014653,
+        "relative_momentum_21": -0.10274101772345123,
+        "momentum_63": -0.19487770486845102,
+        "relative_momentum_63": -0.07258875122504271,
+        "momentum_126": -0.23906262087992058,
+        "relative_momentum_126": -0.06860681094328058,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 23.93258426966292
+      },
+      {
+        "sector_id": "THS_881123",
+        "name": "其他电子",
+        "momentum_21": -0.056918099177564296,
+        "relative_momentum_21": -0.041332666800869,
+        "momentum_63": -0.21785780158290236,
+        "relative_momentum_63": -0.09556884793949405,
+        "momentum_126": -0.32264822083912603,
+        "relative_momentum_126": -0.15219241090248603,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 22.80898876404494
+      },
+      {
+        "sector_id": "THS_881181",
+        "name": "环境治理",
+        "momentum_21": -0.10188493673411358,
+        "relative_momentum_21": -0.08629950435741829,
+        "momentum_63": -0.2097467794509963,
+        "relative_momentum_63": -0.08745782580758799,
+        "momentum_126": -0.24019925040323997,
+        "relative_momentum_126": -0.06974344046659997,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 21.685393258426966
+      },
+      {
+        "sector_id": "THS_881280",
+        "name": "风电设备",
+        "momentum_21": -0.14221290157792577,
+        "relative_momentum_21": -0.12662746920123047,
+        "momentum_63": -0.1811571527145044,
+        "relative_momentum_63": -0.05886819907109608,
+        "momentum_126": -0.33418041876147064,
+        "relative_momentum_126": -0.16372460882483064,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 20.000000000000004
+      },
+      {
+        "sector_id": "THS_881264",
+        "name": "化学纤维",
+        "momentum_21": -0.10750747713728637,
+        "relative_momentum_21": -0.09192204476059107,
+        "momentum_63": -0.2106916146092147,
+        "relative_momentum_63": -0.0884026609658064,
+        "momentum_126": -0.23855865147142574,
+        "relative_momentum_126": -0.06810284153478574,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 19.8876404494382
+      },
+      {
+        "sector_id": "THS_881124",
+        "name": "消费电子",
+        "momentum_21": -0.09365822820666503,
+        "relative_momentum_21": -0.07807279582996973,
+        "momentum_63": -0.20868418110465692,
+        "relative_momentum_63": -0.08639522746124861,
+        "momentum_126": -0.27592350087632245,
+        "relative_momentum_126": -0.10546769093968245,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 19.775280898876403
+      },
+      {
+        "sector_id": "THS_881172",
+        "name": "电子化学品",
+        "momentum_21": -0.043979421309326416,
+        "relative_momentum_21": -0.02839398893263112,
+        "momentum_63": -0.2625576758859812,
+        "relative_momentum_63": -0.14026872224257292,
+        "momentum_126": -0.3395313488706666,
+        "relative_momentum_126": -0.1690755389340266,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 19.55056179775281
+      },
+      {
+        "sector_id": "THS_881114",
+        "name": "金属新材料",
+        "momentum_21": -0.08856546604373505,
+        "relative_momentum_21": -0.07298003366703976,
+        "momentum_63": -0.2064515493421164,
+        "relative_momentum_63": -0.0841625956987081,
+        "momentum_126": -0.3402473045359441,
+        "relative_momentum_126": -0.1697914945993041,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 18.314606741573037
+      },
+      {
+        "sector_id": "THS_881284",
+        "name": "环保设备",
+        "momentum_21": -0.09236995555883143,
+        "relative_momentum_21": -0.07678452318213613,
+        "momentum_63": -0.24520177448148517,
+        "relative_momentum_63": -0.12291282083807686,
+        "momentum_126": -0.2623793411162185,
+        "relative_momentum_126": -0.09192353117957852,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 15.730337078651685
+      },
+      {
+        "sector_id": "THS_881282",
+        "name": "其他电源设备",
+        "momentum_21": -0.08808987142772362,
+        "relative_momentum_21": -0.07250443905102832,
+        "momentum_63": -0.24402883004668507,
+        "relative_momentum_63": -0.12173987640327677,
+        "momentum_126": -0.3516337259232334,
+        "relative_momentum_126": -0.18117791598659339,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 12.47191011235955
+      },
+      {
+        "sector_id": "THS_881168",
+        "name": "工业金属",
+        "momentum_21": -0.1071824864023535,
+        "relative_momentum_21": -0.09159705402565821,
+        "momentum_63": -0.26093548096648356,
+        "relative_momentum_63": -0.13864652732307525,
+        "momentum_126": -0.25932920367323953,
+        "relative_momentum_126": -0.08887339373659953,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 12.02247191011236
+      },
+      {
+        "sector_id": "THS_881281",
+        "name": "电池",
+        "momentum_21": -0.13479691940107974,
+        "relative_momentum_21": -0.11921148702438444,
+        "momentum_63": -0.2217950929960364,
+        "relative_momentum_63": -0.09950613935262809,
+        "momentum_126": -0.35048954003668964,
+        "relative_momentum_126": -0.18003373010004964,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 7.640449438202248
+      },
+      {
+        "sector_id": "THS_881279",
+        "name": "光伏设备",
+        "momentum_21": -0.19721286789630343,
+        "relative_momentum_21": -0.18162743551960814,
+        "momentum_63": -0.216720347198622,
+        "relative_momentum_63": -0.09443139355521368,
+        "momentum_126": -0.3668342327094989,
+        "relative_momentum_126": -0.19637842277285888,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 6.741573033707866
+      },
+      {
+        "sector_id": "THS_881167",
+        "name": "非金属材料",
+        "momentum_21": -0.14253569489308748,
+        "relative_momentum_21": -0.1269502625163922,
+        "momentum_63": -0.24674072645978706,
+        "relative_momentum_63": -0.12445177281637876,
+        "momentum_126": -0.3384017247088458,
+        "relative_momentum_126": -0.16794591477220577,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 5.955056179775282
+      },
+      {
+        "sector_id": "THS_881170",
+        "name": "小金属",
+        "momentum_21": -0.12893185232364412,
+        "relative_momentum_21": -0.11334641994694883,
+        "momentum_63": -0.26763452923235664,
+        "relative_momentum_63": -0.14534557558894834,
+        "momentum_126": -0.32735413093247756,
+        "relative_momentum_126": -0.15689832099583756,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 5.617977528089888
+      },
+      {
+        "sector_id": "THS_881267",
+        "name": "能源金属",
+        "momentum_21": -0.0968595411999118,
+        "relative_momentum_21": -0.0812741088232165,
+        "momentum_63": -0.32480017035019204,
+        "relative_momentum_63": -0.20251121670678374,
+        "momentum_126": -0.44384862001409064,
+        "relative_momentum_126": -0.27339281007745064,
+        "above_ma_126": false,
+        "watchlist_eligible": false,
+        "relative_strength_score": 5.168539325842697
+      }
+    ]
+  },
+  "facts": {
+    "fund.000051.start_date": "2023-01-03",
+    "fund.000051.end_date": "2026-12-08",
+    "fund.000051.observations": 954,
+    "fund.000051.return_periods": 953,
+    "fund.000051.cumulative_return": 0.1322488875920942,
+    "fund.000051.annualized_volatility": 0.16587693806462486,
+    "fund.000051.max_drawdown": 0.21635919696147543,
+    "fund.000051.periods_per_year": 252,
+    "fund.000051.name": "华夏沪深300ETF联接A",
+    "fund.000051.asset_class": "domestic_equity",
+    "fund.000051.peer_group": "csi300",
+    "fund.000051.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.000051.management_fee": "0.15%（每年）",
+    "fund.000051.custody_fee": "0.05%（每年）",
+    "fund.000051.service_fee": "0.00%（每年）",
+    "fund.000051.profile": {
+      "基金全称": "华夏沪深300交易型开放式指数证券投资基金联接基金",
+      "基金简称": "华夏沪深300ETF联接A",
+      "基金代码": "000051（前端）",
+      "基金类型": "指数型-股票",
+      "发行日期": "2009年07月06日",
+      "成立日期/规模": "2009年07月10日 / 247.720亿份",
+      "净资产规模": "114.34亿元（截止至：2026年09月30日）",
+      "份额规模": "68.3187亿份（截止至：2026年09月30日）",
+      "基金管理人": "华夏基金",
+      "基金托管人": "工商银行",
+      "基金经理人": "赵宗庭",
+      "成立来分红": "每份累计0.00元（0次）",
+      "管理费率": "0.15%（每年）",
+      "托管费率": "0.05%（每年）",
+      "销售服务费率": "0.00%（每年）",
+      "最高认购费率": "1.00%（前端）",
+      "业绩比较基准": "沪深300指数收益率*95%+1%(指年收益率,评价时应按期间折算)",
+      "跟踪标的": "沪深300指数"
+    },
+    "fund.000051.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "开放申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "支持"
+          ],
+          [
+            "普通回活期宝",
+            "支持",
+            "极速回活期宝",
+            "支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "10.00元",
+            "定投起点",
+            "10.00元",
+            "日累计申购限额",
+            "无限额"
+          ],
+          [
+            "首次购买",
+            "10.00元",
+            "追加购买",
+            "10.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "1.00份",
+            "部分赎回最低保留份额",
+            "1.00份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+1",
+            "卖出确认日",
+            "T+1"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.15%（每年）",
+            "托管费率",
+            "0.05%（每年）",
+            "销售服务费率",
+            "0.00%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "1.00%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.80%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.50%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "1.20% | 0.12%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.90% | 0.09%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.60% | 0.06%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于7天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天，小于1年",
+            "0.50%"
+          ],
+          [
+            "大于等于1年",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.000051.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2024-11-25",
+            "至今",
+            "赵宗庭",
+            "2年又15天",
+            "8.40%"
+          ],
+          [
+            "2017-04-17",
+            "2024-11-24",
+            "张弘弢 赵宗庭",
+            "7年又223天",
+            "27.65%"
+          ],
+          [
+            "2017-03-24",
+            "2017-04-16",
+            "张弘弢",
+            "23天",
+            "0.81%"
+          ],
+          [
+            "2009-07-10",
+            "2017-03-23",
+            "方军 张弘弢",
+            "7年又258天",
+            "10.80%"
+          ]
+        ]
+      }
+    ],
+    "fund.000051.published_holdings": [
+      {
+        "序号": 111,
+        "股票代码": "688825",
+        "股票名称": "长鑫科技",
+        "占净值比例": 0.08,
+        "持股数": 29.52,
+        "持仓市值": 1141.13,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 112,
+        "股票代码": "300308",
+        "股票名称": "中际旭创",
+        "占净值比例": 0.04,
+        "持股数": 0.74,
+        "持仓市值": 601.48,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 113,
+        "股票代码": "300750",
+        "股票名称": "宁德时代",
+        "占净值比例": 0.04,
+        "持股数": 1.74,
+        "持仓市值": 507.11,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 114,
+        "股票代码": "300502",
+        "股票名称": "新易盛",
+        "占净值比例": 0.03,
+        "持股数": 0.93,
+        "持仓市值": 362.39,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 115,
+        "股票代码": "000333",
+        "股票名称": "美的集团",
+        "占净值比例": 0.02,
+        "持股数": 3.21,
+        "持仓市值": 257.12,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 116,
+        "股票代码": "601318",
+        "股票名称": "中国平安",
+        "占净值比例": 0.02,
+        "持股数": 4.37,
+        "持仓市值": 232.86,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 117,
+        "股票代码": "600036",
+        "股票名称": "招商银行",
+        "占净值比例": 0.01,
+        "持股数": 5.07,
+        "持仓市值": 209.19,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 118,
+        "股票代码": "002371",
+        "股票名称": "北方华创",
+        "占净值比例": 0.01,
+        "持股数": 0.28,
+        "持仓市值": 174.01,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 119,
+        "股票代码": "002475",
+        "股票名称": "立讯精密",
+        "占净值比例": 0.01,
+        "持股数": 3.36,
+        "持仓市值": 166.08,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 120,
+        "股票代码": "300059",
+        "股票名称": "东方财富",
+        "占净值比例": 0.01,
+        "持股数": 8.47,
+        "持仓市值": 150.72,
+        "季度": "2026年3季度股票投资明细"
+      }
+    ],
+    "fund.000051.published_industry_allocation": [
+      {
+        "序号": 1,
+        "行业类别": "制造业",
+        "占净值比例": 0.59,
+        "市值": 8202.311928,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 2,
+        "行业类别": "金融业",
+        "占净值比例": 0.17,
+        "市值": 2303.640192,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 3,
+        "行业类别": "信息传输、软件和信息技术服务业",
+        "占净值比例": 0.05,
+        "市值": 664.405776,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 4,
+        "行业类别": "交通运输、仓储和邮政业",
+        "占净值比例": 0.02,
+        "市值": 294.358224,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 5,
+        "行业类别": "采矿业",
+        "占净值比例": 0.02,
+        "市值": 254.310975,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 6,
+        "行业类别": "农、林、牧、渔业",
+        "占净值比例": 0.01,
+        "市值": 130.2081,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 7,
+        "行业类别": "建筑业",
+        "占净值比例": 0.01,
+        "市值": 119.670083,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 8,
+        "行业类别": "电力、热力、燃气及水生产和供应业",
+        "占净值比例": 0.01,
+        "市值": 73.65006,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 9,
+        "行业类别": "房地产业",
+        "占净值比例": 0.0,
+        "市值": 59.306358,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 10,
+        "行业类别": "租赁和商务服务业",
+        "占净值比例": 0.0,
+        "市值": 46.9957,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 11,
+        "行业类别": "科学研究和技术服务业",
+        "占净值比例": 0.0,
+        "市值": 23.00925,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 12,
+        "行业类别": "文化、体育和娱乐业",
+        "占净值比例": 0.0,
+        "市值": 10.8603,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 13,
+        "行业类别": "卫生和社会工作",
+        "占净值比例": 0.0,
+        "市值": 7.669578,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 14,
+        "行业类别": "批发和零售业",
+        "占净值比例": 0.0,
+        "市值": 6.3965,
+        "截止时间": "2026-09-30"
+      }
+    ],
+    "fund.000051.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [],
+      "source_rows": 4235
+    },
+    "fund.110020.start_date": "2023-01-03",
+    "fund.110020.end_date": "2026-12-08",
+    "fund.110020.observations": 954,
+    "fund.110020.return_periods": 953,
+    "fund.110020.cumulative_return": 0.13567873457421786,
+    "fund.110020.annualized_volatility": 0.1634243875723614,
+    "fund.110020.max_drawdown": 0.21417252963174016,
+    "fund.110020.periods_per_year": 252,
+    "fund.110020.name": "易方达沪深300ETF联接A",
+    "fund.110020.asset_class": "domestic_equity",
+    "fund.110020.peer_group": "csi300",
+    "fund.110020.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.110020.management_fee": "0.15%（每年）",
+    "fund.110020.custody_fee": "0.05%（每年）",
+    "fund.110020.service_fee": "0.00%（每年）",
+    "fund.110020.profile": {
+      "基金全称": "易方达沪深300交易型开放式指数发起式证券投资基金联接基金",
+      "基金简称": "易方达沪深300ETF联接A",
+      "基金代码": "110020（前端）",
+      "基金类型": "指数型-股票",
+      "发行日期": "2009年07月28日",
+      "成立日期/规模": "2009年08月26日 / 167.463亿份",
+      "净资产规模": "158.24亿元（截止至：2026年09月30日）",
+      "份额规模": "88.1898亿份（截止至：2026年09月30日）",
+      "基金管理人": "易方达基金",
+      "基金托管人": "建设银行",
+      "基金经理人": "余海燕、庞亚平",
+      "成立来分红": "每份累计0.00元（0次）",
+      "管理费率": "0.15%（每年）",
+      "托管费率": "0.05%（每年）",
+      "销售服务费率": "0.00%（每年）",
+      "最高认购费率": "1.00%（前端）",
+      "业绩比较基准": "沪深300指数收益率*95%+活期存款利率(税后)*5%",
+      "跟踪标的": "沪深300指数"
+    },
+    "fund.110020.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "开放申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "支持"
+          ],
+          [
+            "普通回活期宝",
+            "支持",
+            "极速回活期宝",
+            "支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "10.00元",
+            "定投起点",
+            "10.00元",
+            "日累计申购限额",
+            "无限额"
+          ],
+          [
+            "首次购买",
+            "10.00元",
+            "追加购买",
+            "10.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "---份",
+            "部分赎回最低保留份额",
+            "---份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+1",
+            "卖出确认日",
+            "T+1"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.15%（每年）",
+            "托管费率",
+            "0.05%（每年）",
+            "销售服务费率",
+            "0.00%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "1.00%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.60%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.20%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "1.20% | 0.12%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.80% | 0.08%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.20% | 0.02%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于等于6天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天，小于等于364天",
+            "0.50%"
+          ],
+          [
+            "大于等于365天，小于等于729天",
+            "0.25%"
+          ],
+          [
+            "大于等于730天",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.110020.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2022-12-15",
+            "至今",
+            "余海燕 庞亚平",
+            "3年又361天",
+            "11.39%"
+          ],
+          [
+            "2020-03-18",
+            "2022-12-14",
+            "余海燕",
+            "2年又271天",
+            "14.40%"
+          ],
+          [
+            "2017-06-23",
+            "2020-03-17",
+            "余海燕 杨俊",
+            "2年又268天",
+            "8.62%"
+          ],
+          [
+            "2016-04-16",
+            "2017-06-22",
+            "林伟斌 余海燕",
+            "1年又67天",
+            "13.31%"
+          ],
+          [
+            "2013-11-14",
+            "2016-04-15",
+            "林伟斌",
+            "2年又153天",
+            "44.82%"
+          ],
+          [
+            "2011-01-01",
+            "2013-11-13",
+            "张胜记",
+            "2年又317天",
+            "-22.72%"
+          ],
+          [
+            "2009-08-26",
+            "2010-12-31",
+            "林飞",
+            "1年又127天",
+            "-5.50%"
+          ]
+        ]
+      }
+    ],
+    "fund.110020.published_holdings": [
+      {
+        "序号": 111,
+        "股票代码": "688825",
+        "股票名称": "长鑫科技",
+        "占净值比例": 0.05,
+        "持股数": 29.52,
+        "持仓市值": 1141.13,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 112,
+        "股票代码": "300308",
+        "股票名称": "中际旭创",
+        "占净值比例": 0.02,
+        "持股数": 0.77,
+        "持仓市值": 622.5,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 113,
+        "股票代码": "300750",
+        "股票名称": "宁德时代",
+        "占净值比例": 0.02,
+        "持股数": 1.83,
+        "持仓市值": 532.73,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 114,
+        "股票代码": "600519",
+        "股票名称": "贵州茅台",
+        "占净值比例": 0.02,
+        "持股数": 0.32,
+        "持仓市值": 402.76,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 115,
+        "股票代码": "601088",
+        "股票名称": "中国神华",
+        "占净值比例": 0.02,
+        "持股数": 8.0,
+        "持仓市值": 382.4,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 116,
+        "股票代码": "300502",
+        "股票名称": "新易盛",
+        "占净值比例": 0.01,
+        "持股数": 0.96,
+        "持仓市值": 374.22,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 117,
+        "股票代码": "601318",
+        "股票名称": "中国平安",
+        "占净值比例": 0.01,
+        "持股数": 5.41,
+        "持仓市值": 288.41,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 118,
+        "股票代码": "000333",
+        "股票名称": "美的集团",
+        "占净值比例": 0.01,
+        "持股数": 3.36,
+        "持仓市值": 269.14,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 119,
+        "股票代码": "600036",
+        "股票名称": "招商银行",
+        "占净值比例": 0.01,
+        "持股数": 6.4,
+        "持仓市值": 264.25,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 120,
+        "股票代码": "601899",
+        "股票名称": "紫金矿业",
+        "占净值比例": 0.01,
+        "持股数": 8.63,
+        "持仓市值": 257.11,
+        "季度": "2026年3季度股票投资明细"
+      }
+    ],
+    "fund.110020.published_industry_allocation": [
+      {
+        "序号": 1,
+        "行业类别": "制造业",
+        "占净值比例": 0.41,
+        "市值": 10299.971262,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 2,
+        "行业类别": "金融业",
+        "占净值比例": 0.11,
+        "市值": 2762.699697,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 3,
+        "行业类别": "采矿业",
+        "占净值比例": 0.04,
+        "市值": 1058.39336,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 4,
+        "行业类别": "信息传输、软件和信息技术服务业",
+        "占净值比例": 0.04,
+        "市值": 889.853205,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 5,
+        "行业类别": "交通运输、仓储和邮政业",
+        "占净值比例": 0.02,
+        "市值": 462.62846,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 6,
+        "行业类别": "电力、热力、燃气及水生产和供应业",
+        "占净值比例": 0.02,
+        "市值": 461.810698,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 7,
+        "行业类别": "科学研究和技术服务业",
+        "占净值比例": 0.01,
+        "市值": 214.1952,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 8,
+        "行业类别": "建筑业",
+        "占净值比例": 0.01,
+        "市值": 170.358232,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 9,
+        "行业类别": "农、林、牧、渔业",
+        "占净值比例": 0.01,
+        "市值": 135.7209,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 10,
+        "行业类别": "租赁和商务服务业",
+        "占净值比例": 0.0,
+        "市值": 82.6205,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 11,
+        "行业类别": "房地产业",
+        "占净值比例": 0.0,
+        "市值": 68.973,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 12,
+        "行业类别": "批发和零售业",
+        "占净值比例": 0.0,
+        "市值": 27.274944,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 13,
+        "行业类别": "卫生和社会工作",
+        "占净值比例": 0.0,
+        "市值": 25.6956,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 14,
+        "行业类别": "文化、体育和娱乐业",
+        "占净值比例": 0.0,
+        "市值": 11.1894,
+        "截止时间": "2026-09-30"
+      }
+    ],
+    "fund.110020.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [],
+      "source_rows": 4201
+    },
+    "fund.003358.start_date": "2023-01-03",
+    "fund.003358.end_date": "2026-12-08",
+    "fund.003358.observations": 954,
+    "fund.003358.return_periods": 953,
+    "fund.003358.cumulative_return": 0.19905324961258497,
+    "fund.003358.annualized_volatility": 0.020226386299628668,
+    "fund.003358.max_drawdown": 0.02770912903467382,
+    "fund.003358.periods_per_year": 252,
+    "fund.003358.name": "易方达中债7-10年期国开行债券指数A",
+    "fund.003358.asset_class": "bond",
+    "fund.003358.peer_group": "policy_bank_7_10y",
+    "fund.003358.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.003358.management_fee": "0.15%（每年）",
+    "fund.003358.custody_fee": "0.05%（每年）",
+    "fund.003358.service_fee": "0.00%（每年）",
+    "fund.003358.profile": {
+      "基金全称": "易方达中债7-10年期国开行债券指数证券投资基金",
+      "基金简称": "易方达中债7-10年期国开行债券指数A",
+      "基金代码": "003358（前端）",
+      "基金类型": "指数型-固收",
+      "发行日期": "2016年09月22日",
+      "成立日期/规模": "2016年09月27日 / 27.577亿份",
+      "净资产规模": "40.47亿元（截止至：2026年09月30日）",
+      "份额规模": "30.2941亿份（截止至：2026年09月30日）",
+      "基金管理人": "易方达基金",
+      "基金托管人": "农业银行",
+      "基金经理人": "杨真",
+      "成立来分红": "每份累计0.13元（16次）",
+      "管理费率": "0.15%（每年）",
+      "托管费率": "0.05%（每年）",
+      "销售服务费率": "0.00%（每年）",
+      "最高认购费率": "0.60%（前端） 天天基金优惠费率：0.06%（前端）",
+      "业绩比较基准": "中债-7-10年期国开行债券指数收益率",
+      "跟踪标的": "中债7-10年国开行债券全价(总值)指数"
+    },
+    "fund.003358.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "开放申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "支持"
+          ],
+          [
+            "普通回活期宝",
+            "支持",
+            "极速回活期宝",
+            "支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "10.00元",
+            "定投起点",
+            "10.00元",
+            "日累计申购限额",
+            "无限额"
+          ],
+          [
+            "首次购买",
+            "10.00元",
+            "追加购买",
+            "10.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "---份",
+            "部分赎回最低保留份额",
+            "---份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+1",
+            "卖出确认日",
+            "T+1"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.15%（每年）",
+            "托管费率",
+            "0.05%（每年）",
+            "销售服务费率",
+            "0.00%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "0.60% | 0.06%"
+          ],
+          [
+            "大于等于100万元，小于200万元",
+            "0.40% | 0.04%"
+          ],
+          [
+            "大于等于200万元，小于500万元",
+            "0.20% | 0.02%"
+          ],
+          [
+            "大于等于500万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "0.50% | 0.05%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.30% | 0.03%"
+          ],
+          [
+            "大于等于500万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于等于6天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天，小于等于364天",
+            "0.10%"
+          ],
+          [
+            "大于等于365天，小于等于729天",
+            "0.05%"
+          ],
+          [
+            "大于等于730天",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.003358.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2022-06-18",
+            "至今",
+            "杨真",
+            "4年又176天",
+            "22.47%"
+          ],
+          [
+            "2020-11-28",
+            "2022-06-17",
+            "胡剑 杨真",
+            "1年又201天",
+            "9.70%"
+          ],
+          [
+            "2020-03-10",
+            "2020-11-27",
+            "胡剑",
+            "262天",
+            "-1.68%"
+          ],
+          [
+            "2019-10-29",
+            "2020-03-09",
+            "张雅君",
+            "132天",
+            "6.87%"
+          ],
+          [
+            "2017-02-15",
+            "2019-10-28",
+            "张雅君 王晓晨",
+            "2年又255天",
+            "11.45%"
+          ],
+          [
+            "2017-02-14",
+            "2017-02-14",
+            "张雅君",
+            "0天",
+            "0.00%"
+          ],
+          [
+            "2017-02-08",
+            "2017-02-13",
+            "张雅君 王晓晨",
+            "5天",
+            "0.35%"
+          ],
+          [
+            "2016-09-27",
+            "2017-02-07",
+            "张雅君",
+            "133天",
+            "-6.04%"
+          ]
+        ]
+      }
+    ],
+    "fund.003358.published_holdings": [
+      {
+        "序号": 1,
+        "债券代码": "250205",
+        "债券名称": "25国开05",
+        "占净值比例": 20.62,
+        "持仓市值": 276402.05,
+        "季度": "2026年3季度债券投资明细"
+      },
+      {
+        "序号": 2,
+        "债券代码": "250210",
+        "债券名称": "25国开10",
+        "占净值比例": 17.05,
+        "持仓市值": 228549.45,
+        "季度": "2026年3季度债券投资明细"
+      },
+      {
+        "序号": 3,
+        "债券代码": "240210",
+        "债券名称": "24国开10",
+        "占净值比例": 16.81,
+        "持仓市值": 225274.93,
+        "季度": "2026年3季度债券投资明细"
+      },
+      {
+        "序号": 4,
+        "债券代码": "250215",
+        "债券名称": "25国开15",
+        "占净值比例": 14.91,
+        "持仓市值": 199889.32,
+        "季度": "2026年3季度债券投资明细"
+      },
+      {
+        "序号": 5,
+        "债券代码": "260210",
+        "债券名称": "26国开10",
+        "占净值比例": 12.5,
+        "持仓市值": 167613.78,
+        "季度": "2026年3季度债券投资明细"
+      }
+    ],
+    "fund.003358.published_industry_allocation": [],
+    "fund.003358.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [
+        {
+          "date": "2023-02-22",
+          "cash_per_unit": 0.005,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2023-04-25",
+          "cash_per_unit": 0.0075,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2023-07-24",
+          "cash_per_unit": 0.0073999999999999995,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2023-11-01",
+          "cash_per_unit": 0.007000000000000001,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2024-10-31",
+          "cash_per_unit": 0.018,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2025-06-19",
+          "cash_per_unit": 0.007000000000000001,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2026-06-15",
+          "cash_per_unit": 0.014499999999999999,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2026-09-17",
+          "cash_per_unit": 0.01,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2026-12-07",
+          "cash_per_unit": 0.0085,
+          "original_text": "分红：每10份派现金元"
+        }
+      ],
+      "source_rows": 2468
+    },
+    "fund.006484.start_date": "2023-01-03",
+    "fund.006484.end_date": "2026-12-08",
+    "fund.006484.observations": 954,
+    "fund.006484.return_periods": 953,
+    "fund.006484.cumulative_return": 0.12395028438121769,
+    "fund.006484.annualized_volatility": 0.008878523935875,
+    "fund.006484.max_drawdown": 0.010705402007088693,
+    "fund.006484.periods_per_year": 252,
+    "fund.006484.name": "广发中债1-3年国开债指数A",
+    "fund.006484.asset_class": "bond",
+    "fund.006484.peer_group": "policy_bank_1_3y",
+    "fund.006484.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.006484.management_fee": "0.15%（每年）",
+    "fund.006484.custody_fee": "0.05%（每年）",
+    "fund.006484.service_fee": "0.00%（每年）",
+    "fund.006484.profile": {
+      "基金全称": "广发中债1-3年国开行债券指数证券投资基金",
+      "基金简称": "广发中债1-3年国开债指数A",
+      "基金代码": "006484（前端）",
+      "基金类型": "指数型-固收",
+      "发行日期": "2018年11月12日",
+      "成立日期/规模": "2018年11月14日 / 213.704亿份",
+      "净资产规模": "32.67亿元（截止至：2026年09月30日）",
+      "份额规模": "30.89亿份（截止至：2026年09月30日）",
+      "基金管理人": "广发基金",
+      "基金托管人": "浦发银行",
+      "基金经理人": "郎振东、高翔",
+      "成立来分红": "每份累计0.19元（31次）",
+      "管理费率": "0.15%（每年）",
+      "托管费率": "0.05%（每年）",
+      "销售服务费率": "0.00%（每年）",
+      "最高认购费率": "0.40%（前端）",
+      "业绩比较基准": "中债-1-3年国开行债券指数收益率*95%+银行活期存款利率(税后)*5%",
+      "跟踪标的": "中债-1-3年国开行债券全价(总值)指数"
+    },
+    "fund.006484.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "开放申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "支持"
+          ],
+          [
+            "普通回活期宝",
+            "支持",
+            "极速回活期宝",
+            "支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "10.00元",
+            "定投起点",
+            "10.00元",
+            "日累计申购限额",
+            "无限额"
+          ],
+          [
+            "首次购买",
+            "10.00元",
+            "追加购买",
+            "10.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "1.00份",
+            "部分赎回最低保留份额",
+            "1.00份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+1",
+            "卖出确认日",
+            "T+1"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.15%（每年）",
+            "托管费率",
+            "0.05%（每年）",
+            "销售服务费率",
+            "0.00%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "0.40%"
+          ],
+          [
+            "大于等于100万元，小于200万元",
+            "0.25%"
+          ],
+          [
+            "大于等于200万元，小于500万元",
+            "0.10%"
+          ],
+          [
+            "大于等于500万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "0.50% | 0.05%"
+          ],
+          [
+            "大于等于100万元，小于200万元",
+            "0.30% | 0.03%"
+          ],
+          [
+            "大于等于200万元，小于500万元",
+            "0.15% | 0.015%"
+          ],
+          [
+            "大于等于500万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于7天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天，小于30天",
+            "0.10%"
+          ],
+          [
+            "大于等于30天",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.006484.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2022-08-09",
+            "至今",
+            "郎振东 高翔",
+            "4年又124天",
+            "12.82%"
+          ],
+          [
+            "2022-07-11",
+            "2022-08-08",
+            "郎振东",
+            "28天",
+            "0.88%"
+          ],
+          [
+            "2019-12-23",
+            "2022-07-10",
+            "李伟",
+            "2年又200天",
+            "8.20%"
+          ],
+          [
+            "2018-11-21",
+            "2019-12-22",
+            "王予柯 李伟",
+            "1年又31天",
+            "3.68%"
+          ],
+          [
+            "2018-11-14",
+            "2018-11-20",
+            "王予柯",
+            "6天",
+            "0.03%"
+          ]
+        ]
+      }
+    ],
+    "fund.006484.published_holdings": [
+      {
+        "序号": 1,
+        "债券代码": "180205.IB",
+        "债券名称": "18国开05",
+        "占净值比例": 19.1,
+        "持仓市值": 101340.04,
+        "季度": "2026年3季度债券投资明细"
+      },
+      {
+        "序号": 2,
+        "债券代码": "09250202.IB",
+        "债券名称": "25国开清发02",
+        "占净值比例": 19.04,
+        "持仓市值": 101032.27,
+        "季度": "2026年3季度债券投资明细"
+      },
+      {
+        "序号": 3,
+        "债券代码": "180210.IB",
+        "债券名称": "18国开10",
+        "占净值比例": 12.33,
+        "持仓市值": 65424.23,
+        "季度": "2026年3季度债券投资明细"
+      },
+      {
+        "序号": 4,
+        "债券代码": "210204.IB",
+        "债券名称": "21国开04",
+        "占净值比例": 5.14,
+        "持仓市值": 27299.43,
+        "季度": "2026年3季度债券投资明细"
+      },
+      {
+        "序号": 5,
+        "债券代码": "09240203.IB",
+        "债券名称": "24国开清发03",
+        "占净值比例": 4.55,
+        "持仓市值": 24135.12,
+        "季度": "2026年3季度债券投资明细"
+      }
+    ],
+    "fund.006484.published_industry_allocation": [],
+    "fund.006484.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [
+        {
+          "date": "2023-01-13",
+          "cash_per_unit": 0.004200000000000001,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2023-04-14",
+          "cash_per_unit": 0.020999999999999998,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2023-06-26",
+          "cash_per_unit": 0.0104,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2023-08-18",
+          "cash_per_unit": 0.0155,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2024-01-11",
+          "cash_per_unit": 0.0021000000000000003,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2024-03-13",
+          "cash_per_unit": 0.0025,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2024-07-11",
+          "cash_per_unit": 0.0036,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2024-10-18",
+          "cash_per_unit": 0.0041,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2025-01-14",
+          "cash_per_unit": 0.0043,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2025-04-14",
+          "cash_per_unit": 0.0045,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2025-07-11",
+          "cash_per_unit": 0.0048000000000000004,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2025-10-21",
+          "cash_per_unit": 0.005,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2026-01-14",
+          "cash_per_unit": 0.0055,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2026-03-26",
+          "cash_per_unit": 0.0054,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2026-05-27",
+          "cash_per_unit": 0.0076,
+          "original_text": "分红：每10份派现金元"
+        },
+        {
+          "date": "2026-08-24",
+          "cash_per_unit": 0.0060999999999999995,
+          "original_text": "分红：每10份派现金元"
+        }
+      ],
+      "source_rows": 1961
+    },
+    "fund.050025.start_date": "2023-01-03",
+    "fund.050025.end_date": "2026-12-08",
+    "fund.050025.observations": 954,
+    "fund.050025.return_periods": 953,
+    "fund.050025.cumulative_return": 0.7596237530963361,
+    "fund.050025.annualized_volatility": 0.1471133687465641,
+    "fund.050025.max_drawdown": 0.17639735825965863,
+    "fund.050025.periods_per_year": 252,
+    "fund.050025.name": "博时标普500ETF联接A",
+    "fund.050025.asset_class": "overseas_equity",
+    "fund.050025.peer_group": "sp500",
+    "fund.050025.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.050025.management_fee": "0.60%（每年）",
+    "fund.050025.custody_fee": "0.20%（每年）",
+    "fund.050025.service_fee": "0.00%（每年）",
+    "fund.050025.profile": {
+      "基金全称": "博时标普500交易型开放式指数证券投资基金联接基金",
+      "基金简称": "博时标普500ETF联接A",
+      "基金代码": "050025（前端）",
+      "基金类型": "指数型-海外股票",
+      "发行日期": "2012年05月15日",
+      "成立日期/规模": "2012年06月14日 / 3.102亿份",
+      "净资产规模": "63.48亿元（截止至：2026年09月30日）",
+      "份额规模": "11.4423亿份（截止至：2026年09月30日）",
+      "基金管理人": "博时基金",
+      "基金托管人": "工商银行",
+      "基金经理人": "万琼",
+      "成立来分红": "每份累计0.06元（3次）",
+      "管理费率": "0.60%（每年）",
+      "托管费率": "0.20%（每年）",
+      "销售服务费率": "0.00%（每年）",
+      "最高认购费率": "1.00%（前端）",
+      "业绩比较基准": "经人民币汇率调整的标普500净总收益指数收益率*95%+人民币活期存款税后利率*5%",
+      "跟踪标的": "标准普尔500指数"
+    },
+    "fund.050025.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "暂停申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "不支持"
+          ],
+          [
+            "普通回活期宝",
+            "不支持",
+            "极速回活期宝",
+            "不支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "10.00元",
+            "定投起点",
+            "---",
+            "日累计申购限额",
+            "100.00元"
+          ],
+          [
+            "首次购买",
+            "10.00元",
+            "追加购买",
+            "10.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "0.01份",
+            "部分赎回最低保留份额",
+            "0.01份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+2",
+            "卖出确认日",
+            "T+2"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.60%（每年）",
+            "托管费率",
+            "0.20%（每年）",
+            "销售服务费率",
+            "0.00%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "小于50万元",
+            "1.00%"
+          ],
+          [
+            "大于等于50万元，小于100万元",
+            "0.60%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.20%"
+          ],
+          [
+            "大于等于500万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于50万元",
+            "1.20% | 0.12%"
+          ],
+          [
+            "大于等于50万元，小于100万元",
+            "0.80% | 0.08%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.30% | 0.03%"
+          ],
+          [
+            "大于等于500万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于7天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天，小于730天",
+            "0.50%"
+          ],
+          [
+            "大于等于730天，小于1095天",
+            "0.25%"
+          ],
+          [
+            "大于等于1095天",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.050025.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2021-09-23",
+            "至今",
+            "万琼",
+            "5年又79天",
+            "64.48%"
+          ],
+          [
+            "2016-05-16",
+            "2021-09-22",
+            "万琼 汪洋",
+            "5年又130天",
+            "109.22%"
+          ],
+          [
+            "2015-12-23",
+            "2016-05-15",
+            "万琼",
+            "144天",
+            "1.35%"
+          ],
+          [
+            "2015-10-08",
+            "2015-12-22",
+            "方维玲 万琼",
+            "75天",
+            "7.77%"
+          ],
+          [
+            "2015-07-07",
+            "2015-10-07",
+            "方维玲",
+            "92天",
+            "-2.75%"
+          ],
+          [
+            "2015-05-05",
+            "2015-07-06",
+            "王红欣 方维玲",
+            "62天",
+            "-1.66%"
+          ],
+          [
+            "2013-09-13",
+            "2015-05-04",
+            "王红欣",
+            "1年又233天",
+            "26.37%"
+          ],
+          [
+            "2013-01-09",
+            "2013-09-12",
+            "胡俊敏 王红欣",
+            "246天",
+            "14.09%"
+          ],
+          [
+            "2012-11-13",
+            "2013-01-08",
+            "胡俊敏",
+            "56天",
+            "5.21%"
+          ],
+          [
+            "2012-06-14",
+            "2012-11-12",
+            "王政",
+            "151天",
+            "1.21%"
+          ]
+        ]
+      }
+    ],
+    "fund.050025.published_holdings": [],
+    "fund.050025.published_industry_allocation": [],
+    "fund.050025.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [],
+      "source_rows": 3437
+    },
+    "fund.270042.start_date": "2023-01-03",
+    "fund.270042.end_date": "2026-12-08",
+    "fund.270042.observations": 954,
+    "fund.270042.return_periods": 953,
+    "fund.270042.cumulative_return": 1.2263014703634676,
+    "fund.270042.annualized_volatility": 0.21160515229409357,
+    "fund.270042.max_drawdown": 0.22504695364735983,
+    "fund.270042.periods_per_year": 252,
+    "fund.270042.name": "广发纳斯达克100ETF联接人民币(QDII)A",
+    "fund.270042.asset_class": "overseas_equity",
+    "fund.270042.peer_group": "nasdaq100",
+    "fund.270042.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.270042.management_fee": "0.80%（每年）",
+    "fund.270042.custody_fee": "0.20%（每年）",
+    "fund.270042.service_fee": "0.00%（每年）",
+    "fund.270042.profile": {
+      "基金全称": "广发纳斯达克100交易型开放式指数证券投资基金联接基金(QDII)",
+      "基金简称": "广发纳斯达克100ETF联接人民币(QDII)A",
+      "基金代码": "270042（前端）",
+      "基金类型": "指数型-海外股票",
+      "发行日期": "2012年07月09日",
+      "成立日期/规模": "2012年08月15日 / 2.547亿份",
+      "净资产规模": "122.81亿元（截止至：2026年09月30日）",
+      "份额规模": "14.7004亿份（截止至：2026年09月30日）",
+      "基金管理人": "广发基金",
+      "基金托管人": "中国银行",
+      "基金经理人": "刘杰",
+      "成立来分红": "每份累计0.27元（2次）",
+      "管理费率": "0.80%（每年）",
+      "托管费率": "0.20%（每年）",
+      "销售服务费率": "0.00%（每年）",
+      "最高认购费率": "1.10%（前端）",
+      "业绩比较基准": "人民币计价的纳斯达克100总收益指数收益率",
+      "跟踪标的": "纳斯达克100指数"
+    },
+    "fund.270042.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "限大额",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "支持"
+          ],
+          [
+            "普通回活期宝",
+            "不支持",
+            "极速回活期宝",
+            "不支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "2.00元",
+            "定投起点",
+            "2.00元",
+            "日累计申购限额",
+            "5.00元"
+          ],
+          [
+            "首次购买",
+            "2.00元",
+            "追加购买",
+            "2.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "1.00份",
+            "部分赎回最低保留份额",
+            "1.00份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+2",
+            "卖出确认日",
+            "T+2"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.80%（每年）",
+            "托管费率",
+            "0.20%（每年）",
+            "销售服务费率",
+            "0.00%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "1.10%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.60%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.20%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "1.30% | 0.13%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.70% | 0.07%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.20% | 0.02%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于7天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天，小于1年",
+            "0.50%"
+          ],
+          [
+            "大于等于1年，小于2年",
+            "0.30%"
+          ],
+          [
+            "大于等于2年",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.270042.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2019-04-12",
+            "至今",
+            "刘杰",
+            "7年又244天",
+            "215.70%"
+          ],
+          [
+            "2018-08-06",
+            "2019-04-11",
+            "李耀柱 刘杰",
+            "248天",
+            "0.26%"
+          ],
+          [
+            "2016-08-23",
+            "2018-08-05",
+            "李耀柱",
+            "1年又347天",
+            "56.53%"
+          ],
+          [
+            "2012-08-15",
+            "2016-08-22",
+            "邱炜",
+            "4年又8天",
+            "78.44%"
+          ]
+        ]
+      }
+    ],
+    "fund.270042.published_holdings": [],
+    "fund.270042.published_industry_allocation": [],
+    "fund.270042.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [],
+      "source_rows": 3448
+    },
+    "fund.000216.start_date": "2023-01-03",
+    "fund.000216.end_date": "2026-12-08",
+    "fund.000216.observations": 954,
+    "fund.000216.return_periods": 953,
+    "fund.000216.cumulative_return": 0.8951242571582869,
+    "fund.000216.annualized_volatility": 0.19490477402720463,
+    "fund.000216.max_drawdown": 0.39118905842947616,
+    "fund.000216.periods_per_year": 252,
+    "fund.000216.name": "华安黄金ETF联接A",
+    "fund.000216.asset_class": "gold",
+    "fund.000216.peer_group": "gold",
+    "fund.000216.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.000216.management_fee": "0.50%（每年）",
+    "fund.000216.custody_fee": "0.10%（每年）",
+    "fund.000216.service_fee": "0.00%（每年）",
+    "fund.000216.profile": {
+      "基金全称": "华安易富黄金交易型开放式证券投资基金联接基金",
+      "基金简称": "华安黄金ETF联接A",
+      "基金代码": "000216（前端）",
+      "基金类型": "指数型-其他",
+      "发行日期": "2013年07月24日",
+      "成立日期/规模": "2013年08月22日 / 4.109亿份",
+      "净资产规模": "104.24亿元（截止至：2026年09月30日）",
+      "份额规模": "33.2409亿份（截止至：2026年09月30日）",
+      "基金管理人": "华安基金",
+      "基金托管人": "建设银行",
+      "基金经理人": "许之彦",
+      "成立来分红": "每份累计0.00元（0次）",
+      "管理费率": "0.50%（每年）",
+      "托管费率": "0.10%（每年）",
+      "销售服务费率": "0.00%（每年）",
+      "最高认购费率": "0.50%（前端）",
+      "业绩比较基准": "国内黄金现货价格收益率*95%+人民币活期存款税后利率*5%",
+      "跟踪标的": "黄金9999"
+    },
+    "fund.000216.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "开放申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "支持"
+          ],
+          [
+            "普通回活期宝",
+            "支持",
+            "极速回活期宝",
+            "支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "10.00元",
+            "定投起点",
+            "10.00元",
+            "日累计申购限额",
+            "1000.00亿元"
+          ],
+          [
+            "首次购买",
+            "10.00元",
+            "追加购买",
+            "10.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "---份",
+            "部分赎回最低保留份额",
+            "1.00份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+1",
+            "卖出确认日",
+            "T+1"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.50%（每年）",
+            "托管费率",
+            "0.10%（每年）",
+            "销售服务费率",
+            "0.00%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "0.50%"
+          ],
+          [
+            "大于等于100万元，小于300万元",
+            "0.30%"
+          ],
+          [
+            "大于等于300万元，小于500万元",
+            "0.10%"
+          ],
+          [
+            "大于等于500万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "0.60% | 0.06%"
+          ],
+          [
+            "大于等于100万元，小于300万元",
+            "0.40% | 0.04%"
+          ],
+          [
+            "大于等于300万元，小于500万元",
+            "0.15% | 0.015%"
+          ],
+          [
+            "大于等于500万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于7天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天，小于365天",
+            "0.10%"
+          ],
+          [
+            "大于等于365天",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.000216.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2018-09-28",
+            "至今",
+            "许之彦",
+            "8年又75天",
+            "184.26%"
+          ],
+          [
+            "2013-08-22",
+            "2018-09-27",
+            "许之彦 徐宜宜",
+            "5年又37天",
+            "-1.90%"
+          ]
+        ]
+      }
+    ],
+    "fund.000216.published_holdings": [],
+    "fund.000216.published_industry_allocation": [],
+    "fund.000216.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [],
+      "source_rows": 3232
+    },
+    "fund.002610.start_date": "2023-01-03",
+    "fund.002610.end_date": "2026-12-08",
+    "fund.002610.observations": 954,
+    "fund.002610.return_periods": 953,
+    "fund.002610.cumulative_return": 0.8624480304418312,
+    "fund.002610.annualized_volatility": 0.1919675312058425,
+    "fund.002610.max_drawdown": 0.3883030197761841,
+    "fund.002610.periods_per_year": 252,
+    "fund.002610.name": "博时黄金ETF联接A",
+    "fund.002610.asset_class": "gold",
+    "fund.002610.peer_group": "gold",
+    "fund.002610.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.002610.management_fee": "0.50%（每年）",
+    "fund.002610.custody_fee": "0.10%（每年）",
+    "fund.002610.service_fee": "0.00%（每年）",
+    "fund.002610.profile": {
+      "基金全称": "博时黄金交易型开放式证券投资基金联接基金",
+      "基金简称": "博时黄金ETF联接A",
+      "基金代码": "002610（前端）",
+      "基金类型": "指数型-其他",
+      "发行日期": "2016年04月11日",
+      "成立日期/规模": "2016年05月27日 / 2.200亿份",
+      "净资产规模": "52.81亿元（截止至：2026年09月30日）",
+      "份额规模": "17.8933亿份（截止至：2026年09月30日）",
+      "基金管理人": "博时基金",
+      "基金托管人": "中国银行",
+      "基金经理人": "赵云阳、王祥",
+      "成立来分红": "每份累计0.00元（0次）",
+      "管理费率": "0.50%（每年）",
+      "托管费率": "0.10%（每年）",
+      "销售服务费率": "0.00%（每年）",
+      "最高认购费率": "0.40%（前端）",
+      "业绩比较基准": "上海黄金交易所AU99.99收益率*95%+银行活期存款税后利率*5%",
+      "跟踪标的": "黄金9999"
+    },
+    "fund.002610.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "开放申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "支持"
+          ],
+          [
+            "普通回活期宝",
+            "支持",
+            "极速回活期宝",
+            "支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "10.00元",
+            "定投起点",
+            "10.00元",
+            "日累计申购限额",
+            "无限额"
+          ],
+          [
+            "首次购买",
+            "10.00元",
+            "追加购买",
+            "10.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "0.01份",
+            "部分赎回最低保留份额",
+            "0.01份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+1",
+            "卖出确认日",
+            "T+1"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.50%（每年）",
+            "托管费率",
+            "0.10%（每年）",
+            "销售服务费率",
+            "0.00%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "0.40%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.20%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.10%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "0.60% | 0.06%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "0.40% | 0.04%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.20% | 0.02%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于等于6天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天，小于等于364天",
+            "0.10%"
+          ],
+          [
+            "大于等于365天，小于等于729天",
+            "0.05%"
+          ],
+          [
+            "大于等于730天",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.002610.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2016-11-02",
+            "至今",
+            "赵云阳 王祥",
+            "10年又40天",
+            "164.74%"
+          ],
+          [
+            "2016-05-27",
+            "2016-11-01",
+            "赵云阳",
+            "158天",
+            "-0.80%"
+          ]
+        ]
+      }
+    ],
+    "fund.002610.published_holdings": [],
+    "fund.002610.published_industry_allocation": [],
+    "fund.002610.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [],
+      "source_rows": 2565
+    },
+    "fund.000198.start_date": "2023-01-03",
+    "fund.000198.end_date": "2026-12-08",
+    "fund.000198.observations": 954,
+    "fund.000198.return_periods": 953,
+    "fund.000198.cumulative_return": 0.05500520247332563,
+    "fund.000198.annualized_volatility": 0.0007937747544267844,
+    "fund.000198.max_drawdown": 0.0,
+    "fund.000198.periods_per_year": 252,
+    "fund.000198.name": "天弘余额宝货币",
+    "fund.000198.asset_class": "cash",
+    "fund.000198.peer_group": "money_market",
+    "fund.000198.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.000198.management_fee": "0.30%（每年）",
+    "fund.000198.custody_fee": "0.07%（每年）",
+    "fund.000198.service_fee": "0.25%（每年）",
+    "fund.000198.profile": {
+      "基金全称": "天弘余额宝货币市场基金",
+      "基金简称": "天弘余额宝货币",
+      "基金代码": "000198（前端）",
+      "基金类型": "货币型-普通货币",
+      "发行日期": "2013年05月27日",
+      "成立日期/规模": "2013年05月29日 / 2.006亿份",
+      "净资产规模": "6,451.36亿元（截止至：2026年09月30日）",
+      "份额规模": "6451.3639亿份（截止至：2026年09月30日）",
+      "基金管理人": "天弘基金",
+      "基金托管人": "中信银行",
+      "基金经理人": "刘莹、王昌俊、田瑶",
+      "成立来分红": "每份累计0.00元（0次）",
+      "管理费率": "0.30%（每年）",
+      "托管费率": "0.07%（每年）",
+      "销售服务费率": "0.25%（每年）",
+      "最高认购费率": "0.00%（前端）",
+      "最高申购费率": "0.00%（前端）",
+      "最高赎回费率": "1.00%（前端）",
+      "业绩比较基准": "同期七天通知存款利率(税后)",
+      "跟踪标的": "该基金无跟踪标的"
+    },
+    "fund.000198.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "开放申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "不支持"
+          ],
+          [
+            "普通回活期宝",
+            "不支持",
+            "极速回活期宝",
+            "不支持",
+            "超级转换",
+            "不支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.30%（每年）",
+            "托管费率",
+            "0.07%（每年）",
+            "销售服务费率",
+            "0.25%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "---",
+            "0.00%"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "---",
+            "0.00%"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "本基金不收取赎回费用。",
+            "0.00%"
+          ],
+          [
+            "出现以下情形之一:(1)在满足相关流动性风险管理要求的前提下,当基金持有的现金、国债、中央银行票据、政策性金融债券以及5个交易日内到期的其他金融工具占基金资产净值的比例合计低于5%且偏离度为负时;(2)当本基金前10名基金份额持有人的持有份额合计超过基金总份额50%,且本基金投资组合中现金、国债、中央银行票据、政策性金融债券以及5个交易日内到期的其他金融工具占基金资产净值的比例合计低于10%且偏离度为负时;为确保基金平稳运作,避免诱发系统性风险,对当日单个基金份额持有人申请赎回基金份额超过基金总份额的1%以上的赎回申请(超过1%的部分)征收1%的强制赎回费用,并将上述赎回费用全额计入基金资产。 基金管理人与基金托管人协商确认上述做法无益于基金利益最大化的情形除外。具体征收方法届时以基金管理人公告为准。",
+            "1.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.000198.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2023-09-09",
+            "至今",
+            "刘莹 王昌俊 田瑶",
+            "3年又93天",
+            "4.24%"
+          ],
+          [
+            "2023-06-07",
+            "2023-09-08",
+            "王登峰 刘莹 王昌俊 田瑶",
+            "93天",
+            "0.43%"
+          ],
+          [
+            "2021-06-09",
+            "2023-06-06",
+            "王登峰 刘莹 王昌俊",
+            "1年又362天",
+            "3.66%"
+          ],
+          [
+            "2013-05-29",
+            "2021-06-08",
+            "王登峰",
+            "8年又12天",
+            "29.67%"
+          ]
+        ]
+      }
+    ],
+    "fund.000198.published_holdings": [],
+    "fund.000198.published_industry_allocation": [],
+    "fund.000198.return_method": {
+      "method": "published_daily_income_per_10000_compounded; initial observation normalized",
+      "corporate_actions": [],
+      "source_rows": 1439
+    },
+    "fund.001630.start_date": "2023-01-03",
+    "fund.001630.end_date": "2026-12-08",
+    "fund.001630.observations": 954,
+    "fund.001630.return_periods": 953,
+    "fund.001630.cumulative_return": 0.0011594202898523864,
+    "fund.001630.annualized_volatility": 0.33033320640911606,
+    "fund.001630.max_drawdown": 0.5040581848845784,
+    "fund.001630.periods_per_year": 252,
+    "fund.001630.name": "天弘中证计算机ETF联接C",
+    "fund.001630.asset_class": "domestic_equity",
+    "fund.001630.peer_group": "computer_sector",
+    "fund.001630.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.001630.management_fee": "0.50%（每年）",
+    "fund.001630.custody_fee": "0.10%（每年）",
+    "fund.001630.service_fee": "0.20%（每年）",
+    "fund.001630.profile": {
+      "基金全称": "天弘中证计算机主题交易型开放式指数证券投资基金联接基金",
+      "基金简称": "天弘中证计算机ETF联接C",
+      "基金代码": "001630（前端）",
+      "基金类型": "指数型-股票",
+      "发行日期": "2015年07月28日",
+      "成立日期/规模": "2015年07月29日 / 0.100亿份",
+      "净资产规模": "7.66亿元（截止至：2026年09月30日）",
+      "份额规模": "10.4425亿份（截止至：2026年09月30日）",
+      "基金管理人": "天弘基金",
+      "基金托管人": "中信证券",
+      "基金经理人": "洪明华",
+      "成立来分红": "每份累计0.00元（0次）",
+      "管理费率": "0.50%（每年）",
+      "托管费率": "0.10%（每年）",
+      "销售服务费率": "0.20%（每年）",
+      "最高认购费率": "0.00%（前端）",
+      "最高申购费率": "0.00%（前端）",
+      "最高赎回费率": "1.50%（前端）",
+      "业绩比较基准": "中证计算机指数收益率×95%+银行活期存款利率(税后)×5%",
+      "跟踪标的": "中证计算机主题指数"
+    },
+    "fund.001630.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "开放申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "支持"
+          ],
+          [
+            "普通回活期宝",
+            "支持",
+            "极速回活期宝",
+            "支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "10.00元",
+            "定投起点",
+            "10.00元",
+            "日累计申购限额",
+            "无限额"
+          ],
+          [
+            "首次购买",
+            "10.00元",
+            "追加购买",
+            "10.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "0.01份",
+            "部分赎回最低保留份额",
+            "0.01份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+1",
+            "卖出确认日",
+            "T+1"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "0.50%（每年）",
+            "托管费率",
+            "0.10%（每年）",
+            "销售服务费率",
+            "0.20%（每年）"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "---",
+            "0.00%"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "---",
+            "0.00%"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于7天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.001630.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2026-03-07",
+            "至今",
+            "洪明华",
+            "278天",
+            "-18.90%"
+          ],
+          [
+            "2025-07-19",
+            "2026-03-06",
+            "林心龙 洪明华",
+            "230天",
+            "12.61%"
+          ],
+          [
+            "2022-12-14",
+            "2025-07-18",
+            "林心龙",
+            "2年又217天",
+            "12.76%"
+          ],
+          [
+            "2022-05-25",
+            "2022-12-13",
+            "张子法 林心龙",
+            "202天",
+            "13.64%"
+          ],
+          [
+            "2019-11-12",
+            "2022-05-24",
+            "张子法",
+            "2年又194天",
+            "-18.22%"
+          ],
+          [
+            "2018-02-12",
+            "2019-11-11",
+            "张子法 陈瑶",
+            "1年又272天",
+            "18.78%"
+          ],
+          [
+            "2017-04-17",
+            "2018-02-11",
+            "张子法",
+            "300天",
+            "-9.97%"
+          ],
+          [
+            "2015-07-29",
+            "2017-04-16",
+            "刘冬",
+            "1年又262天",
+            "-32.50%"
+          ]
+        ]
+      }
+    ],
+    "fund.001630.published_holdings": [
+      {
+        "序号": 63,
+        "股票代码": "002415",
+        "股票名称": "海康威视",
+        "占净值比例": 0.36,
+        "持股数": 11.17,
+        "持仓市值": 362.58,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 64,
+        "股票代码": "603019",
+        "股票名称": "中科曙光",
+        "占净值比例": 0.36,
+        "持股数": 4.46,
+        "持仓市值": 354.66,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 65,
+        "股票代码": "300857",
+        "股票名称": "协创数据",
+        "占净值比例": 0.26,
+        "持股数": 1.04,
+        "持仓市值": 260.7,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 66,
+        "股票代码": "301308",
+        "股票名称": "江波龙",
+        "占净值比例": 0.23,
+        "持股数": 0.77,
+        "持仓市值": 232.49,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 67,
+        "股票代码": "002230",
+        "股票名称": "科大讯飞",
+        "占净值比例": 0.22,
+        "持股数": 5.85,
+        "持仓市值": 217.74,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 68,
+        "股票代码": "000938",
+        "股票名称": "紫光股份",
+        "占净值比例": 0.22,
+        "持股数": 6.97,
+        "持仓市值": 216.21,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 69,
+        "股票代码": "000977",
+        "股票名称": "浪潮信息",
+        "占净值比例": 0.21,
+        "持股数": 3.13,
+        "持仓市值": 206.36,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 70,
+        "股票代码": "300033",
+        "股票名称": "同花顺",
+        "占净值比例": 0.18,
+        "持股数": 0.91,
+        "持仓市值": 180.11,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 71,
+        "股票代码": "300442",
+        "股票名称": "润泽科技",
+        "占净值比例": 0.16,
+        "持股数": 2.5,
+        "持仓市值": 160.05,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 72,
+        "股票代码": "688111",
+        "股票名称": "金山办公",
+        "占净值比例": 0.15,
+        "持股数": 0.69,
+        "持仓市值": 151.32,
+        "季度": "2026年3季度股票投资明细"
+      }
+    ],
+    "fund.001630.published_industry_allocation": [
+      {
+        "序号": 1,
+        "行业类别": "制造业",
+        "占净值比例": 2.25,
+        "市值": 2238.23628,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 2,
+        "行业类别": "信息传输、软件和信息技术服务业",
+        "占净值比例": 2.04,
+        "市值": 2030.30658,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 3,
+        "行业类别": "金融业",
+        "占净值比例": 0.27,
+        "市值": 265.54417,
+        "截止时间": "2026-09-30"
+      }
+    ],
+    "fund.001630.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [],
+      "source_rows": 2768
+    },
+    "fund.110022.start_date": "2023-01-03",
+    "fund.110022.end_date": "2026-12-08",
+    "fund.110022.observations": 954,
+    "fund.110022.return_periods": 953,
+    "fund.110022.cumulative_return": -0.23140495867768707,
+    "fund.110022.annualized_volatility": 0.1767149023918165,
+    "fund.110022.max_drawdown": 0.40150995195607564,
+    "fund.110022.periods_per_year": 252,
+    "fund.110022.name": "易方达消费行业股票A",
+    "fund.110022.asset_class": "domestic_equity",
+    "fund.110022.peer_group": "active_consumption",
+    "fund.110022.holdings_scope": "published holdings; not a complete ETF look-through; retained source classification",
+    "fund.110022.management_fee": "1.20%（每年）",
+    "fund.110022.custody_fee": "0.20%（每年）",
+    "fund.110022.service_fee": "---（每年）",
+    "fund.110022.profile": {
+      "基金全称": "易方达消费行业股票型证券投资基金",
+      "基金简称": "易方达消费行业股票A",
+      "基金代码": "110022（前端）",
+      "基金类型": "股票型",
+      "发行日期": "2010年07月26日",
+      "成立日期/规模": "2010年08月20日 / 63.727亿份",
+      "净资产规模": "101.09亿元（截止至：2026年09月30日）",
+      "份额规模": "36.2264亿份（截止至：2026年09月30日）",
+      "基金管理人": "易方达基金",
+      "基金托管人": "农业银行",
+      "基金经理人": "萧楠",
+      "成立来分红": "每份累计0.00元（0次）",
+      "管理费率": "1.20%（每年）",
+      "托管费率": "0.20%（每年）",
+      "销售服务费率": "---（每年）",
+      "最高认购费率": "1.30%（前端）",
+      "业绩比较基准": "中证内地消费主题指数收益率*85% +中债总指数收益率*15%",
+      "跟踪标的": "该基金无跟踪标的",
+      "service_fee_status": "not_listed_not_assumed_zero"
+    },
+    "fund.110022.fee_schedule": [
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购状态",
+            "开放申购",
+            "赎回状态",
+            "开放赎回",
+            "定投状态",
+            "支持"
+          ],
+          [
+            "普通回活期宝",
+            "支持",
+            "极速回活期宝",
+            "支持",
+            "超级转换",
+            "支持"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "申购起点",
+            "10.00元",
+            "定投起点",
+            "10.00元",
+            "日累计申购限额",
+            "无限额"
+          ],
+          [
+            "首次购买",
+            "10.00元",
+            "追加购买",
+            "10.00元",
+            "持仓上限",
+            "无限额"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "最小赎回份额",
+            "1.00份",
+            "部分赎回最低保留份额",
+            "---份",
+            null,
+            null
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "买入确认日",
+            "T+1",
+            "卖出确认日",
+            "T+1"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "管理费率",
+            "1.20%（每年）",
+            "托管费率",
+            "0.20%（每年）",
+            "销售服务费率",
+            "---"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "1.30%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "1.00%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.20%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用金额",
+          "原费率|天天基金优惠费率"
+        ],
+        "rows": [
+          [
+            "小于100万元",
+            "1.50% | 0.15%"
+          ],
+          [
+            "大于等于100万元，小于500万元",
+            "1.20% | 0.12%"
+          ],
+          [
+            "大于等于500万元，小于1000万元",
+            "0.30% | 0.03%"
+          ],
+          [
+            "大于等于1000万元",
+            "每笔1000元"
+          ]
+        ]
+      },
+      {
+        "columns": [
+          "适用期限",
+          "赎回费率"
+        ],
+        "rows": [
+          [
+            "小于等于6天",
+            "1.50%"
+          ],
+          [
+            "大于等于7天，小于等于364天",
+            "0.50%"
+          ],
+          [
+            "大于等于365天，小于等于729天",
+            "0.25%"
+          ],
+          [
+            "大于等于730天",
+            "0.00%"
+          ]
+        ]
+      }
+    ],
+    "fund.110022.manager_history": [
+      {
+        "columns": [
+          "起始期",
+          "截止期",
+          "基金经理",
+          "任职期间",
+          "任职回报"
+        ],
+        "rows": [
+          [
+            "2025-04-12",
+            "至今",
+            "萧楠",
+            "1年又242天",
+            "-12.94%"
+          ],
+          [
+            "2021-01-16",
+            "2025-04-11",
+            "萧楠 王元春",
+            "4年又86天",
+            "-33.20%"
+          ],
+          [
+            "2015-01-10",
+            "2021-01-15",
+            "萧楠",
+            "6年又7天",
+            "383.70%"
+          ],
+          [
+            "2013-04-27",
+            "2015-01-09",
+            "萧楠 蔡海洪",
+            "1年又257天",
+            "28.37%"
+          ],
+          [
+            "2012-11-24",
+            "2013-04-26",
+            "萧楠",
+            "153天",
+            "10.16%"
+          ],
+          [
+            "2012-09-28",
+            "2012-11-23",
+            "刘芳洁 萧楠",
+            "56天",
+            "-6.80%"
+          ],
+          [
+            "2010-08-20",
+            "2012-09-27",
+            "刘芳洁",
+            "2年又39天",
+            "-17.60%"
+          ]
+        ]
+      }
+    ],
+    "fund.110022.published_holdings": [
+      {
+        "序号": 62,
+        "股票代码": "600519",
+        "股票名称": "贵州茅台",
+        "占净值比例": 9.96,
+        "持股数": 80.0,
+        "持仓市值": 100689.35,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 63,
+        "股票代码": "000333",
+        "股票名称": "美的集团",
+        "占净值比例": 9.48,
+        "持股数": 1196.52,
+        "持仓市值": 95840.95,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 64,
+        "股票代码": "002594",
+        "股票名称": "比亚迪",
+        "占净值比例": 8.64,
+        "持股数": 1048.87,
+        "持仓市值": 87381.67,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 65,
+        "股票代码": "600809",
+        "股票名称": "山西汾酒",
+        "占净值比例": 8.62,
+        "持股数": 753.91,
+        "持仓市值": 87151.88,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 66,
+        "股票代码": "600660",
+        "股票名称": "福耀玻璃",
+        "占净值比例": 8.02,
+        "持股数": 1513.12,
+        "持仓市值": 81072.74,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 67,
+        "股票代码": "000596",
+        "股票名称": "古井贡酒",
+        "占净值比例": 6.84,
+        "持股数": 738.95,
+        "持仓市值": 69129.03,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 68,
+        "股票代码": "603129",
+        "股票名称": "春风动力",
+        "占净值比例": 6.09,
+        "持股数": 214.58,
+        "持仓市值": 61598.4,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 69,
+        "股票代码": "601058",
+        "股票名称": "赛轮轮胎",
+        "占净值比例": 5.61,
+        "持股数": 4281.25,
+        "持仓市值": 56683.71,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 70,
+        "股票代码": "000568",
+        "股票名称": "泸州老窖",
+        "占净值比例": 5.35,
+        "持股数": 747.58,
+        "持仓市值": 54034.9,
+        "季度": "2026年3季度股票投资明细"
+      },
+      {
+        "序号": 71,
+        "股票代码": "603288",
+        "股票名称": "海天味业",
+        "占净值比例": 3.84,
+        "持股数": 1170.36,
+        "持仓市值": 38820.93,
+        "季度": "2026年3季度股票投资明细"
+      }
+    ],
+    "fund.110022.published_industry_allocation": [
+      {
+        "序号": 1,
+        "行业类别": "制造业",
+        "占净值比例": 88.4,
+        "市值": 893548.714808,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 2,
+        "行业类别": "农、林、牧、渔业",
+        "占净值比例": 1.1,
+        "市值": 11083.614345,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 3,
+        "行业类别": "租赁和商务服务业",
+        "占净值比例": 0.95,
+        "市值": 9580.928076,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 4,
+        "行业类别": "信息传输、软件和信息技术服务业",
+        "占净值比例": 0.01,
+        "市值": 119.41384,
+        "截止时间": "2026-09-30"
+      },
+      {
+        "序号": 5,
+        "行业类别": "采矿业",
+        "占净值比例": 0.0,
+        "市值": 3.906996,
+        "截止时间": "2026-09-30"
+      }
+    ],
+    "fund.110022.return_method": {
+      "method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+      "corporate_actions": [],
+      "source_rows": 3942
+    },
+    "portfolio.start_date": "2023-01-03",
+    "portfolio.end_date": "2026-12-08",
+    "portfolio.observations": 954,
+    "portfolio.return_periods": 953,
+    "portfolio.cumulative_return": 0.30824295330332574,
+    "portfolio.annualized_volatility": 0.06806672419386449,
+    "portfolio.max_drawdown": 0.11041336901746635,
+    "portfolio.periods_per_year": 252,
+    "portfolio.weights": {
+      "110020": 0.3,
+      "006484": 0.2,
+      "003358": 0.2,
+      "050025": 0.15,
+      "002610": 0.1,
+      "000198": 0.05
+    },
+    "portfolio.selection_rule": [
+      {
+        "fund_id": "110020",
+        "asset_class": "domestic_equity",
+        "disclosed_annual_fee_sum": 0.002,
+        "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+      },
+      {
+        "fund_id": "006484",
+        "asset_class": "bond",
+        "disclosed_annual_fee_sum": 0.002,
+        "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+      },
+      {
+        "fund_id": "003358",
+        "asset_class": "bond",
+        "disclosed_annual_fee_sum": 0.002,
+        "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+      },
+      {
+        "fund_id": "050025",
+        "asset_class": "overseas_equity",
+        "disclosed_annual_fee_sum": 0.008,
+        "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+      },
+      {
+        "fund_id": "002610",
+        "asset_class": "gold",
+        "disclosed_annual_fee_sum": 0.006,
+        "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+      },
+      {
+        "fund_id": "000198",
+        "asset_class": "cash",
+        "disclosed_annual_fee_sum": 0.006200000000000001,
+        "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+      }
+    ],
+    "portfolio.asset_class_weights": {
+      "gold": 0.1,
+      "overseas_equity": 0.15,
+      "cash": 0.05,
+      "domestic_equity": 0.3,
+      "bond": 0.4
+    },
+    "portfolio.initial_budget_cents": {
+      "110020": 3000000,
+      "006484": 2000000,
+      "003358": 2000000,
+      "050025": 1500000,
+      "002610": 1000000,
+      "000198": 500000
+    },
+    "sector.THS_881155.relative_strength_score": 98.98876404494382,
+    "sector.THS_881155.relative_momentum_63": 0.1662956524777447,
+    "sector.THS_881155.watchlist_eligible": true,
+    "sector.THS_881273.relative_strength_score": 98.08988764044943,
+    "sector.THS_881273.relative_momentum_63": 0.18827515489372149,
+    "sector.THS_881273.watchlist_eligible": true,
+    "sector.THS_881132.relative_strength_score": 97.19101123595506,
+    "sector.THS_881132.relative_momentum_63": 0.15875494773073007,
+    "sector.THS_881132.watchlist_eligible": true,
+    "sector.THS_881173.relative_strength_score": 94.26966292134831,
+    "sector.THS_881173.relative_momentum_63": 0.1400611420381267,
+    "sector.THS_881173.watchlist_eligible": true,
+    "sector.THS_881156.relative_strength_score": 93.82022471910112,
+    "sector.THS_881156.relative_momentum_63": 0.05162389142767154,
+    "sector.THS_881156.watchlist_eligible": true,
+    "sector.THS_881148.relative_strength_score": 91.12359550561798,
+    "sector.THS_881148.relative_momentum_63": 0.04963370884609819,
+    "sector.THS_881148.watchlist_eligible": false,
+    "sector.THS_881102.relative_strength_score": 90.3370786516854,
+    "sector.THS_881102.relative_momentum_63": 0.03738026272981687,
+    "sector.THS_881102.watchlist_eligible": false,
+    "sector.THS_881133.relative_strength_score": 88.98876404494382,
+    "sector.THS_881133.relative_momentum_63": 0.06603047083202107,
+    "sector.THS_881133.watchlist_eligible": false,
+    "sector.THS_881149.relative_strength_score": 88.65168539325842,
+    "sector.THS_881149.relative_momentum_63": 0.08479399783314046,
+    "sector.THS_881149.watchlist_eligible": false,
+    "sector.THS_881151.relative_strength_score": 85.3932584269663,
+    "sector.THS_881151.relative_momentum_63": 0.08807302673733064,
+    "sector.THS_881151.watchlist_eligible": false,
+    "sector.THS_881134.relative_strength_score": 84.38202247191012,
+    "sector.THS_881134.relative_momentum_63": 0.05899917218416806,
+    "sector.THS_881134.watchlist_eligible": false,
+    "sector.THS_881272.relative_strength_score": 80.0,
+    "sector.THS_881272.relative_momentum_63": 0.031175461647891423,
+    "sector.THS_881272.watchlist_eligible": false,
+    "sector.THS_881143.relative_strength_score": 78.53932584269663,
+    "sector.THS_881143.relative_momentum_63": 0.030421012304038708,
+    "sector.THS_881143.watchlist_eligible": false,
+    "sector.THS_881271.relative_strength_score": 78.42696629213484,
+    "sector.THS_881271.relative_momentum_63": 0.032970195653960976,
+    "sector.THS_881271.watchlist_eligible": false,
+    "sector.THS_881152.relative_strength_score": 74.71910112359551,
+    "sector.THS_881152.relative_momentum_63": 0.011628459365952692,
+    "sector.THS_881152.watchlist_eligible": false,
+    "sector.THS_881274.relative_strength_score": 74.71910112359551,
+    "sector.THS_881274.relative_momentum_63": 0.13347583239325467,
+    "sector.THS_881274.watchlist_eligible": false,
+    "sector.THS_881164.relative_strength_score": 73.03370786516854,
+    "sector.THS_881164.relative_momentum_63": 0.08124534596706712,
+    "sector.THS_881164.watchlist_eligible": false,
+    "sector.THS_881268.relative_strength_score": 72.92134831460675,
+    "sector.THS_881268.relative_momentum_63": 0.026673976959595502,
+    "sector.THS_881268.watchlist_eligible": false,
+    "sector.THS_881269.relative_strength_score": 72.80898876404494,
+    "sector.THS_881269.relative_momentum_63": 0.011377937839701868,
+    "sector.THS_881269.watchlist_eligible": false,
+    "sector.THS_881141.relative_strength_score": 72.35955056179775,
+    "sector.THS_881141.relative_momentum_63": 0.008135960854468105,
+    "sector.THS_881141.watchlist_eligible": false,
+    "sector.THS_881175.relative_strength_score": 72.02247191011236,
+    "sector.THS_881175.relative_momentum_63": 0.016874466750070982,
+    "sector.THS_881175.watchlist_eligible": false,
+    "sector.THS_881182.relative_strength_score": 71.68539325842697,
+    "sector.THS_881182.relative_momentum_63": 0.0054976751686202086,
+    "sector.THS_881182.watchlist_eligible": false,
+    "sector.THS_881157.relative_strength_score": 71.34831460674158,
+    "sector.THS_881157.relative_momentum_63": -0.023264551460658645,
+    "sector.THS_881157.watchlist_eligible": false,
+    "sector.THS_881135.relative_strength_score": 70.89887640449439,
+    "sector.THS_881135.relative_momentum_63": 0.0043226483448204345,
+    "sector.THS_881135.watchlist_eligible": false,
+    "sector.THS_881160.relative_strength_score": 70.89887640449439,
+    "sector.THS_881160.relative_momentum_63": -0.012127622796738846,
+    "sector.THS_881160.watchlist_eligible": false,
+    "sector.THS_881103.relative_strength_score": 70.4494382022472,
+    "sector.THS_881103.relative_momentum_63": -0.003567619452323645,
+    "sector.THS_881103.watchlist_eligible": false,
+    "sector.THS_881130.relative_strength_score": 70.2247191011236,
+    "sector.THS_881130.relative_momentum_63": -0.007367469150693862,
+    "sector.THS_881130.watchlist_eligible": false,
+    "sector.THS_881131.relative_strength_score": 67.86516853932584,
+    "sector.THS_881131.relative_momentum_63": -0.00868114462434344,
+    "sector.THS_881131.watchlist_eligible": false,
+    "sector.THS_881146.relative_strength_score": 66.85393258426967,
+    "sector.THS_881146.relative_momentum_63": -0.00632919917243524,
+    "sector.THS_881146.watchlist_eligible": false,
+    "sector.THS_881128.relative_strength_score": 65.61797752808988,
+    "sector.THS_881128.relative_momentum_63": -0.00811874926702727,
+    "sector.THS_881128.watchlist_eligible": false,
+    "sector.THS_881283.relative_strength_score": 64.04494382022472,
+    "sector.THS_881283.relative_momentum_63": -0.024690379202565782,
+    "sector.THS_881283.watchlist_eligible": false,
+    "sector.THS_881162.relative_strength_score": 63.48314606741573,
+    "sector.THS_881162.relative_momentum_63": -0.010217609944827899,
+    "sector.THS_881162.watchlist_eligible": false,
+    "sector.THS_881158.relative_strength_score": 62.69662921348315,
+    "sector.THS_881158.relative_momentum_63": -0.008821638699890721,
+    "sector.THS_881158.watchlist_eligible": false,
+    "sector.THS_881136.relative_strength_score": 60.56179775280899,
+    "sector.THS_881136.relative_momentum_63": -0.020855409343097264,
+    "sector.THS_881136.watchlist_eligible": false,
+    "sector.THS_881145.relative_strength_score": 58.764044943820224,
+    "sector.THS_881145.relative_momentum_63": 0.0051552152063801815,
+    "sector.THS_881145.watchlist_eligible": false,
+    "sector.THS_881178.relative_strength_score": 58.764044943820224,
+    "sector.THS_881178.relative_momentum_63": -0.045630710050429735,
+    "sector.THS_881178.watchlist_eligible": false,
+    "sector.THS_881107.relative_strength_score": 57.528089887640455,
+    "sector.THS_881107.relative_momentum_63": -0.039137643277697864,
+    "sector.THS_881107.watchlist_eligible": false,
+    "sector.THS_881144.relative_strength_score": 56.51685393258427,
+    "sector.THS_881144.relative_momentum_63": -0.01995559880481612,
+    "sector.THS_881144.watchlist_eligible": false,
+    "sector.THS_881142.relative_strength_score": 56.067415730337075,
+    "sector.THS_881142.relative_momentum_63": -0.028105407431857188,
+    "sector.THS_881142.watchlist_eligible": false,
+    "sector.THS_881179.relative_strength_score": 55.84269662921348,
+    "sector.THS_881179.relative_momentum_63": -0.024186756778612928,
+    "sector.THS_881179.watchlist_eligible": false,
+    "sector.THS_881139.relative_strength_score": 54.044943820224724,
+    "sector.THS_881139.relative_momentum_63": -0.030125884500783795,
+    "sector.THS_881139.watchlist_eligible": false,
+    "sector.THS_881105.relative_strength_score": 51.46067415730337,
+    "sector.THS_881105.relative_momentum_63": -0.03244158730004176,
+    "sector.THS_881105.watchlist_eligible": false,
+    "sector.THS_881275.relative_strength_score": 50.0,
+    "sector.THS_881275.relative_momentum_63": -0.0230916142418236,
+    "sector.THS_881275.watchlist_eligible": false,
+    "sector.THS_881140.relative_strength_score": 49.21348314606742,
+    "sector.THS_881140.relative_momentum_63": -0.045188363555122235,
+    "sector.THS_881140.watchlist_eligible": false,
+    "sector.THS_881165.relative_strength_score": 46.17977528089888,
+    "sector.THS_881165.relative_momentum_63": -0.03743861975262974,
+    "sector.THS_881165.watchlist_eligible": false,
+    "sector.THS_881117.relative_strength_score": 44.831460674157306,
+    "sector.THS_881117.relative_momentum_63": -0.04546266564194601,
+    "sector.THS_881117.watchlist_eligible": false,
+    "sector.THS_881115.relative_strength_score": 43.82022471910112,
+    "sector.THS_881115.relative_momentum_63": -0.03195593862611901,
+    "sector.THS_881115.watchlist_eligible": false,
+    "sector.THS_881112.relative_strength_score": 42.359550561797754,
+    "sector.THS_881112.relative_momentum_63": -0.05316390876099819,
+    "sector.THS_881112.watchlist_eligible": false,
+    "sector.THS_881121.relative_strength_score": 41.12359550561798,
+    "sector.THS_881121.relative_momentum_63": -0.07318680896416285,
+    "sector.THS_881121.watchlist_eligible": false,
+    "sector.THS_881177.relative_strength_score": 40.561797752808985,
+    "sector.THS_881177.relative_momentum_63": -0.0489744810058278,
+    "sector.THS_881177.watchlist_eligible": false,
+    "sector.THS_881125.relative_strength_score": 40.33707865168539,
+    "sector.THS_881125.relative_momentum_63": -0.03227354301477703,
+    "sector.THS_881125.watchlist_eligible": false,
+    "sector.THS_881153.relative_strength_score": 40.0,
+    "sector.THS_881153.relative_momentum_63": -0.05025894141671383,
+    "sector.THS_881153.watchlist_eligible": false,
+    "sector.THS_881263.relative_strength_score": 39.662921348314605,
+    "sector.THS_881263.relative_momentum_63": -0.07543844888495721,
+    "sector.THS_881263.watchlist_eligible": false,
+    "sector.THS_881265.relative_strength_score": 39.325842696629216,
+    "sector.THS_881265.relative_momentum_63": -0.05254316525053193,
+    "sector.THS_881265.watchlist_eligible": false,
+    "sector.THS_881277.relative_strength_score": 39.32584269662921,
+    "sector.THS_881277.relative_momentum_63": -0.0227669777479782,
+    "sector.THS_881277.watchlist_eligible": false,
+    "sector.THS_881180.relative_strength_score": 38.98876404494382,
+    "sector.THS_881180.relative_momentum_63": -0.05447414094021563,
+    "sector.THS_881180.watchlist_eligible": false,
+    "sector.THS_881101.relative_strength_score": 38.31460674157303,
+    "sector.THS_881101.relative_momentum_63": -0.09062519509392508,
+    "sector.THS_881101.watchlist_eligible": false,
+    "sector.THS_881270.relative_strength_score": 37.19101123595506,
+    "sector.THS_881270.relative_momentum_63": -0.07045314714641959,
+    "sector.THS_881270.watchlist_eligible": false,
+    "sector.THS_881126.relative_strength_score": 36.40449438202248,
+    "sector.THS_881126.relative_momentum_63": -0.03845714491448804,
+    "sector.THS_881126.watchlist_eligible": false,
+    "sector.THS_881174.relative_strength_score": 36.17977528089888,
+    "sector.THS_881174.relative_momentum_63": -0.05470937389057373,
+    "sector.THS_881174.watchlist_eligible": false,
+    "sector.THS_881169.relative_strength_score": 35.842696629213485,
+    "sector.THS_881169.relative_momentum_63": -0.16523528711639546,
+    "sector.THS_881169.watchlist_eligible": false,
+    "sector.THS_881108.relative_strength_score": 35.73033707865169,
+    "sector.THS_881108.relative_momentum_63": -0.08157651959033863,
+    "sector.THS_881108.watchlist_eligible": false,
+    "sector.THS_881116.relative_strength_score": 35.61797752808989,
+    "sector.THS_881116.relative_momentum_63": -0.053890411689995754,
+    "sector.THS_881116.watchlist_eligible": false,
+    "sector.THS_881137.relative_strength_score": 34.60674157303371,
+    "sector.THS_881137.relative_momentum_63": -0.061141895784565636,
+    "sector.THS_881137.watchlist_eligible": false,
+    "sector.THS_881109.relative_strength_score": 34.26966292134831,
+    "sector.THS_881109.relative_momentum_63": -0.06632363553048337,
+    "sector.THS_881109.watchlist_eligible": false,
+    "sector.THS_881159.relative_strength_score": 33.93258426966292,
+    "sector.THS_881159.relative_momentum_63": -0.036829553718575325,
+    "sector.THS_881159.watchlist_eligible": false,
+    "sector.THS_881171.relative_strength_score": 33.258426966292134,
+    "sector.THS_881171.relative_momentum_63": -0.0509837332002121,
+    "sector.THS_881171.watchlist_eligible": false,
+    "sector.THS_881138.relative_strength_score": 32.58426966292134,
+    "sector.THS_881138.relative_momentum_63": -0.06524930261911799,
+    "sector.THS_881138.watchlist_eligible": false,
+    "sector.THS_881122.relative_strength_score": 29.55056179775281,
+    "sector.THS_881122.relative_momentum_63": -0.05933194403647346,
+    "sector.THS_881122.watchlist_eligible": false,
+    "sector.THS_881118.relative_strength_score": 27.41573033707865,
+    "sector.THS_881118.relative_momentum_63": -0.07152652632362866,
+    "sector.THS_881118.watchlist_eligible": false,
+    "sector.THS_881129.relative_strength_score": 25.617977528089888,
+    "sector.THS_881129.relative_momentum_63": -0.10923576799879153,
+    "sector.THS_881129.watchlist_eligible": false,
+    "sector.THS_881276.relative_strength_score": 25.50561797752809,
+    "sector.THS_881276.relative_momentum_63": -0.057351504658250674,
+    "sector.THS_881276.watchlist_eligible": false,
+    "sector.THS_881278.relative_strength_score": 24.494382022471914,
+    "sector.THS_881278.relative_momentum_63": -0.07507886672646491,
+    "sector.THS_881278.watchlist_eligible": false,
+    "sector.THS_881266.relative_strength_score": 24.04494382022472,
+    "sector.THS_881266.relative_momentum_63": -0.0878835083608247,
+    "sector.THS_881266.watchlist_eligible": false,
+    "sector.THS_881166.relative_strength_score": 23.93258426966292,
+    "sector.THS_881166.relative_momentum_63": -0.07258875122504271,
+    "sector.THS_881166.watchlist_eligible": false,
+    "sector.THS_881123.relative_strength_score": 22.80898876404494,
+    "sector.THS_881123.relative_momentum_63": -0.09556884793949405,
+    "sector.THS_881123.watchlist_eligible": false,
+    "sector.THS_881181.relative_strength_score": 21.685393258426966,
+    "sector.THS_881181.relative_momentum_63": -0.08745782580758799,
+    "sector.THS_881181.watchlist_eligible": false,
+    "sector.THS_881280.relative_strength_score": 20.000000000000004,
+    "sector.THS_881280.relative_momentum_63": -0.05886819907109608,
+    "sector.THS_881280.watchlist_eligible": false,
+    "sector.THS_881264.relative_strength_score": 19.8876404494382,
+    "sector.THS_881264.relative_momentum_63": -0.0884026609658064,
+    "sector.THS_881264.watchlist_eligible": false,
+    "sector.THS_881124.relative_strength_score": 19.775280898876403,
+    "sector.THS_881124.relative_momentum_63": -0.08639522746124861,
+    "sector.THS_881124.watchlist_eligible": false,
+    "sector.THS_881172.relative_strength_score": 19.55056179775281,
+    "sector.THS_881172.relative_momentum_63": -0.14026872224257292,
+    "sector.THS_881172.watchlist_eligible": false,
+    "sector.THS_881114.relative_strength_score": 18.314606741573037,
+    "sector.THS_881114.relative_momentum_63": -0.0841625956987081,
+    "sector.THS_881114.watchlist_eligible": false,
+    "sector.THS_881284.relative_strength_score": 15.730337078651685,
+    "sector.THS_881284.relative_momentum_63": -0.12291282083807686,
+    "sector.THS_881284.watchlist_eligible": false,
+    "sector.THS_881282.relative_strength_score": 12.47191011235955,
+    "sector.THS_881282.relative_momentum_63": -0.12173987640327677,
+    "sector.THS_881282.watchlist_eligible": false,
+    "sector.THS_881168.relative_strength_score": 12.02247191011236,
+    "sector.THS_881168.relative_momentum_63": -0.13864652732307525,
+    "sector.THS_881168.watchlist_eligible": false,
+    "sector.THS_881281.relative_strength_score": 7.640449438202248,
+    "sector.THS_881281.relative_momentum_63": -0.09950613935262809,
+    "sector.THS_881281.watchlist_eligible": false,
+    "sector.THS_881279.relative_strength_score": 6.741573033707866,
+    "sector.THS_881279.relative_momentum_63": -0.09443139355521368,
+    "sector.THS_881279.watchlist_eligible": false,
+    "sector.THS_881167.relative_strength_score": 5.955056179775282,
+    "sector.THS_881167.relative_momentum_63": -0.12445177281637876,
+    "sector.THS_881167.watchlist_eligible": false,
+    "sector.THS_881170.relative_strength_score": 5.617977528089888,
+    "sector.THS_881170.relative_momentum_63": -0.14534557558894834,
+    "sector.THS_881170.watchlist_eligible": false,
+    "sector.THS_881267.relative_strength_score": 5.168539325842697,
+    "sector.THS_881267.relative_momentum_63": -0.20251121670678374,
+    "sector.THS_881267.watchlist_eligible": false,
+    "market.industry_breadth_above_ma126": 0.05555555555555555,
+    "market.sector_classification": "Tonghuashun; no mixing of Eastmoney or SW classifications",
+    "market.live_industry_breadth_and_flow": {
+      "observed_at_utc": "2026-12-10T06:07:47.458439+00:00",
+      "timing": "live snapshot, not assumed to be prior-day close",
+      "flow_semantics": "provider-defined net inflow, not fund investor subscriptions",
+      "coverage": 90,
+      "selection": "ten highest and ten lowest advancing fractions, full source retained",
+      "rows": [
+        {
+          "sector": "白酒",
+          "advancing_fraction": 1.0,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "饮料制造",
+          "advancing_fraction": 1.0,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "零售",
+          "advancing_fraction": 1.0,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "机场航运",
+          "advancing_fraction": 1.0,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "厨卫电器",
+          "advancing_fraction": 1.0,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "橡胶制品",
+          "advancing_fraction": 1.0,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "保险",
+          "advancing_fraction": 1.0,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "食品加工制造",
+          "advancing_fraction": 0.9846153846153847,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "旅游及酒店",
+          "advancing_fraction": 0.9714285714285714,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "养殖业",
+          "advancing_fraction": 0.9714285714285714,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "电机",
+          "advancing_fraction": 0.44,
+          "provider_net_flow_direction": "negative"
+        },
+        {
+          "sector": "港口航运",
+          "advancing_fraction": 0.47058823529411764,
+          "provider_net_flow_direction": "negative"
+        },
+        {
+          "sector": "军工电子",
+          "advancing_fraction": 0.5423728813559322,
+          "provider_net_flow_direction": "negative"
+        },
+        {
+          "sector": "燃气",
+          "advancing_fraction": 0.5652173913043478,
+          "provider_net_flow_direction": "negative"
+        },
+        {
+          "sector": "煤炭开采加工",
+          "advancing_fraction": 0.59375,
+          "provider_net_flow_direction": "negative"
+        },
+        {
+          "sector": "通信服务",
+          "advancing_fraction": 0.6097560975609756,
+          "provider_net_flow_direction": "negative"
+        },
+        {
+          "sector": "黑色家电",
+          "advancing_fraction": 0.625,
+          "provider_net_flow_direction": "positive"
+        },
+        {
+          "sector": "军工装备",
+          "advancing_fraction": 0.625,
+          "provider_net_flow_direction": "negative"
+        },
+        {
+          "sector": "白色家电",
+          "advancing_fraction": 0.6363636363636364,
+          "provider_net_flow_direction": "negative"
+        },
+        {
+          "sector": "轨交设备",
+          "advancing_fraction": 0.6428571428571429,
+          "provider_net_flow_direction": "positive"
+        }
+      ]
+    },
+    "market.csi300_official_monthly_valuation": {
+      "as_of_date": "2026-11-30",
+      "pe_ttm": 13.37,
+      "pb": 1.31,
+      "dividend_yield": 0.026099999999999998,
+      "source_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300factsheet.pdf",
+      "source_sha256": "18bd56ec3c61893409fb8e0d59bf5c5282e649b51244e6a0e59a00a3b9608e9e",
+      "timing": "official month-end, not daily industry valuation"
+    },
+    "macro.cpi.recent_source_rows": [
+      {
+        "月份": "2026年11月份",
+        "全国-当月": 100.6,
+        "全国-同比增长": 0.6,
+        "全国-环比增长": -0.2,
+        "全国-累计": 100.9,
+        "城市-当月": 100.7,
+        "城市-同比增长": 0.7,
+        "城市-环比增长": -0.2,
+        "城市-累计": 100.9,
+        "农村-当月": 100.6,
+        "农村-同比增长": 0.6,
+        "农村-环比增长": -0.1,
+        "农村-累计": 100.7
+      },
+      {
+        "月份": "2026年10月份",
+        "全国-当月": 100.7,
+        "全国-同比增长": 0.7,
+        "全国-环比增长": 0.0,
+        "全国-累计": 100.9,
+        "城市-当月": 100.7,
+        "城市-同比增长": 0.7,
+        "城市-环比增长": 0.0,
+        "城市-累计": 100.9,
+        "农村-当月": 100.7,
+        "农村-同比增长": 0.7,
+        "农村-环比增长": -0.1,
+        "农村-累计": 100.7
+      },
+      {
+        "月份": "2026年09月份",
+        "全国-当月": 100.9,
+        "全国-同比增长": 0.9,
+        "全国-环比增长": 0.2,
+        "全国-累计": 100.9,
+        "城市-当月": 100.9,
+        "城市-同比增长": 0.9,
+        "城市-环比增长": 0.2,
+        "城市-累计": 100.9,
+        "农村-当月": 100.8,
+        "农村-同比增长": 0.8,
+        "农村-环比增长": 0.4,
+        "农村-累计": 100.7
+      }
+    ],
+    "macro.pmi.recent_source_rows": [
+      {
+        "月份": "2026年11月份",
+        "制造业-指数": 49.4,
+        "制造业-同比增长": 0.40650407,
+        "非制造业-指数": 49.7,
+        "非制造业-同比增长": 0.4040404
+      },
+      {
+        "月份": "2026年10月份",
+        "制造业-指数": 49.3,
+        "制造业-同比增长": 0.6122449,
+        "非制造业-指数": 49.7,
+        "非制造业-同比增长": -0.79840319
+      },
+      {
+        "月份": "2026年09月份",
+        "制造业-指数": 50.1,
+        "制造业-同比增长": 0.60240964,
+        "非制造业-指数": 50.2,
+        "非制造业-同比增长": 0.4
+      }
+    ],
+    "macro.lpr.recent_source_rows": [
+      {
+        "TRADE_DATE": "2026-11-20T00:00:00.000",
+        "LPR1Y": 3.0,
+        "LPR5Y": 3.5,
+        "RATE_1": 4.35,
+        "RATE_2": 4.9
+      },
+      {
+        "TRADE_DATE": "2026-10-20T00:00:00.000",
+        "LPR1Y": 3.0,
+        "LPR5Y": 3.5,
+        "RATE_1": 4.35,
+        "RATE_2": 4.9
+      },
+      {
+        "TRADE_DATE": "2026-09-20T00:00:00.000",
+        "LPR1Y": 3.0,
+        "LPR5Y": 3.5,
+        "RATE_1": 4.35,
+        "RATE_2": 4.9
+      }
+    ],
+    "client.request": {
+      "schema_version": "1.0",
+      "request_id": "verification-real-data-001",
+      "is_fictional": true,
+      "currency": "CNY",
+      "capital": 100000,
+      "investment_horizon_years": 5,
+      "risk_preference": "moderate",
+      "liquidity_reserve_ratio": 0.05,
+      "historical_drawdown_review_threshold": 0.15,
+      "drawdown_threshold_is_future_guarantee": false,
+      "human_acceptance_required": true,
+      "illustrative_asset_class_targets": {
+        "domestic_equity": 0.3,
+        "bond": 0.4,
+        "overseas_equity": 0.15,
+        "gold": 0.1,
+        "cash": 0.05
+      },
+      "constraints": {
+        "public_mutual_funds_only": true,
+        "allow_leverage": false,
+        "allow_short_selling": false,
+        "max_single_fund_weight": 0.3
+      },
+      "policy": "disclosed strategic template; no tactical sector tilt or return guarantee",
+      "original_request_text": "Course workflow verification example: CNY 100000, five years, moderate risk, five percent liquidity reserve, fifteen percent historical drawdown review threshold. Not the actual user profile."
+    },
+    "scope.missing_data": [
+      "customer_channel_specific_transaction_costs",
+      "complete_ETF_lookthrough",
+      "daily_industry_valuations_and_crowding",
+      "historical_point_in_time_constituents"
+    ],
+    "scope.delivery": "REAL_DATA_RESEARCH_DRAFT; final suitability and human acceptance pending",
+    "scope.sampling": {
+      "alignment": "explicit intersection; no filling; cash accrual preserved in index",
+      "native_observation_counts": {
+        "000051": 955,
+        "110020": 955,
+        "003358": 955,
+        "006484": 955,
+        "050025": 954,
+        "270042": 954,
+        "000216": 955,
+        "002610": 955,
+        "000198": 1439,
+        "001630": 955,
+        "110022": 955
+      },
+      "warning": "QDII observation dates do not imply synchronous economic exposures"
+    }
+  },
+  "snapshot_sha256": "b4d1b77ac9b66835e83182cc101fa7afa092d34e4e755908914c959684f0dc1c",
+  "scope": "current 11-fund universe, not whole-market fund selection or a historical strategy backtest",
+  "evidence_sha256": "34ad7a27e9631cdeeda2aee0645e2f74189663cf21bc9d18d7f48dd456058ea7"
+}

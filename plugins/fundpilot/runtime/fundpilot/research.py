@@ -81,12 +81,17 @@ def bind_schema(plugin, role, evidence):
     if role not in {"research", "review"}:
         raise ValidationError("Schema role must be research or review")
     schema = copy.deepcopy(load_json(Path(plugin) / "schemas" / f"{role}.schema.json"))
+    ids = sorted(evidence["facts"])
+    shared = len(ids) > 200 or sum(map(len, ids)) > 14000
+    if shared:
+        schema.setdefault("$defs", {})["evidence_id"] = {"anyOf": [
+            {"type": "string", "enum": ids[index:index + 150]} for index in range(0, len(ids), 150)]}
     def bind(node):
         if not isinstance(node, dict):
             return
         for name, child in node.get("properties", {}).items():
             if name == "evidence_ids":
-                child["items"] = {"type": "string", "enum": sorted(evidence["facts"])}
+                child["items"] = {"$ref": "#/$defs/evidence_id"} if shared else {"type": "string", "enum": ids}
             else:
                 bind(child)
         bind(node.get("items"))
@@ -101,8 +106,9 @@ def check_research(evidence, research):
     for field in ("evidence_sha256", "as_of_date", "data_kind"):
         if required(research, field) != evidence[field]:
             raise ValidationError(f"Research evidence identity mismatch: {field}")
-    if required(research, "status") != "DEMO_ONLY":
-        raise ValidationError("Synthetic research must remain DEMO_ONLY")
+    expected_status = "DEMO_ONLY" if evidence["data_kind"] == "synthetic" else "RESEARCH_ONLY"
+    if required(research, "status") != expected_status:
+        raise ValidationError("Research status does not match its data provenance")
     for field in ("client_fit", "market_view", "rotation_view", "allocation_view"):
         if not isinstance(required(research, field), str) or not research[field].strip():
             raise ValidationError(f"Missing research section: {field}")
@@ -172,11 +178,12 @@ def check_review(evidence, research, review, research_digest):
         raise ValidationError("Invalid critic verdict")
     if any(row["severity"] == "blocking" for row in findings) and verdict != "requires_changes":
         raise ValidationError("Unresolved blocking findings cannot pass")
-    if required(review, "delivery_status") != "DEMO_ONLY_NOT_FOR_REAL_INVESTMENT":
-        raise ValidationError("Synthetic review cannot authorize real delivery")
+    expected_delivery = "DEMO_ONLY_NOT_FOR_REAL_INVESTMENT" if evidence["data_kind"] == "synthetic" else "REAL_DATA_RESEARCH_DRAFT"
+    if required(review, "delivery_status") != expected_delivery:
+        raise ValidationError("Review delivery status does not match its provenance")
     text(required(review, "summary"), "review summary")
     return {"review_structure": "passed", "verdict": verdict,
-            "delivery_status": "DEMO_ONLY_NOT_FOR_REAL_INVESTMENT", "human_accepted": False}
+            "delivery_status": expected_delivery, "human_accepted": False}
 
 
 def make_prompt(plugin, role, evidence, research=None, digest=None):
@@ -198,6 +205,9 @@ def main(argv=None, plugin_root=None):
     parser.add_argument("--review", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--role", choices=("research", "review"))
+    parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--request", type=Path)
+    parser.add_argument("--synthetic-demo", action="store_true", help="Historical lesson fixtures only; never a production fallback")
     args = parser.parse_args(argv)
     try:
         root = args.project_root.resolve()
@@ -205,7 +215,14 @@ def main(argv=None, plugin_root=None):
             raise ValidationError("project-root must identify the FundPilot workspace")
         plugin = Path(plugin_root) if plugin_root else root / "plugins/fundpilot"
         if args.action == "prepare":
-            result = prepare(root, root / "data/synthetic/sectors.json")
+            if args.synthetic_demo:
+                result = prepare(root, root / "data/synthetic/sectors.json")
+            else:
+                if args.request is None or args.output is None:
+                    raise ValidationError("Real prepare requires --request and --output; use the start Skill for client intake")
+                from .real_research import prepare_real
+                from .real_data import latest_snapshot
+                result = prepare_real(args.snapshot or latest_snapshot(root), args.output.parent, load_json(args.request))
         else:
             if args.evidence is None:
                 raise ValidationError("--evidence is required")

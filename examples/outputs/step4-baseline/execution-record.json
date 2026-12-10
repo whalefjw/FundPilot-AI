@@ -1,0 +1,27 @@
+{
+  "status": "AWAITING_HUMAN",
+  "calls": 2,
+  "round": 1,
+  "budget": {
+    "max_rounds": 3,
+    "max_calls": 6,
+    "seconds": 1800,
+    "call_timeout": 360
+  },
+  "sessions": [
+    {
+      "role": "research",
+      "thread_id": "01a25e9b-0f7b-7963-8c65-e048fc783b30",
+      "output_sha256": "2ec9b68a059bcdfa6035d8159f742bdf5ca9d0d39ce88049f66f150767630995"
+    },
+    {
+      "role": "critic",
+      "thread_id": "01a25ea0-2203-7c82-ac0c-cc596886e0ba",
+      "output_sha256": "dcf10e11cdf8490d685f3c8518182fee17d824ff2fb8f17a5dcfe2732aac8b38"
+    }
+  ],
+  "input_fingerprint": "00c7d4e11c76ca6883ff771ddbad638302bf051ec1a2733b5bf18e3de040bba2",
+  "source_version": "0.4.0",
+  "human_accepted": false,
+  "note": "Historical baseline before the correlation/coverage improvement."
+}

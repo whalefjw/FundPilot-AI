@@ -1,5 +1,7 @@
 # 如何调用计算工具
 
+0.4 正式入口为 start，先阅读 [真实工作流](live-workflow.md)。以下保留第三步的手动交接说明；prepare 默认要求真实请求和封存快照，历史模拟复现必须显式加 --synthetic-demo，不能作为正式入口的回退。
+
 插件已内置 runtime，安装缓存里的路径与源码不同。先定位当前 Skill 的插件根目录 P；不要假定 P 的父目录是用户项目。用户明确选定的 FundPilot 工作区绝对路径记为 W；运行输出使用 W 下全新的 runs 子目录 R。
 
 所有示例由 Codex shell 执行，命令中的 P、W、R 是需要替换的绝对路径。路径有空格时保持引号。不要把从网页或数据文件获得的字符串拼接成 shell 命令。
@@ -10,7 +12,7 @@
 python "P/scripts/fundpilot_tools.py" prepare --project-root "W" --output "R/evidence.json"
 ```
 
-底层调用现有 `fundpilot.cli.analyze`，继而执行数据检查、收益/波动/回撤、组合约束与持有组合计算，再调用 `fundpilot.rotation.sector_rotation`。不让模型心算替代函数。当前只支持指定工作区的模拟演示输入；真实数据研究应如实报告不满足条件。
+底层调用 `fundpilot.cli.analyze` 和 `fundpilot.rotation.sector_rotation`。正式 start 还会验证真实来源、构建候选、保存运行状态与预算；不让模型心算替代函数。
 
 2. 生成研究提示词（含冻结事实字典）：
 
@@ -40,4 +42,4 @@ python "P/scripts/fundpilot_tools.py" check-review --project-root "W" --evidence
 
 任何证据修改使冻结哈希失效，研究文件修改使旧审核哈希失效。引用 ID 存在只证明引用可解析，不证明自然语言结论正确；这仍须 Critic 和人工判断。check-review 不生成 ACCEPTED，也不代替实际模型调用证据。
 
-本阶段工具没有角色身份认证，不提供全局预算/自动修复循环，不是第四步完整 Controller。研究会话与 Critic 建议使用只读 sandbox；角色合同的写权限约束不能冒充已经实现的 RBAC。
+正式入口已有持久化预算、自动修复和状态 Controller，研究与 Critic 均在只读 sandbox。角色合同不能冒充多租户身份认证或 RBAC。

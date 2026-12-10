@@ -44,17 +44,21 @@ def load_dataset(manifest_path):
     manifest = load_json(manifest_path)
     if required(manifest, "schema_version") != "1.0":
         raise ValidationError("Unsupported dataset schema_version")
-    # Real-source conversion and validation belong to the later data adapter stage.
-    if required(manifest, "data_kind") != "synthetic":
-        raise ValidationError("Stage 2 accepts explicitly synthetic datasets only")
+    kind = required(manifest, "data_kind")
+    if kind == "real":
+        from .real_data import verify_snapshot
+        verify_snapshot(manifest_path.parent)
+    elif kind != "synthetic":
+        raise ValidationError("Unsupported data_kind")
     if required(manifest, "series_kind") != "total_return_index":
         raise ValidationError("Require total_return_index; raw/cumulative NAV is not supported")
     if required(manifest, "frequency") != "daily":
         raise ValidationError("Only daily valuation frequency is implemented")
     if required(manifest, "currency") != "CNY":
         raise ValidationError("Only CNY-denominated indices are implemented")
-    if required(manifest, "fee_treatment") != "synthetic_no_fees":
-        raise ValidationError("Synthetic fixture must explicitly disclose no modeled fees")
+    expected_fees = "synthetic_no_fees" if kind == "synthetic" else "operating_fees_embedded_trading_costs_excluded"
+    if required(manifest, "fee_treatment") != expected_fees:
+        raise ValidationError("Fee treatment must match the declared data provenance")
     text(required(manifest, "source"), "source")
     as_of = iso_date(required(manifest, "as_of_date"), "as_of_date")
     raw_dates = required(manifest, "expected_dates")

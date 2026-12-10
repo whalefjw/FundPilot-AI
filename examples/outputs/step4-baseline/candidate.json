@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "request_id": "verification-real-data-001",
+  "strategy": "buy_and_hold",
+  "weights": {
+    "110020": 0.3,
+    "006484": 0.2,
+    "003358": 0.2,
+    "050025": 0.15,
+    "002610": 0.1,
+    "000198": 0.05
+  },
+  "selection_evidence": [
+    {
+      "fund_id": "110020",
+      "asset_class": "domestic_equity",
+      "disclosed_annual_fee_sum": 0.002,
+      "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+    },
+    {
+      "fund_id": "006484",
+      "asset_class": "bond",
+      "disclosed_annual_fee_sum": 0.002,
+      "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+    },
+    {
+      "fund_id": "003358",
+      "asset_class": "bond",
+      "disclosed_annual_fee_sum": 0.002,
+      "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+    },
+    {
+      "fund_id": "050025",
+      "asset_class": "overseas_equity",
+      "disclosed_annual_fee_sum": 0.008,
+      "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+    },
+    {
+      "fund_id": "002610",
+      "asset_class": "gold",
+      "disclosed_annual_fee_sum": 0.006,
+      "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+    },
+    {
+      "fund_id": "000198",
+      "asset_class": "cash",
+      "disclosed_annual_fee_sum": 0.006200000000000001,
+      "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"
+    }
+  ]
+}

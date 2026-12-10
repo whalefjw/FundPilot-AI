@@ -1,0 +1,203 @@
+"""Real-data facts and transparent, bounded allocation candidates."""
+
+import json
+import math
+import re
+import shutil
+import subprocess
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from .cli import analyze, sha256
+from .data import FundSeries, load_dataset
+from .metrics import summarize
+from .portfolio import validate_request, validate_weights
+from .real_data import verify_snapshot
+from .research import canonical_hash
+from .rotation import sector_rotation
+from .sources import dump_json
+from .validation import ValidationError, load_json
+
+POLICIES = {
+    "conservative": {"domestic_equity": .10, "bond": .65, "overseas_equity": .05, "gold": .05, "cash": .15},
+    "moderate": {"domestic_equity": .30, "bond": .40, "overseas_equity": .15, "gold": .10, "cash": .05},
+    "growth": {"domestic_equity": .50, "bond": .20, "overseas_equity": .20, "gold": .05, "cash": .05},
+}
+
+
+def normalize_request(intake):
+    if intake.get("unsupported_constraints"):
+        raise ValidationError("Unsupported client constraints must be resolved, not silently ignored")
+    required = ("capital", "investment_horizon_years", "risk_preference", "liquidity_reserve_ratio",
+                "historical_drawdown_review_threshold", "original_request_text")
+    missing = [key for key in required if intake.get(key) is None]
+    if missing:
+        raise ValidationError("Missing client input: " + ", ".join(missing))
+    risk = intake["risk_preference"]
+    if risk not in POLICIES:
+        raise ValidationError("Unknown risk profile; ask the client rather than infer it")
+    if "is_fictional" in intake and not isinstance(intake["is_fictional"], bool):
+        raise ValidationError("is_fictional must be a boolean")
+    targets = dict(POLICIES[risk])
+    reserve = float(intake["liquidity_reserve_ratio"])
+    if not 0 <= reserve < 1:
+        raise ValidationError("Liquidity reserve must be in [0,1)")
+    if reserve > targets["cash"]:
+        scale = (1 - reserve) / (1 - targets["cash"])
+        targets = {key: (reserve if key == "cash" else value * scale) for key, value in targets.items()}
+    excluded = set(intake.get("excluded_asset_classes", []))
+    if excluded:
+        if excluded - set(targets) or "cash" in excluded:
+            raise ValidationError("Unsupported exclusion or no feasible cash reserve")
+        remainder = sum(targets[key] for key in excluded)
+        for key in excluded:
+            targets[key] = 0
+        eligible = [key for key in ("bond", "cash") if key not in excluded]
+        for key in eligible:
+            targets[key] += remainder / len(eligible)
+    request = {"schema_version": "1.0", "request_id": intake.get("request_id", "client-command"),
+               "is_fictional": bool(intake.get("is_fictional", False)), "currency": "CNY",
+               **{key: intake[key] for key in required if key != "original_request_text"},
+               "drawdown_threshold_is_future_guarantee": False, "human_acceptance_required": True,
+               "illustrative_asset_class_targets": targets,
+               "constraints": {"public_mutual_funds_only": True, "allow_leverage": False,
+                               "allow_short_selling": False,
+                               "max_single_fund_weight": intake.get("max_single_fund_weight", .30)},
+               "policy": "disclosed strategic template; no tactical sector tilt or return guarantee",
+               "original_request_text": intake["original_request_text"]}
+    validate_request(request)
+    return request
+
+
+def fee_rate(raw):
+    match = re.search(r"([\d.]+)%", str(raw))
+    return float(match.group(1)) / 100 if match else None
+
+
+def candidate_for(dataset, profiles, request):
+    weights = {}
+    choices = []
+    maximum = request["constraints"]["max_single_fund_weight"]
+    for asset, target in request["illustrative_asset_class_targets"].items():
+        if target == 0:
+            continue
+        eligible = []
+        for code, profile in profiles.items():
+            if profile["asset_class"] != asset or profile["peer_group"] in {"computer_sector", "active_consumption"}:
+                continue
+            fees = [fee_rate(profile["profile"].get(key)) for key in ("管理费率", "托管费率", "销售服务费率")]
+            if any(value is None for value in fees):
+                continue
+            volatility = summarize(dataset.series[code])["annualized_volatility"]
+            eligible.append((sum(fees), volatility, code))
+        count = max(1, math.ceil((target - 1e-10) / maximum))
+        if len(eligible) < count:
+            raise ValidationError(f"Insufficient eligible real funds for {asset} at the single-fund cap")
+        for fees, volatility, code in sorted(eligible)[:count]:
+            weights[code] = target / count
+            choices.append({"fund_id": code, "asset_class": asset, "disclosed_annual_fee_sum": fees,
+                            "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"})
+    validate_weights(weights, maximum)
+    return {"schema_version": "1.0", "request_id": request["request_id"], "strategy": "buy_and_hold",
+            "weights": weights, "selection_evidence": choices}
+
+
+def prepare_real(snapshot, run_dir, intake):
+    snapshot, run_dir = Path(snapshot).resolve(), Path(run_dir)
+    seal = verify_snapshot(snapshot)
+    request = normalize_request(intake)
+    dataset = load_dataset(snapshot / "manifest.json")
+    research_day = datetime.now(timezone(timedelta(hours=8))).date()
+    if not 0 <= (research_day - date.fromisoformat(dataset.manifest["as_of_date"])).days <= 7:
+        raise ValidationError("Real NAV snapshot is stale or future-dated; collect a new snapshot")
+    profiles = {file.stem: load_json(file) for file in (snapshot / "funds").glob("*.json")}
+    candidate = candidate_for(dataset, profiles, request)
+    dump_json(run_dir / "normalized-request.json", request)
+    dump_json(run_dir / "candidate.json", candidate)
+    calculations, _ = analyze(run_dir / "normalized-request.json", run_dir / "candidate.json", snapshot / "manifest.json")
+    rotation = sector_rotation(snapshot / "market.json")
+    macro = load_json(snapshot / "macro.json")
+    facts = {}
+    for code, metrics in calculations["fund_metrics"].items():
+        for key, value in metrics.items():
+            facts[f"fund.{code}.{key}"] = value
+        profile = profiles[code]
+        for key in ("name", "asset_class", "peer_group", "holdings_scope"):
+            facts[f"fund.{code}.{key}"] = profile[key]
+        for label, source_key in (("management_fee", "管理费率"), ("custody_fee", "托管费率"), ("service_fee", "销售服务费率")):
+            facts[f"fund.{code}.{label}"] = profile["profile"].get(source_key)
+        facts[f"fund.{code}.profile"] = profile["profile"]
+        facts[f"fund.{code}.fee_schedule"] = profile["fee_tables"]
+        facts[f"fund.{code}.manager_history"] = [table for table in profile["manager_tables"] if "基金经理" in table["columns"]]
+        holdings = profile["reported_holdings"]
+        if holdings:
+            latest = max(str(row.get("季度", "")) for row in holdings)
+            holdings = [row for row in holdings if str(row.get("季度", "")) == latest]
+        facts[f"fund.{code}.published_holdings"] = holdings[:10]
+        allocation = profile["reported_industry_allocation"]
+        if allocation:
+            latest = max(str(row.get("截止时间", "")) for row in allocation)
+            allocation = [row for row in allocation if str(row.get("截止时间", "")) == latest]
+        facts[f"fund.{code}.published_industry_allocation"] = allocation
+        facts[f"fund.{code}.return_method"] = profile["return_method"]
+    for key, value in calculations["portfolio_metrics"].items():
+        facts[f"portfolio.{key}"] = value
+    facts["portfolio.weights"] = candidate["weights"]
+    facts["portfolio.selection_rule"] = candidate["selection_evidence"]
+    facts["portfolio.asset_class_weights"] = calculations["initial_asset_class_weights"]
+    facts["portfolio.initial_budget_cents"] = calculations["initial_budget_cents"]
+    for row in rotation["sectors"]:
+        for key in ("relative_strength_score", "relative_momentum_63", "watchlist_eligible"):
+            facts[f"sector.{row['sector_id']}.{key}"] = row[key]
+    facts["market.industry_breadth_above_ma126"] = sum(row["above_ma_126"] for row in rotation["sectors"]) / len(rotation["sectors"])
+    facts["market.sector_classification"] = "Tonghuashun; no mixing of Eastmoney or SW classifications"
+    summary = load_json(snapshot / "industry-summary.json")
+    breadth = []
+    for row in summary["rows"]:
+        up, down = row.get("上涨家数"), row.get("下跌家数")
+        flow = row.get("净流入")
+        breadth.append({"sector": row["板块"], "advancing_fraction": up / (up + down) if up is not None and down is not None and up + down else None,
+                        "provider_net_flow_direction": "positive" if flow and flow > 0 else "negative" if flow and flow < 0 else "zero_or_unavailable"})
+    facts["market.live_industry_breadth_and_flow"] = {"observed_at_utc": summary["observed_at_utc"],
+        "timing": summary["timing"], "flow_semantics": summary["flow_semantics"],
+        "coverage": len(breadth), "selection": "ten highest and ten lowest advancing fractions, full source retained",
+        "rows": sorted(breadth, key=lambda row: row["advancing_fraction"] or 0, reverse=True)[:10]
+                + sorted(breadth, key=lambda row: row["advancing_fraction"] or 0)[:10]}
+    pdf = snapshot / "official/csi300-factsheet.pdf"
+    extractor = shutil.which("pdftotext")
+    if not extractor or not pdf.is_file():
+        raise ValidationError("Official valuation factsheet and pdftotext are required; no fabricated valuation fallback")
+    extracted = subprocess.run([extractor, "-layout", str(pdf), "-"], capture_output=True, check=True, timeout=20).stdout.decode("utf-8")
+    dates = re.findall(r"(20\d{2})年(\d{1,2})月(\d{1,2})日", extracted)
+    def field(label):
+        match = re.search(label + r"\s+([\d.]+)", extracted)
+        if not match:
+            raise ValidationError("Official factsheet layout changed; valuation extraction needs review")
+        return float(match.group(1))
+    if not dates:
+        raise ValidationError("Official valuation observation date missing")
+    facts["market.csi300_official_monthly_valuation"] = {
+        "as_of_date": max(f"{int(y):04d}-{int(m):02d}-{int(d):02d}" for y,m,d in dates),
+        "pe_ttm": field("滚动市盈率"), "pb": field("市净率"), "dividend_yield": field("股息率") / 100,
+        "source_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/000300factsheet.pdf",
+        "source_sha256": sha256(pdf), "timing": "official month-end, not daily industry valuation"}
+    for name, rows in macro.items():
+        def period(row):
+            value = row.get("TRADE_DATE", row.get("月份", row.get("日期", "")))
+            numbers = re.findall(r"\d+", str(value))
+            return tuple(int(number) for number in numbers[:3])
+        ordered = sorted(rows, key=period, reverse=True)
+        facts[f"macro.{name}.recent_source_rows"] = ordered[:3]
+    facts["client.request"] = request
+    facts["scope.missing_data"] = ["customer_channel_specific_transaction_costs", "complete_ETF_lookthrough",
+                                   "daily_industry_valuations_and_crowding", "historical_point_in_time_constituents"]
+    facts["scope.delivery"] = "REAL_DATA_RESEARCH_DRAFT; final suitability and human acceptance pending"
+    facts["scope.sampling"] = {"alignment": dataset.manifest["alignment"],
+                                "native_observation_counts": dataset.manifest["original_observation_counts"],
+                                "warning": "QDII observation dates do not imply synchronous economic exposures"}
+    evidence = {"schema_version": "1.0", "data_kind": "real", "as_of_date": seal["collected_at_utc"][:10],
+                "request": request, "calculations": calculations, "rotation": rotation, "facts": facts,
+                "snapshot_sha256": sha256(snapshot / "sealed.json"),
+                "scope": "current 11-fund universe, not whole-market fund selection or a historical strategy backtest"}
+    evidence["evidence_sha256"] = canonical_hash(evidence)
+    return evidence

@@ -44,7 +44,7 @@ def analyze(request_path, candidate_path, manifest_path):
             "volatility": "sample_stdev_of_simple_returns_times_sqrt_periods_per_year",
             "max_drawdown": "positive_loss_from_running_peak",
             "weight_tolerance": 1e-9,
-            "fee_treatment": "synthetic_no_fees; no real fee-adjusted result",
+            "fee_treatment": dataset.manifest["fee_treatment"],
             "capital_rounding": "largest_remainder_to_cents; illustrative budget only",
             "liquidity": "initial_cash_bucket_only; no redemption or future reserve guarantee",
         },
@@ -61,7 +61,8 @@ def analyze(request_path, candidate_path, manifest_path):
         "historical_drawdown_threshold_exceeded": exceeded,
         "checks": {"input_data": "passed", "initial_allocation_constraints": "passed"},
         "warnings": [
-            "SYNTHETIC DATA: not real fund performance or investment advice.",
+            ("SYNTHETIC DATA: not real fund performance or investment advice." if dataset.manifest["data_kind"] == "synthetic"
+             else "REAL public-data descriptive research; historical current-weight path is not a selection-strategy backtest."),
             "No Agent review or human acceptance has occurred.",
             "Historical risk does not bound future losses; cash weights may drift.",
         ] + (["Historical drawdown exceeds the declared review threshold."] if exceeded else []),

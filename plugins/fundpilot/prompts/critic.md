@@ -17,4 +17,4 @@
 
 findings.evidence_ids 必须仅从冻结证据 facts 的准确键中选择，不使用临时自创 ID、JSON 路径、文件名或文字描述。样本日期和数量也有明确的 fund.* / portfolio.* 引用。引用存在与内容支持是两个不同检查，都要满足。
 
-若演示稿在自身有限范围内没有必修错误，可以 no_blocking_findings，但不能据此批准真实产品。delivery_status 始终为 DEMO_ONLY_NOT_FOR_REAL_INVESTMENT。不可代替用户验收或声称获准交易。
+若研究稿在冻结证据支持的范围内没有必修错误，可以 no_blocking_findings，但不能批准最终交付。data_kind=real 时 delivery_status=REAL_DATA_RESEARCH_DRAFT；synthetic 时使用 DEMO_ONLY_NOT_FOR_REAL_INVESTMENT。重点检查是否把真实数据称为模拟、把示例客户当真人、把不同久期/指数当完全同类、将横线费率当零、将历史静态路径当回测、将部分持仓当完整穿透。不可代替用户验收或声称获准交易。
