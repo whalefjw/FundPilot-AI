@@ -1,0 +1,18 @@
+[
+  {
+    "source": "eastmoney_000001",
+    "url": "https://fund.eastmoney.com/pingzhongdata/000001.js",
+    "research_date": "2026-12-10",
+    "used_api_key": false,
+    "error_type": "URLError",
+    "error": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+  },
+  {
+    "source": "chinaamc_000001",
+    "url": "https://www.chinaamc.com.cn/product/fundLishijingzhi.do?fundcode=000001",
+    "research_date": "2026-12-10",
+    "used_api_key": false,
+    "error_type": "URLError",
+    "error": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+  }
+]

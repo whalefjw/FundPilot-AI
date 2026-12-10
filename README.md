@@ -6,7 +6,7 @@
 
 ## 当前进度
 
-已完成第一阶段的设计草案和演示需求样例。**尚未实现基金计算、Agent 调用、自动审核或状态恢复，也没有生成实际投资方案。**
+已完成第一阶段设计，以及第二阶段的离线计算核心：模拟数据格式、收益与风险指标、期初组合约束检查和演示报告。27 项测试通过。**Agent 调用、独立审核、真实数据接入和状态恢复尚未实现。**
 
 按用户选择，先构建与运行工具无关的 Python 核心，再决定接入 Kimi Code、Codex 或其他宿主。课堂的 Kimi 插件示范是参考实现，不是本项目已具备的功能。
 
@@ -31,18 +31,44 @@
 | [公司与工作流设计](docs/company-design.md) | 产品范围、角色职责、工作流、验收标准 |
 | [逐步开发计划](docs/development-plan.md) | 每一步做什么、学什么、如何判断完成 |
 | [虚构客户需求](examples/client_request.json) | 后续开发和演示的固定输入，不代表用户真实财务情况 |
+| [计算方法与数据格式](docs/calculation-methods.md) | 指标公式、组合规则、约束和当前限制 |
+| [免费公开数据来源](docs/data-sources.md) | 已调查的接口、官网来源及连通性验证状态 |
+| [第二步验证记录](docs/step2-verification.md) | 测试覆盖及已执行命令 |
+| [模拟计算报告](examples/outputs/step2/report.md) | 本轮实际生成的中文示例 |
 
 ## 环境与运行
 
-设计阶段没有第三方 Python 依赖。当前电脑检测到 Python 3.9.18；核心代码开发时再明确受支持版本及依赖。以下命令在项目根目录执行：
+核心代码仅使用 Python 标准库，按 Python 3.9+ 编写，已在当前电脑的 Python 3.9.18 验证。无需 pip 安装或 API Key。以下命令在项目根目录执行：
 
 ```powershell
 python --version
-python -m json.tool examples/client_request.json
-git status --short
+python -m unittest discover -s tests -v
+python scripts/run_demo.py
 ```
 
-第二条命令目前只验证样例是合法 JSON，不验证业务规则。完整安装命令和系统运行命令将在相应功能实现并验证后补充。
+测试预期输出 `Ran 27 tests` 和 `OK`。演示自动创建新的 `runs/step2-*` 目录，内含 `report.md`、`metrics.json` 和 `portfolio_index.csv`。这是一条确定性计算命令，不是完整的 Agent 公司运行命令。非法输入返回退出码 2；已有输出目录拒绝覆盖。
+
+可选参数示例（指定一个尚不存在的目录）：
+
+```powershell
+python scripts/run_demo.py --request examples/client_request.json --candidate examples/portfolio.json --manifest data/synthetic/manifest.json --output runs/my-demo
+```
+
+模拟数据已保存在仓库，可用 `python scripts/generate_synthetic_data.py` 重新生成。生成器会重写 `data/synthetic/` 中的两个模拟数据文件，不能用于真实数据目录。
+
+## 实现文件
+
+| 路径 | 职责 |
+| --- | --- |
+| `src/fundpilot/data.py` | 数据说明、CSV、日历和序列校验 |
+| `src/fundpilot/metrics.py` | 收益、样本波动及历史最大回撤 |
+| `src/fundpilot/portfolio.py` | 需求、期初配置检查、预算舍入、持有组合计算 |
+| `src/fundpilot/validation.py` | JSON、数值及日期的通用校验 |
+| `src/fundpilot/cli.py` | 串联计算并生成本阶段输出 |
+| `scripts/` | 无需安装的演示入口与模拟数据生成器 |
+| `data/synthetic/` | 7 只虚构基金的固定输入 |
+| `tests/test_core.py` | 手算金融样例、错误输入和 CLI 验证 |
+| `examples/outputs/step2/` | 可提交的固定模拟输出；日常运行结果在忽略的 `runs/` 下 |
 
 ## 数据和边界
 

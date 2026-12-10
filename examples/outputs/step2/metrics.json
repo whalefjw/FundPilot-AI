@@ -1,0 +1,142 @@
+{
+  "as_of_date": "2024-12-19",
+  "checks": {
+    "initial_allocation_constraints": "passed",
+    "input_data": "passed"
+  },
+  "core_version": "0.1.0",
+  "data_kind": "synthetic",
+  "fund_metrics": {
+    "SYN_BOND_A": {
+      "annualized_volatility": 0.006795913554299511,
+      "cumulative_return": 0.028869908983000014,
+      "end_date": "2024-12-19",
+      "max_drawdown": 0.0039268255997448875,
+      "observations": 253,
+      "periods_per_year": 252,
+      "return_periods": 252,
+      "start_date": "2024-01-02"
+    },
+    "SYN_BOND_B": {
+      "annualized_volatility": 0.008935250859001893,
+      "cumulative_return": 0.02177940832900016,
+      "end_date": "2024-12-19",
+      "max_drawdown": 0.005896007051987895,
+      "observations": 253,
+      "periods_per_year": 252,
+      "return_periods": 252,
+      "start_date": "2024-01-02"
+    },
+    "SYN_CASH": {
+      "annualized_volatility": 6.886446468418855e-12,
+      "cumulative_return": 0.012679395464999965,
+      "end_date": "2024-12-19",
+      "max_drawdown": 0.0,
+      "observations": 253,
+      "periods_per_year": 252,
+      "return_periods": 252,
+      "start_date": "2024-01-02"
+    },
+    "SYN_EQ_A": {
+      "annualized_volatility": 0.13189164600906006,
+      "cumulative_return": -0.0034350624879999625,
+      "end_date": "2024-12-19",
+      "max_drawdown": 0.19196909020248998,
+      "observations": 253,
+      "periods_per_year": 252,
+      "return_periods": 252,
+      "start_date": "2024-01-02"
+    },
+    "SYN_EQ_B": {
+      "annualized_volatility": 0.10689651123471608,
+      "cumulative_return": -0.01674636749200009,
+      "end_date": "2024-12-19",
+      "max_drawdown": 0.1724313412390135,
+      "observations": 253,
+      "periods_per_year": 252,
+      "return_periods": 252,
+      "start_date": "2024-01-02"
+    },
+    "SYN_GOLD": {
+      "annualized_volatility": 0.10423293641550707,
+      "cumulative_return": -0.1214208997020001,
+      "end_date": "2024-12-19",
+      "max_drawdown": 0.17222800266491922,
+      "observations": 253,
+      "periods_per_year": 252,
+      "return_periods": 252,
+      "start_date": "2024-01-02"
+    },
+    "SYN_OVERSEAS": {
+      "annualized_volatility": 0.1246103469924904,
+      "cumulative_return": -0.0837201693209999,
+      "end_date": "2024-12-19",
+      "max_drawdown": 0.18629871043724533,
+      "observations": 253,
+      "periods_per_year": 252,
+      "return_periods": 252,
+      "start_date": "2024-01-02"
+    }
+  },
+  "historical_drawdown_review_threshold": 0.15,
+  "historical_drawdown_threshold_exceeded": false,
+  "initial_asset_class_weights": {
+    "bond": 0.4,
+    "cash": 0.05,
+    "domestic_equity": 0.3,
+    "gold": 0.1,
+    "overseas_equity": 0.15
+  },
+  "initial_budget_cents": {
+    "SYN_BOND_A": 2000000,
+    "SYN_BOND_B": 2000000,
+    "SYN_CASH": 500000,
+    "SYN_EQ_A": 1500000,
+    "SYN_EQ_B": 1500000,
+    "SYN_GOLD": 1000000,
+    "SYN_OVERSEAS": 1500000
+  },
+  "initial_weights": {
+    "SYN_BOND_A": 0.2,
+    "SYN_BOND_B": 0.2,
+    "SYN_CASH": 0.05,
+    "SYN_EQ_A": 0.15,
+    "SYN_EQ_B": 0.15,
+    "SYN_GOLD": 0.1,
+    "SYN_OVERSEAS": 0.15
+  },
+  "input_sha256": {
+    "candidate": "ec6ce06bd4eb263e735514e434d1f158883e55d4a6710b3b11390337fcbfb75d",
+    "manifest": "33bfa0ce76f62118f7911739999cdd9e12a1b663b0267b453e321bfd2b1a7287",
+    "request": "b33700c34ea60e93090aa8bf500933821c1d834fe33c14124fdd1c73da50e907",
+    "values": "95dbe2726b504d0e931d24f3eefd76c6096cdeb4f4f18ef375403ecd4939c2c3"
+  },
+  "method": {
+    "capital_rounding": "largest_remainder_to_cents; illustrative budget only",
+    "fee_treatment": "synthetic_no_fees; no real fee-adjusted result",
+    "liquidity": "initial_cash_bucket_only; no redemption or future reserve guarantee",
+    "max_drawdown": "positive_loss_from_running_peak",
+    "portfolio_strategy": "buy_and_hold_fractional_units_no_rebalancing",
+    "series_kind": "total_return_index",
+    "volatility": "sample_stdev_of_simple_returns_times_sqrt_periods_per_year",
+    "weight_tolerance": 1e-09
+  },
+  "portfolio_metrics": {
+    "annualized_volatility": 0.030759415475763226,
+    "cumulative_return": -0.01696349662969998,
+    "end_date": "2024-12-19",
+    "max_drawdown": 0.07411973677839612,
+    "observations": 253,
+    "periods_per_year": 252,
+    "return_periods": 252,
+    "start_date": "2024-01-02"
+  },
+  "request_id": "demo-client-001",
+  "schema_version": "1.0",
+  "status": "CALCULATIONS_ONLY_NOT_AGENT_REVIEWED",
+  "warnings": [
+    "SYNTHETIC DATA: not real fund performance or investment advice.",
+    "No Agent review or human acceptance has occurred.",
+    "Historical risk does not bound future losses; cash weights may drift."
+  ]
+}

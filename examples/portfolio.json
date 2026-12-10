@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "request_id": "demo-client-001",
+  "strategy": "buy_and_hold",
+  "weights": {
+    "SYN_EQ_A": 0.15,
+    "SYN_EQ_B": 0.15,
+    "SYN_BOND_A": 0.20,
+    "SYN_BOND_B": 0.20,
+    "SYN_OVERSEAS": 0.15,
+    "SYN_GOLD": 0.10,
+    "SYN_CASH": 0.05
+  }
+}
