@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "request_id": "demo-client-001",
+  "is_fictional": true,
+  "purpose": "Course prototype demonstration; not a real client profile",
+  "currency": "CNY",
+  "capital": 100000,
+  "investment_horizon_years": 5,
+  "risk_preference": "moderate",
+  "liquidity_reserve_ratio": 0.05,
+  "historical_drawdown_review_threshold": 0.15,
+  "drawdown_threshold_is_future_guarantee": false,
+  "constraints": {
+    "public_mutual_funds_only": true,
+    "allow_leverage": false,
+    "allow_short_selling": false,
+    "max_single_fund_weight": 0.30
+  },
+  "illustrative_asset_class_targets": {
+    "domestic_equity": 0.30,
+    "bond": 0.40,
+    "overseas_equity": 0.15,
+    "gold": 0.10,
+    "cash": 0.05
+  },
+  "asset_targets_are_investment_recommendations": false,
+  "planned_review_frequency": "monthly",
+  "human_acceptance_required": true
+}
