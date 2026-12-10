@@ -1,0 +1,153 @@
+{
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "critic"
+      ]
+    },
+    "evidence_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "research_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "requires_changes",
+        "no_blocking_findings"
+      ]
+    },
+    "delivery_status": {
+      "type": "string",
+      "enum": [
+        "DEMO_ONLY_NOT_FOR_REAL_INVESTMENT"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calculations": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suitability": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rotation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allocation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "costs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "data",
+        "calculations",
+        "suitability",
+        "selection",
+        "rotation",
+        "allocation",
+        "costs",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocking",
+              "warning"
+            ]
+          },
+          "area": {
+            "type": "string",
+            "enum": [
+              "data",
+              "calculations",
+              "suitability",
+              "selection",
+              "rotation",
+              "allocation",
+              "costs",
+              "limitations"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_change": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "area",
+          "message",
+          "required_change",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "role",
+    "evidence_sha256",
+    "research_sha256",
+    "verdict",
+    "delivery_status",
+    "coverage",
+    "findings",
+    "summary"
+  ],
+  "additionalProperties": false
+}

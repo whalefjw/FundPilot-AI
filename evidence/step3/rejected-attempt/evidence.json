@@ -1,0 +1,352 @@
+{
+  "as_of_date": "2024-12-19",
+  "calculations": {
+    "as_of_date": "2024-12-19",
+    "checks": {
+      "initial_allocation_constraints": "passed",
+      "input_data": "passed"
+    },
+    "core_version": "0.1.0",
+    "data_kind": "synthetic",
+    "fund_metrics": {
+      "SYN_BOND_A": {
+        "annualized_volatility": 0.006795913554299511,
+        "cumulative_return": 0.028869908983000014,
+        "end_date": "2024-12-19",
+        "max_drawdown": 0.0039268255997448875,
+        "observations": 253,
+        "periods_per_year": 252,
+        "return_periods": 252,
+        "start_date": "2024-01-02"
+      },
+      "SYN_BOND_B": {
+        "annualized_volatility": 0.008935250859001893,
+        "cumulative_return": 0.02177940832900016,
+        "end_date": "2024-12-19",
+        "max_drawdown": 0.005896007051987895,
+        "observations": 253,
+        "periods_per_year": 252,
+        "return_periods": 252,
+        "start_date": "2024-01-02"
+      },
+      "SYN_CASH": {
+        "annualized_volatility": 6.886446468418855e-12,
+        "cumulative_return": 0.012679395464999965,
+        "end_date": "2024-12-19",
+        "max_drawdown": 0.0,
+        "observations": 253,
+        "periods_per_year": 252,
+        "return_periods": 252,
+        "start_date": "2024-01-02"
+      },
+      "SYN_EQ_A": {
+        "annualized_volatility": 0.13189164600906006,
+        "cumulative_return": -0.0034350624879999625,
+        "end_date": "2024-12-19",
+        "max_drawdown": 0.19196909020248998,
+        "observations": 253,
+        "periods_per_year": 252,
+        "return_periods": 252,
+        "start_date": "2024-01-02"
+      },
+      "SYN_EQ_B": {
+        "annualized_volatility": 0.10689651123471608,
+        "cumulative_return": -0.01674636749200009,
+        "end_date": "2024-12-19",
+        "max_drawdown": 0.1724313412390135,
+        "observations": 253,
+        "periods_per_year": 252,
+        "return_periods": 252,
+        "start_date": "2024-01-02"
+      },
+      "SYN_GOLD": {
+        "annualized_volatility": 0.10423293641550707,
+        "cumulative_return": -0.1214208997020001,
+        "end_date": "2024-12-19",
+        "max_drawdown": 0.17222800266491922,
+        "observations": 253,
+        "periods_per_year": 252,
+        "return_periods": 252,
+        "start_date": "2024-01-02"
+      },
+      "SYN_OVERSEAS": {
+        "annualized_volatility": 0.1246103469924904,
+        "cumulative_return": -0.0837201693209999,
+        "end_date": "2024-12-19",
+        "max_drawdown": 0.18629871043724533,
+        "observations": 253,
+        "periods_per_year": 252,
+        "return_periods": 252,
+        "start_date": "2024-01-02"
+      }
+    },
+    "historical_drawdown_review_threshold": 0.15,
+    "historical_drawdown_threshold_exceeded": false,
+    "initial_asset_class_weights": {
+      "bond": 0.4,
+      "cash": 0.05,
+      "domestic_equity": 0.3,
+      "gold": 0.1,
+      "overseas_equity": 0.15
+    },
+    "initial_budget_cents": {
+      "SYN_BOND_A": 2000000,
+      "SYN_BOND_B": 2000000,
+      "SYN_CASH": 500000,
+      "SYN_EQ_A": 1500000,
+      "SYN_EQ_B": 1500000,
+      "SYN_GOLD": 1000000,
+      "SYN_OVERSEAS": 1500000
+    },
+    "initial_weights": {
+      "SYN_BOND_A": 0.2,
+      "SYN_BOND_B": 0.2,
+      "SYN_CASH": 0.05,
+      "SYN_EQ_A": 0.15,
+      "SYN_EQ_B": 0.15,
+      "SYN_GOLD": 0.1,
+      "SYN_OVERSEAS": 0.15
+    },
+    "input_sha256": {
+      "candidate": "ec6ce06bd4eb263e735514e434d1f158883e55d4a6710b3b11390337fcbfb75d",
+      "manifest": "33bfa0ce76f62118f7911739999cdd9e12a1b663b0267b453e321bfd2b1a7287",
+      "request": "b33700c34ea60e93090aa8bf500933821c1d834fe33c14124fdd1c73da50e907",
+      "values": "95dbe2726b504d0e931d24f3eefd76c6096cdeb4f4f18ef375403ecd4939c2c3"
+    },
+    "method": {
+      "capital_rounding": "largest_remainder_to_cents; illustrative budget only",
+      "fee_treatment": "synthetic_no_fees; no real fee-adjusted result",
+      "liquidity": "initial_cash_bucket_only; no redemption or future reserve guarantee",
+      "max_drawdown": "positive_loss_from_running_peak",
+      "portfolio_strategy": "buy_and_hold_fractional_units_no_rebalancing",
+      "series_kind": "total_return_index",
+      "volatility": "sample_stdev_of_simple_returns_times_sqrt_periods_per_year",
+      "weight_tolerance": 1e-09
+    },
+    "portfolio_metrics": {
+      "annualized_volatility": 0.030759415475763226,
+      "cumulative_return": -0.01696349662969998,
+      "end_date": "2024-12-19",
+      "max_drawdown": 0.07411973677839612,
+      "observations": 253,
+      "periods_per_year": 252,
+      "return_periods": 252,
+      "start_date": "2024-01-02"
+    },
+    "request_id": "demo-client-001",
+    "schema_version": "1.0",
+    "status": "CALCULATIONS_ONLY_NOT_AGENT_REVIEWED",
+    "warnings": [
+      "SYNTHETIC DATA: not real fund performance or investment advice.",
+      "No Agent review or human acceptance has occurred.",
+      "Historical risk does not bound future losses; cash weights may drift."
+    ]
+  },
+  "data_kind": "synthetic",
+  "evidence_sha256": "6158519d00093214afaab6f5e8ad62b2f96fdd595cd01b48a73c5d6c55aab8b5",
+  "facts": {
+    "client.capital": 100000,
+    "client.investment_horizon_years": 5,
+    "client.liquidity_reserve_ratio": 0.05,
+    "client.max_single_fund_weight": 0.3,
+    "client.risk_preference": "moderate",
+    "fund.SYN_BOND_A.annualized_volatility": 0.006795913554299511,
+    "fund.SYN_BOND_A.asset_class": "bond",
+    "fund.SYN_BOND_A.cumulative_return": 0.028869908983000014,
+    "fund.SYN_BOND_A.initial_weight": 0.2,
+    "fund.SYN_BOND_A.max_drawdown": 0.0039268255997448875,
+    "fund.SYN_BOND_B.annualized_volatility": 0.008935250859001893,
+    "fund.SYN_BOND_B.asset_class": "bond",
+    "fund.SYN_BOND_B.cumulative_return": 0.02177940832900016,
+    "fund.SYN_BOND_B.initial_weight": 0.2,
+    "fund.SYN_BOND_B.max_drawdown": 0.005896007051987895,
+    "fund.SYN_CASH.annualized_volatility": 6.886446468418855e-12,
+    "fund.SYN_CASH.asset_class": "cash",
+    "fund.SYN_CASH.cumulative_return": 0.012679395464999965,
+    "fund.SYN_CASH.initial_weight": 0.05,
+    "fund.SYN_CASH.max_drawdown": 0.0,
+    "fund.SYN_EQ_A.annualized_volatility": 0.13189164600906006,
+    "fund.SYN_EQ_A.asset_class": "domestic_equity",
+    "fund.SYN_EQ_A.cumulative_return": -0.0034350624879999625,
+    "fund.SYN_EQ_A.initial_weight": 0.15,
+    "fund.SYN_EQ_A.max_drawdown": 0.19196909020248998,
+    "fund.SYN_EQ_B.annualized_volatility": 0.10689651123471608,
+    "fund.SYN_EQ_B.asset_class": "domestic_equity",
+    "fund.SYN_EQ_B.cumulative_return": -0.01674636749200009,
+    "fund.SYN_EQ_B.initial_weight": 0.15,
+    "fund.SYN_EQ_B.max_drawdown": 0.1724313412390135,
+    "fund.SYN_GOLD.annualized_volatility": 0.10423293641550707,
+    "fund.SYN_GOLD.asset_class": "gold",
+    "fund.SYN_GOLD.cumulative_return": -0.1214208997020001,
+    "fund.SYN_GOLD.initial_weight": 0.1,
+    "fund.SYN_GOLD.max_drawdown": 0.17222800266491922,
+    "fund.SYN_OVERSEAS.annualized_volatility": 0.1246103469924904,
+    "fund.SYN_OVERSEAS.asset_class": "overseas_equity",
+    "fund.SYN_OVERSEAS.cumulative_return": -0.0837201693209999,
+    "fund.SYN_OVERSEAS.initial_weight": 0.15,
+    "fund.SYN_OVERSEAS.max_drawdown": 0.18629871043724533,
+    "portfolio.annualized_volatility": 0.030759415475763226,
+    "portfolio.asset_class.bond": 0.4,
+    "portfolio.asset_class.cash": 0.05,
+    "portfolio.asset_class.domestic_equity": 0.3,
+    "portfolio.asset_class.gold": 0.1,
+    "portfolio.asset_class.overseas_equity": 0.15,
+    "portfolio.cumulative_return": -0.01696349662969998,
+    "portfolio.max_drawdown": 0.07411973677839612,
+    "scope.delivery": "SYNTHETIC_DEMO_ONLY",
+    "scope.missing_data": [
+      "real_fund_data",
+      "fund_fees",
+      "fund_holdings_and_publication_dates",
+      "manager_and_style_history",
+      "valuation_macro_and_breadth",
+      "real_client_suitability",
+      "approved_tactical_allocation_bounds"
+    ],
+    "sector.SYN_CONSUMER.above_ma_126": false,
+    "sector.SYN_CONSUMER.relative_momentum_126": -0.02156700381030019,
+    "sector.SYN_CONSUMER.relative_momentum_21": -0.03910213301247534,
+    "sector.SYN_CONSUMER.relative_momentum_63": -0.06310655307052626,
+    "sector.SYN_CONSUMER.relative_strength_score": 10.0,
+    "sector.SYN_CONSUMER.watchlist_eligible": false,
+    "sector.SYN_HEALTH.above_ma_126": true,
+    "sector.SYN_HEALTH.relative_momentum_126": 0.10132547059961883,
+    "sector.SYN_HEALTH.relative_momentum_21": 0.028574456188179553,
+    "sector.SYN_HEALTH.relative_momentum_63": -0.007773923904245361,
+    "sector.SYN_HEALTH.relative_strength_score": 100.0,
+    "sector.SYN_HEALTH.watchlist_eligible": false,
+    "sector.SYN_TECH.above_ma_126": false,
+    "sector.SYN_TECH.relative_momentum_126": 0.01589476595321937,
+    "sector.SYN_TECH.relative_momentum_21": -0.05385982846467707,
+    "sector.SYN_TECH.relative_momentum_63": -0.014740960897247968,
+    "sector.SYN_TECH.relative_strength_score": 40.0,
+    "sector.SYN_TECH.watchlist_eligible": false
+  },
+  "fund_profiles": [
+    {
+      "asset_class": "domestic_equity",
+      "fund_id": "SYN_EQ_A",
+      "is_public_fund": true,
+      "name": "虚构国内权益 A"
+    },
+    {
+      "asset_class": "domestic_equity",
+      "fund_id": "SYN_EQ_B",
+      "is_public_fund": true,
+      "name": "虚构国内权益 B"
+    },
+    {
+      "asset_class": "bond",
+      "fund_id": "SYN_BOND_A",
+      "is_public_fund": true,
+      "name": "虚构债券 A"
+    },
+    {
+      "asset_class": "bond",
+      "fund_id": "SYN_BOND_B",
+      "is_public_fund": true,
+      "name": "虚构债券 B"
+    },
+    {
+      "asset_class": "overseas_equity",
+      "fund_id": "SYN_OVERSEAS",
+      "is_public_fund": true,
+      "name": "虚构海外权益"
+    },
+    {
+      "asset_class": "gold",
+      "fund_id": "SYN_GOLD",
+      "is_public_fund": true,
+      "name": "虚构黄金"
+    },
+    {
+      "asset_class": "cash",
+      "fund_id": "SYN_CASH",
+      "is_public_fund": true,
+      "name": "虚构现金类"
+    }
+  ],
+  "market_input_sha256": "a46c1d9c94da3917736dc09ead8de19c35be5bb614876afd4669fd55aeeb77d4",
+  "request": {
+    "asset_targets_are_investment_recommendations": false,
+    "capital": 100000,
+    "constraints": {
+      "allow_leverage": false,
+      "allow_short_selling": false,
+      "max_single_fund_weight": 0.3,
+      "public_mutual_funds_only": true
+    },
+    "currency": "CNY",
+    "drawdown_threshold_is_future_guarantee": false,
+    "historical_drawdown_review_threshold": 0.15,
+    "human_acceptance_required": true,
+    "illustrative_asset_class_targets": {
+      "bond": 0.4,
+      "cash": 0.05,
+      "domestic_equity": 0.3,
+      "gold": 0.1,
+      "overseas_equity": 0.15
+    },
+    "investment_horizon_years": 5,
+    "is_fictional": true,
+    "liquidity_reserve_ratio": 0.05,
+    "planned_review_frequency": "monthly",
+    "purpose": "Course prototype demonstration; not a real client profile",
+    "request_id": "demo-client-001",
+    "risk_preference": "moderate",
+    "schema_version": "1.0"
+  },
+  "rotation": {
+    "as_of_date": "2024-12-19",
+    "benchmark_id": "SYN_BROAD",
+    "data_kind": "synthetic",
+    "limitations": [
+      "Unvalidated project heuristic, not a forecast or a buy instruction.",
+      "No valuation, macro, breadth or fund-holdings evidence in this fixture.",
+      "Signals are observed at the close; no same-close executable trading claim."
+    ],
+    "method": "20% RS21 + 50% RS63 + 30% RS126 percentile; trend/RS63 watchlist filter",
+    "sectors": [
+      {
+        "above_ma_126": true,
+        "momentum_126": 0.08122781616015762,
+        "momentum_21": 0.017075771218545643,
+        "momentum_63": 0.003167099239977045,
+        "name": "虚构医药板块",
+        "relative_momentum_126": 0.10132547059961883,
+        "relative_momentum_21": 0.028574456188179553,
+        "relative_momentum_63": -0.007773923904245361,
+        "relative_strength_score": 100.0,
+        "sector_id": "SYN_HEALTH",
+        "watchlist_eligible": false
+      },
+      {
+        "above_ma_126": false,
+        "momentum_126": -0.00420288848624184,
+        "momentum_21": -0.06535851343431098,
+        "momentum_63": -0.003799937753025562,
+        "name": "虚构科技板块",
+        "relative_momentum_126": 0.01589476595321937,
+        "relative_momentum_21": -0.05385982846467707,
+        "relative_momentum_63": -0.014740960897247968,
+        "relative_strength_score": 40.0,
+        "sector_id": "SYN_TECH",
+        "watchlist_eligible": false
+      },
+      {
+        "above_ma_126": false,
+        "momentum_126": -0.0416646582497614,
+        "momentum_21": -0.05060081798210925,
+        "momentum_63": -0.052165529926303855,
+        "name": "虚构消费板块",
+        "relative_momentum_126": -0.02156700381030019,
+        "relative_momentum_21": -0.03910213301247534,
+        "relative_momentum_63": -0.06310655307052626,
+        "relative_strength_score": 10.0,
+        "sector_id": "SYN_CONSUMER",
+        "watchlist_eligible": false
+      }
+    ]
+  },
+  "schema_version": "1.0"
+}

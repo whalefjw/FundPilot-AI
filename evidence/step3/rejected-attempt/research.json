@@ -1,0 +1,307 @@
+{
+  "role": "research",
+  "evidence_sha256": "6158519d00093214afaab6f5e8ad62b2f96fdd595cd01b48a73c5d6c55aab8b5",
+  "as_of_date": "2024-12-19",
+  "data_kind": "synthetic",
+  "status": "DEMO_ONLY",
+  "client_fit": "任务是为虚构客户解释基金比较与固定组合。输入资金为10万元，期限5年，风险偏好为中等，期初现金储备要求5%，单基金上限30%。输入校验及期初约束检查均已通过；检查范围仅限演示输入，包括公募基金、无杠杆和无卖空等约束。各基金期初权重未超过上限，现金恰好达到储备要求。此结果不等于完成真实适当性评估，也不能仅凭“中等”标签认定风险匹配。",
+  "market_view": "宽基层面仅提供了行业相对比较基准SYN_BROAD，缺少独立的宽基市场分析证据，无法判断整体市场方向。国内权益只是资产类别，不能据此认定相关基金跟踪宽基。行业强弱是相对基准的局部观察，不能替代整体市场判断；没有宏观、估值和市场宽度证据支持进一步结论。",
+  "rotation_view": "21、63、126期相对动量分别观察较短、中等和较长窗口相对SYN_BROAD的表现，不是未来收益预测。医药分别为+2.86%、-0.78%、+10.13%，高于126期均线，项目得分100，但63期相对表现为负，未进入观察名单。科技分别为-5.39%、-1.47%、+1.59%，低于均线，得分40；消费分别为-3.91%、-6.31%、-2.16%，低于均线，得分10；两者也未进入观察名单。得分是项目按不同窗口相对强弱百分位加权的规则值，不是胜率；最高得分也可能被趋势或中期相对强弱过滤。当前没有符合条件的板块，不构成买卖或清仓指令。启发式未经样本外验证，缺少宏观、估值、市场宽度及基金持仓映射；收盘信号也不代表能够在同一收盘价成交。",
+  "fund_selection": [
+    {
+      "fund_id": "SYN_EQ_A",
+      "assessment": "国内权益同类比较：样本累计收益-0.34%，年化波动13.19%，最大回撤19.20%。较B少亏，但波动和回撤更高，不能称为全面更优。若研究重点偏向较低历史波动和回撤，可考察B作为替代；两者均缺少费用、持仓及风格证据。",
+      "evidence_ids": [
+        "fund.SYN_EQ_A.asset_class",
+        "fund.SYN_EQ_A.cumulative_return",
+        "fund.SYN_EQ_A.annualized_volatility",
+        "fund.SYN_EQ_A.max_drawdown",
+        "fund.SYN_EQ_B.asset_class",
+        "fund.SYN_EQ_B.cumulative_return",
+        "fund.SYN_EQ_B.annualized_volatility",
+        "fund.SYN_EQ_B.max_drawdown",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "fund_id": "SYN_EQ_B",
+      "assessment": "国内权益同类比较：样本累计收益-1.67%，年化波动10.69%，最大回撤17.24%。较A波动和回撤较低，但累计亏损更大，较低波动不等于保本。A可作为另一研究候选，选择取决于风险取舍及后续风格核实。",
+      "evidence_ids": [
+        "fund.SYN_EQ_B.asset_class",
+        "fund.SYN_EQ_B.cumulative_return",
+        "fund.SYN_EQ_B.annualized_volatility",
+        "fund.SYN_EQ_B.max_drawdown",
+        "fund.SYN_EQ_A.asset_class",
+        "fund.SYN_EQ_A.cumulative_return",
+        "fund.SYN_EQ_A.annualized_volatility",
+        "fund.SYN_EQ_A.max_drawdown",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "fund_id": "SYN_BOND_A",
+      "assessment": "债券同类比较：样本累计收益2.89%，年化波动0.68%，最大回撤0.39%；B分别为2.18%、0.89%、0.59%。A在这些历史指标上占优，可优先进入同类复核。局限是缺少信用质量、久期、费用和流动性信息，不能断言未来风险更低。",
+      "evidence_ids": [
+        "fund.SYN_BOND_A.asset_class",
+        "fund.SYN_BOND_A.cumulative_return",
+        "fund.SYN_BOND_A.annualized_volatility",
+        "fund.SYN_BOND_A.max_drawdown",
+        "fund.SYN_BOND_B.asset_class",
+        "fund.SYN_BOND_B.cumulative_return",
+        "fund.SYN_BOND_B.annualized_volatility",
+        "fund.SYN_BOND_B.max_drawdown",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "fund_id": "SYN_BOND_B",
+      "assessment": "债券同类比较：样本累计收益2.18%，年化波动0.89%，最大回撤0.59%，所列历史表现逊于A。替代思路是复核A；若B具有不同的信用或期限暴露，可能有保留研究价值，但当前没有证据证明这种差异，也无法确认同时持有能增加分散。",
+      "evidence_ids": [
+        "fund.SYN_BOND_B.asset_class",
+        "fund.SYN_BOND_B.cumulative_return",
+        "fund.SYN_BOND_B.annualized_volatility",
+        "fund.SYN_BOND_B.max_drawdown",
+        "fund.SYN_BOND_A.asset_class",
+        "fund.SYN_BOND_A.cumulative_return",
+        "fund.SYN_BOND_A.annualized_volatility",
+        "fund.SYN_BOND_A.max_drawdown",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "fund_id": "SYN_OVERSEAS",
+      "assessment": "样本累计收益-8.37%，年化波动12.46%，最大回撤18.63%。作为海外权益类别候选保留研究，但样本没有同类替代基金，无法评价同类优劣。地域、币种及持仓不明，不能确认其分散效果或汇率风险程度。",
+      "evidence_ids": [
+        "fund.SYN_OVERSEAS.asset_class",
+        "fund.SYN_OVERSEAS.cumulative_return",
+        "fund.SYN_OVERSEAS.annualized_volatility",
+        "fund.SYN_OVERSEAS.max_drawdown",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "fund_id": "SYN_GOLD",
+      "assessment": "样本累计收益-12.14%，年化波动10.42%，最大回撤17.22%，说明该模拟黄金基金在样本中也有明显损失。没有同类替代基金，不能按跨类别收益排名淘汰或优选；缺少相关性及压力情景证据，不能认定其必然对冲权益风险。",
+      "evidence_ids": [
+        "fund.SYN_GOLD.asset_class",
+        "fund.SYN_GOLD.cumulative_return",
+        "fund.SYN_GOLD.annualized_volatility",
+        "fund.SYN_GOLD.max_drawdown",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "fund_id": "SYN_CASH",
+      "assessment": "样本累计收益1.27%，年化波动接近零，最大回撤为零，仅反映模拟序列。它承担期初现金桶角色；没有同类替代基金，也没有实际赎回、到账和费用证据，不能据此承诺本金安全或随时可用。",
+      "evidence_ids": [
+        "fund.SYN_CASH.asset_class",
+        "fund.SYN_CASH.cumulative_return",
+        "fund.SYN_CASH.annualized_volatility",
+        "fund.SYN_CASH.max_drawdown",
+        "fund.SYN_CASH.initial_weight",
+        "scope.missing_data"
+      ]
+    }
+  ],
+  "allocation_view": "当前固定组合期初配置为债券40%、国内权益30%、海外权益15%、黄金10%、现金5%；基金层面债券A/B各20%、国内权益A/B各15%、海外权益15%、黄金10%、现金5%。资产类别有所分散，但基金数量和类别数量不能证明底层持仓分散，相关性、重叠及压力情景尚未核实。按给定买入持有、不再平衡和无实际费用的模拟口径，组合样本累计收益-1.70%、年化波动3.08%、最大回撤7.41%；不能据此保证未来损失上限。现金仅在期初达到要求，后续比例可能漂移，赎回与未来储备保障未验证。缺少行业持仓映射和获批战术边界，当前仅解释既定权重，不依据行业信号调整组合。真实费用及交易摩擦未知，结果不是实际费后表现。",
+  "claims": [
+    {
+      "text": "虚构客户资金10万元、期限5年、风险偏好中等，现金储备要求5%、单基金上限30%；这些输入不足以完成真实适当性判断。",
+      "evidence_ids": [
+        "client.capital",
+        "client.investment_horizon_years",
+        "client.risk_preference",
+        "client.liquidity_reserve_ratio",
+        "client.max_single_fund_weight",
+        "scope.delivery",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "text": "期初债券A/B各20%，国内权益A/B各15%，海外权益15%，黄金10%，现金5%；各基金均未超过30%上限，现金恰好达到5%储备要求。通过的是期初输入约束检查，不能推及后续权重和流动性。",
+      "evidence_ids": [
+        "fund.SYN_BOND_A.initial_weight",
+        "fund.SYN_BOND_B.initial_weight",
+        "fund.SYN_EQ_A.initial_weight",
+        "fund.SYN_EQ_B.initial_weight",
+        "fund.SYN_OVERSEAS.initial_weight",
+        "fund.SYN_GOLD.initial_weight",
+        "fund.SYN_CASH.initial_weight",
+        "client.max_single_fund_weight",
+        "client.liquidity_reserve_ratio"
+      ]
+    },
+    {
+      "text": "国内权益类别标签不能证明基金属于宽基策略；缺少持仓、宏观、估值及市场宽度证据，行业相对强弱不足以推出整体市场方向。",
+      "evidence_ids": [
+        "fund.SYN_EQ_A.asset_class",
+        "fund.SYN_EQ_B.asset_class",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "text": "医药21/63/126期相对动量为+2.86%/-0.78%/+10.13%，高于126期均线，得分100，但未进入观察名单；中期相对弱势是对高分的反证，不能将高分直接解释为买入条件。",
+      "evidence_ids": [
+        "sector.SYN_HEALTH.relative_momentum_21",
+        "sector.SYN_HEALTH.relative_momentum_63",
+        "sector.SYN_HEALTH.relative_momentum_126",
+        "sector.SYN_HEALTH.above_ma_126",
+        "sector.SYN_HEALTH.relative_strength_score",
+        "sector.SYN_HEALTH.watchlist_eligible"
+      ]
+    },
+    {
+      "text": "科技21/63/126期相对动量为-5.39%/-1.47%/+1.59%，低于126期均线，得分40且未进入观察名单；较长窗口略强不能抵消当前较短窗口走弱的证据。",
+      "evidence_ids": [
+        "sector.SYN_TECH.relative_momentum_21",
+        "sector.SYN_TECH.relative_momentum_63",
+        "sector.SYN_TECH.relative_momentum_126",
+        "sector.SYN_TECH.above_ma_126",
+        "sector.SYN_TECH.relative_strength_score",
+        "sector.SYN_TECH.watchlist_eligible"
+      ]
+    },
+    {
+      "text": "消费21/63/126期相对动量为-3.91%/-6.31%/-2.16%，低于126期均线，得分10且未进入观察名单；这是样本相对弱势，不是未来必跌的证据。",
+      "evidence_ids": [
+        "sector.SYN_CONSUMER.relative_momentum_21",
+        "sector.SYN_CONSUMER.relative_momentum_63",
+        "sector.SYN_CONSUMER.relative_momentum_126",
+        "sector.SYN_CONSUMER.above_ma_126",
+        "sector.SYN_CONSUMER.relative_strength_score",
+        "sector.SYN_CONSUMER.watchlist_eligible"
+      ]
+    },
+    {
+      "text": "所有已提供板块均未通过观察名单条件。规则得分不是概率，不能据此推断胜率；观察名单为空也不足以要求改变既定资产配置。",
+      "evidence_ids": [
+        "sector.SYN_HEALTH.watchlist_eligible",
+        "sector.SYN_TECH.watchlist_eligible",
+        "sector.SYN_CONSUMER.watchlist_eligible",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "text": "国内权益A/B累计收益分别为-0.34%/-1.67%，年化波动13.19%/10.69%，最大回撤19.20%/17.24%。A少亏但风险指标更高；B历史波动和回撤较低但亏损更多，选择存在取舍。",
+      "evidence_ids": [
+        "fund.SYN_EQ_A.asset_class",
+        "fund.SYN_EQ_B.asset_class",
+        "fund.SYN_EQ_A.cumulative_return",
+        "fund.SYN_EQ_B.cumulative_return",
+        "fund.SYN_EQ_A.annualized_volatility",
+        "fund.SYN_EQ_B.annualized_volatility",
+        "fund.SYN_EQ_A.max_drawdown",
+        "fund.SYN_EQ_B.max_drawdown"
+      ]
+    },
+    {
+      "text": "债券A/B累计收益分别为2.89%/2.18%，年化波动0.68%/0.89%，最大回撤0.39%/0.59%。A在所列样本指标上占优，但缺少底层风险与费用证据，不能证明其未来更优，也不能证明B提供额外分散。",
+      "evidence_ids": [
+        "fund.SYN_BOND_A.asset_class",
+        "fund.SYN_BOND_B.asset_class",
+        "fund.SYN_BOND_A.cumulative_return",
+        "fund.SYN_BOND_B.cumulative_return",
+        "fund.SYN_BOND_A.annualized_volatility",
+        "fund.SYN_BOND_B.annualized_volatility",
+        "fund.SYN_BOND_A.max_drawdown",
+        "fund.SYN_BOND_B.max_drawdown",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "text": "海外权益累计收益-8.37%、年化波动12.46%、最大回撤18.63%；黄金分别为-12.14%、10.42%、17.22%。两者属于不同类别，不能直接按收益排名决定取舍，也没有足够证据确认对冲效果。",
+      "evidence_ids": [
+        "fund.SYN_OVERSEAS.asset_class",
+        "fund.SYN_OVERSEAS.cumulative_return",
+        "fund.SYN_OVERSEAS.annualized_volatility",
+        "fund.SYN_OVERSEAS.max_drawdown",
+        "fund.SYN_GOLD.asset_class",
+        "fund.SYN_GOLD.cumulative_return",
+        "fund.SYN_GOLD.annualized_volatility",
+        "fund.SYN_GOLD.max_drawdown",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "text": "现金类样本累计收益1.27%、年化波动接近零、最大回撤为零；这不构成本金安全、实际赎回到账或未来储备充足的证明。",
+      "evidence_ids": [
+        "fund.SYN_CASH.cumulative_return",
+        "fund.SYN_CASH.annualized_volatility",
+        "fund.SYN_CASH.max_drawdown",
+        "scope.delivery",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "text": "期初资产类别为债券40%、国内权益30%、海外权益15%、黄金10%、现金5%。存在类别层面的分散，但持仓重叠、相关性和压力证据缺失，无法确认实际分散程度。",
+      "evidence_ids": [
+        "portfolio.asset_class.bond",
+        "portfolio.asset_class.domestic_equity",
+        "portfolio.asset_class.overseas_equity",
+        "portfolio.asset_class.gold",
+        "portfolio.asset_class.cash",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "text": "固定组合模拟累计收益-1.70%、年化波动3.08%、最大回撤7.41%，采用给定的买入持有及无实际费用口径；历史回撤低于输入复核阈值仍不能证明未来损失受限或风险已充分覆盖。",
+      "evidence_ids": [
+        "portfolio.cumulative_return",
+        "portfolio.annualized_volatility",
+        "portfolio.max_drawdown",
+        "scope.delivery",
+        "scope.missing_data"
+      ]
+    },
+    {
+      "text": "现有行业信号尚未映射到基金持仓，且缺少获批战术配置边界，因此不能据此推导组合权重调整；先补充证据再研究调整条件。",
+      "evidence_ids": [
+        "scope.missing_data",
+        "sector.SYN_HEALTH.watchlist_eligible",
+        "sector.SYN_TECH.watchlist_eligible",
+        "sector.SYN_CONSUMER.watchlist_eligible"
+      ]
+    },
+    {
+      "text": "复核触发条件包括现金比例低于储备要求、单基金权重超过上限、回撤触及约定复核阈值、观察名单状态变化，以及新增费用、持仓、经理或风格证据。触发后重新计算并独立审核，不自动交易；还应补充更长及样本外数据和情景压力证据。",
+      "evidence_ids": [
+        "client.liquidity_reserve_ratio",
+        "client.max_single_fund_weight",
+        "portfolio.max_drawdown",
+        "sector.SYN_HEALTH.watchlist_eligible",
+        "sector.SYN_TECH.watchlist_eligible",
+        "sector.SYN_CONSUMER.watchlist_eligible",
+        "scope.missing_data",
+        "scope.delivery"
+      ]
+    }
+  ],
+  "missing_data": [
+    "real_fund_data",
+    "fund_fees",
+    "fund_holdings_and_publication_dates",
+    "manager_and_style_history",
+    "valuation_macro_and_breadth",
+    "real_client_suitability",
+    "approved_tactical_allocation_bounds",
+    "fund_share_classes_and_total_return_provenance",
+    "bond_credit_quality_duration_and_liquidity",
+    "overseas_geography_currency_and_hedging",
+    "holdings_overlap_and_sector_mapping",
+    "cross_asset_correlations",
+    "redemption_terms_and_cash_availability",
+    "transaction_costs_and_taxes",
+    "longer_history_and_out_of_sample_validation",
+    "scenario_stress_evidence",
+    "independent_review_and_human_acceptance"
+  ],
+  "limits": [
+    "全部输入及结果均为虚构模拟，仅用于课程原型演示，不评价真实用户是否适合该组合。",
+    "基金和组合指标来自给定历史样本；历史收益、波动和回撤不保证未来，也不限定未来损失。",
+    "轮动得分属于未经样本外验证的项目启发式，不是胜率、预测或交易指令；没有同收盘价可执行性证明。",
+    "实际费用、持仓重叠、经理及风格未知；缺少市场宽度和情景压力证据，不能称为已完成的真实方案。",
+    "同资产类别比较仍可能受内部风格差异影响；未知差异可能推翻当前候选排序。",
+    "现金要求只在期初校验，持有期间权重可能漂移，实际赎回和未来流动性未获保证。",
+    "尚待独立审核与人工决策，当前没有审核通过或人工接受记录。"
+  ]
+}

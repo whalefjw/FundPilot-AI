@@ -1,0 +1,39 @@
+{
+  "critic": {
+    "completed": true,
+    "event_log_sha256": "5a32c55e4d0c3a7c7b0fb37fd41d2e1cb38eeb5399a8c9a66afd981eddde0ad3",
+    "output_sha256": "c0096213836d2da1a2db197f60438ad50c5bf2fdd1d9c9cb547f151ffb2b22c8",
+    "prompt_sha256": "c9ad80ee4a7ddadfd91598e0d6dbed71b1d633aae631cc8cc8fff72cd31146ed",
+    "thread_id": "01a25e5e-0279-7b41-8e25-68e802958ebb",
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 34892,
+      "output_tokens": 1785,
+      "reasoning_output_tokens": 1034
+    }
+  },
+  "data_kind": "synthetic",
+  "host": "codex-cli",
+  "host_version": "0.171.0",
+  "model_selection": "Inherited local Codex default; exact backend model ID not emitted in JSON events.",
+  "plugin_id": "fundpilot@fundpilot-local",
+  "plugin_version": "0.2.1",
+  "research": {
+    "completed": true,
+    "event_log_sha256": "7a114a9debb85ed142d1d6156d4869f246cfee967ab6ebabe5a277994cfba6e9",
+    "output_sha256": "a075c40868ebb4295b26d25310ba381b02019e157400f58420f92a6a561835eb",
+    "prompt_sha256": "eaf145878e057c306d9f16e08efb3ae91314df3af672e8b77af3d3bb13ca10a1",
+    "thread_id": "01a25e5a-3f89-7070-81a8-9599f2f072aa",
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 31094,
+      "output_tokens": 6199,
+      "reasoning_output_tokens": 1034
+    }
+  },
+  "sandbox": "read-only",
+  "separate_thread_ids": true,
+  "sessions": "fresh ephemeral processes, not resumed"
+}

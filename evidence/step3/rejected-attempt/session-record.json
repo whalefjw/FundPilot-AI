@@ -1,0 +1,32 @@
+{
+  "critic": {
+    "completed": true,
+    "event_log_sha256": "91319e5999c1cdc6f7c4da378b689fbcc1006f392b328b340db7aa5e458547be",
+    "output_sha256": "3a72d0334798f5a6444cfe80a2a3d3462af999c6b1b7f2712f8cb9681e6af934",
+    "prompt_sha256": "299f6201a5bdad86cea56d7ea2e59cb94d84c7d0ca305495038a6958f0b22075",
+    "thread_id": "01a25e55-c1cb-7423-886e-6effc845ebc9",
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 32876,
+      "output_tokens": 1962,
+      "reasoning_output_tokens": 877
+    }
+  },
+  "host": "codex-cli",
+  "outcome": "Gate rejected reviewer evidence references; exact original files retained.",
+  "research": {
+    "completed": true,
+    "event_log_sha256": "75f1ed24802d71d1bd639ab1c70edefbac8adb83487afad08dd4f7568f109cd6",
+    "output_sha256": "c5bc8d60f46b023a0cee8bcaa229cf195163f2bd00817f81d9f90fadcac15a8c",
+    "prompt_sha256": "9c4bdbd08d58e72908d3d8ccfbd8d40d519a7a1bb7870e1a9455f29f083fcc97",
+    "thread_id": "01a25e52-9792-7873-97c6-72be70e05a19",
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 28501,
+      "output_tokens": 5204,
+      "reasoning_output_tokens": 516
+    }
+  }
+}

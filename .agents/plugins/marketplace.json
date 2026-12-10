@@ -1,0 +1,20 @@
+{
+  "name": "fundpilot-local",
+  "interface": {
+    "displayName": "FundPilot Local"
+  },
+  "plugins": [
+    {
+      "name": "fundpilot",
+      "source": {
+        "source": "local",
+        "path": "./plugins/fundpilot"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

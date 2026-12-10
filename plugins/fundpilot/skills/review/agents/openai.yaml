@@ -1,0 +1,7 @@
+interface:
+  display_name: "FundPilot review"
+  short_description: "Fund research with checked evidence"
+policy:
+  products:
+    - CODEX
+  allow_implicit_invocation: true

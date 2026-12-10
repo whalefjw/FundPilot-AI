@@ -1,0 +1,354 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "allocation_view": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "as_of_date": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "enum": [
+                "client.capital",
+                "client.investment_horizon_years",
+                "client.liquidity_reserve_ratio",
+                "client.max_single_fund_weight",
+                "client.risk_preference",
+                "fund.SYN_BOND_A.annualized_volatility",
+                "fund.SYN_BOND_A.asset_class",
+                "fund.SYN_BOND_A.cumulative_return",
+                "fund.SYN_BOND_A.end_date",
+                "fund.SYN_BOND_A.initial_weight",
+                "fund.SYN_BOND_A.max_drawdown",
+                "fund.SYN_BOND_A.observations",
+                "fund.SYN_BOND_A.periods_per_year",
+                "fund.SYN_BOND_A.return_periods",
+                "fund.SYN_BOND_A.start_date",
+                "fund.SYN_BOND_B.annualized_volatility",
+                "fund.SYN_BOND_B.asset_class",
+                "fund.SYN_BOND_B.cumulative_return",
+                "fund.SYN_BOND_B.end_date",
+                "fund.SYN_BOND_B.initial_weight",
+                "fund.SYN_BOND_B.max_drawdown",
+                "fund.SYN_BOND_B.observations",
+                "fund.SYN_BOND_B.periods_per_year",
+                "fund.SYN_BOND_B.return_periods",
+                "fund.SYN_BOND_B.start_date",
+                "fund.SYN_CASH.annualized_volatility",
+                "fund.SYN_CASH.asset_class",
+                "fund.SYN_CASH.cumulative_return",
+                "fund.SYN_CASH.end_date",
+                "fund.SYN_CASH.initial_weight",
+                "fund.SYN_CASH.max_drawdown",
+                "fund.SYN_CASH.observations",
+                "fund.SYN_CASH.periods_per_year",
+                "fund.SYN_CASH.return_periods",
+                "fund.SYN_CASH.start_date",
+                "fund.SYN_EQ_A.annualized_volatility",
+                "fund.SYN_EQ_A.asset_class",
+                "fund.SYN_EQ_A.cumulative_return",
+                "fund.SYN_EQ_A.end_date",
+                "fund.SYN_EQ_A.initial_weight",
+                "fund.SYN_EQ_A.max_drawdown",
+                "fund.SYN_EQ_A.observations",
+                "fund.SYN_EQ_A.periods_per_year",
+                "fund.SYN_EQ_A.return_periods",
+                "fund.SYN_EQ_A.start_date",
+                "fund.SYN_EQ_B.annualized_volatility",
+                "fund.SYN_EQ_B.asset_class",
+                "fund.SYN_EQ_B.cumulative_return",
+                "fund.SYN_EQ_B.end_date",
+                "fund.SYN_EQ_B.initial_weight",
+                "fund.SYN_EQ_B.max_drawdown",
+                "fund.SYN_EQ_B.observations",
+                "fund.SYN_EQ_B.periods_per_year",
+                "fund.SYN_EQ_B.return_periods",
+                "fund.SYN_EQ_B.start_date",
+                "fund.SYN_GOLD.annualized_volatility",
+                "fund.SYN_GOLD.asset_class",
+                "fund.SYN_GOLD.cumulative_return",
+                "fund.SYN_GOLD.end_date",
+                "fund.SYN_GOLD.initial_weight",
+                "fund.SYN_GOLD.max_drawdown",
+                "fund.SYN_GOLD.observations",
+                "fund.SYN_GOLD.periods_per_year",
+                "fund.SYN_GOLD.return_periods",
+                "fund.SYN_GOLD.start_date",
+                "fund.SYN_OVERSEAS.annualized_volatility",
+                "fund.SYN_OVERSEAS.asset_class",
+                "fund.SYN_OVERSEAS.cumulative_return",
+                "fund.SYN_OVERSEAS.end_date",
+                "fund.SYN_OVERSEAS.initial_weight",
+                "fund.SYN_OVERSEAS.max_drawdown",
+                "fund.SYN_OVERSEAS.observations",
+                "fund.SYN_OVERSEAS.periods_per_year",
+                "fund.SYN_OVERSEAS.return_periods",
+                "fund.SYN_OVERSEAS.start_date",
+                "portfolio.annualized_volatility",
+                "portfolio.asset_class.bond",
+                "portfolio.asset_class.cash",
+                "portfolio.asset_class.domestic_equity",
+                "portfolio.asset_class.gold",
+                "portfolio.asset_class.overseas_equity",
+                "portfolio.cumulative_return",
+                "portfolio.end_date",
+                "portfolio.max_drawdown",
+                "portfolio.observations",
+                "portfolio.periods_per_year",
+                "portfolio.return_periods",
+                "portfolio.start_date",
+                "scope.delivery",
+                "scope.missing_data",
+                "sector.SYN_CONSUMER.above_ma_126",
+                "sector.SYN_CONSUMER.relative_momentum_126",
+                "sector.SYN_CONSUMER.relative_momentum_21",
+                "sector.SYN_CONSUMER.relative_momentum_63",
+                "sector.SYN_CONSUMER.relative_strength_score",
+                "sector.SYN_CONSUMER.watchlist_eligible",
+                "sector.SYN_HEALTH.above_ma_126",
+                "sector.SYN_HEALTH.relative_momentum_126",
+                "sector.SYN_HEALTH.relative_momentum_21",
+                "sector.SYN_HEALTH.relative_momentum_63",
+                "sector.SYN_HEALTH.relative_strength_score",
+                "sector.SYN_HEALTH.watchlist_eligible",
+                "sector.SYN_TECH.above_ma_126",
+                "sector.SYN_TECH.relative_momentum_126",
+                "sector.SYN_TECH.relative_momentum_21",
+                "sector.SYN_TECH.relative_momentum_63",
+                "sector.SYN_TECH.relative_strength_score",
+                "sector.SYN_TECH.watchlist_eligible"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "evidence_ids"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "client_fit": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "data_kind": {
+      "enum": [
+        "synthetic"
+      ],
+      "type": "string"
+    },
+    "evidence_sha256": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "fund_selection": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "evidence_ids": {
+            "items": {
+              "enum": [
+                "client.capital",
+                "client.investment_horizon_years",
+                "client.liquidity_reserve_ratio",
+                "client.max_single_fund_weight",
+                "client.risk_preference",
+                "fund.SYN_BOND_A.annualized_volatility",
+                "fund.SYN_BOND_A.asset_class",
+                "fund.SYN_BOND_A.cumulative_return",
+                "fund.SYN_BOND_A.end_date",
+                "fund.SYN_BOND_A.initial_weight",
+                "fund.SYN_BOND_A.max_drawdown",
+                "fund.SYN_BOND_A.observations",
+                "fund.SYN_BOND_A.periods_per_year",
+                "fund.SYN_BOND_A.return_periods",
+                "fund.SYN_BOND_A.start_date",
+                "fund.SYN_BOND_B.annualized_volatility",
+                "fund.SYN_BOND_B.asset_class",
+                "fund.SYN_BOND_B.cumulative_return",
+                "fund.SYN_BOND_B.end_date",
+                "fund.SYN_BOND_B.initial_weight",
+                "fund.SYN_BOND_B.max_drawdown",
+                "fund.SYN_BOND_B.observations",
+                "fund.SYN_BOND_B.periods_per_year",
+                "fund.SYN_BOND_B.return_periods",
+                "fund.SYN_BOND_B.start_date",
+                "fund.SYN_CASH.annualized_volatility",
+                "fund.SYN_CASH.asset_class",
+                "fund.SYN_CASH.cumulative_return",
+                "fund.SYN_CASH.end_date",
+                "fund.SYN_CASH.initial_weight",
+                "fund.SYN_CASH.max_drawdown",
+                "fund.SYN_CASH.observations",
+                "fund.SYN_CASH.periods_per_year",
+                "fund.SYN_CASH.return_periods",
+                "fund.SYN_CASH.start_date",
+                "fund.SYN_EQ_A.annualized_volatility",
+                "fund.SYN_EQ_A.asset_class",
+                "fund.SYN_EQ_A.cumulative_return",
+                "fund.SYN_EQ_A.end_date",
+                "fund.SYN_EQ_A.initial_weight",
+                "fund.SYN_EQ_A.max_drawdown",
+                "fund.SYN_EQ_A.observations",
+                "fund.SYN_EQ_A.periods_per_year",
+                "fund.SYN_EQ_A.return_periods",
+                "fund.SYN_EQ_A.start_date",
+                "fund.SYN_EQ_B.annualized_volatility",
+                "fund.SYN_EQ_B.asset_class",
+                "fund.SYN_EQ_B.cumulative_return",
+                "fund.SYN_EQ_B.end_date",
+                "fund.SYN_EQ_B.initial_weight",
+                "fund.SYN_EQ_B.max_drawdown",
+                "fund.SYN_EQ_B.observations",
+                "fund.SYN_EQ_B.periods_per_year",
+                "fund.SYN_EQ_B.return_periods",
+                "fund.SYN_EQ_B.start_date",
+                "fund.SYN_GOLD.annualized_volatility",
+                "fund.SYN_GOLD.asset_class",
+                "fund.SYN_GOLD.cumulative_return",
+                "fund.SYN_GOLD.end_date",
+                "fund.SYN_GOLD.initial_weight",
+                "fund.SYN_GOLD.max_drawdown",
+                "fund.SYN_GOLD.observations",
+                "fund.SYN_GOLD.periods_per_year",
+                "fund.SYN_GOLD.return_periods",
+                "fund.SYN_GOLD.start_date",
+                "fund.SYN_OVERSEAS.annualized_volatility",
+                "fund.SYN_OVERSEAS.asset_class",
+                "fund.SYN_OVERSEAS.cumulative_return",
+                "fund.SYN_OVERSEAS.end_date",
+                "fund.SYN_OVERSEAS.initial_weight",
+                "fund.SYN_OVERSEAS.max_drawdown",
+                "fund.SYN_OVERSEAS.observations",
+                "fund.SYN_OVERSEAS.periods_per_year",
+                "fund.SYN_OVERSEAS.return_periods",
+                "fund.SYN_OVERSEAS.start_date",
+                "portfolio.annualized_volatility",
+                "portfolio.asset_class.bond",
+                "portfolio.asset_class.cash",
+                "portfolio.asset_class.domestic_equity",
+                "portfolio.asset_class.gold",
+                "portfolio.asset_class.overseas_equity",
+                "portfolio.cumulative_return",
+                "portfolio.end_date",
+                "portfolio.max_drawdown",
+                "portfolio.observations",
+                "portfolio.periods_per_year",
+                "portfolio.return_periods",
+                "portfolio.start_date",
+                "scope.delivery",
+                "scope.missing_data",
+                "sector.SYN_CONSUMER.above_ma_126",
+                "sector.SYN_CONSUMER.relative_momentum_126",
+                "sector.SYN_CONSUMER.relative_momentum_21",
+                "sector.SYN_CONSUMER.relative_momentum_63",
+                "sector.SYN_CONSUMER.relative_strength_score",
+                "sector.SYN_CONSUMER.watchlist_eligible",
+                "sector.SYN_HEALTH.above_ma_126",
+                "sector.SYN_HEALTH.relative_momentum_126",
+                "sector.SYN_HEALTH.relative_momentum_21",
+                "sector.SYN_HEALTH.relative_momentum_63",
+                "sector.SYN_HEALTH.relative_strength_score",
+                "sector.SYN_HEALTH.watchlist_eligible",
+                "sector.SYN_TECH.above_ma_126",
+                "sector.SYN_TECH.relative_momentum_126",
+                "sector.SYN_TECH.relative_momentum_21",
+                "sector.SYN_TECH.relative_momentum_63",
+                "sector.SYN_TECH.relative_strength_score",
+                "sector.SYN_TECH.watchlist_eligible"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "fund_id": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "fund_id",
+          "assessment",
+          "evidence_ids"
+        ],
+        "type": "object"
+      },
+      "minItems": 2,
+      "type": "array"
+    },
+    "limits": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "market_view": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "missing_data": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "role": {
+      "enum": [
+        "research"
+      ],
+      "type": "string"
+    },
+    "rotation_view": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "DEMO_ONLY"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "role",
+    "evidence_sha256",
+    "as_of_date",
+    "data_kind",
+    "status",
+    "client_fit",
+    "market_view",
+    "rotation_view",
+    "fund_selection",
+    "allocation_view",
+    "claims",
+    "missing_data",
+    "limits"
+  ],
+  "type": "object"
+}

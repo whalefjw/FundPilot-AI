@@ -6,9 +6,11 @@
 
 ## 当前进度
 
-已完成第一阶段设计，以及第二阶段的离线计算核心：模拟数据格式、收益与风险指标、期初组合约束检查和演示报告。27 项测试通过。**Agent 调用、独立审核、真实数据接入和状态恢复尚未实现。**
+已完成公司设计、离线计算核心，以及第三阶段的 Codex 插件、研究角色、提示词和 Skills。插件已在本机安装；离线测试扩展到 39 项。第三阶段使用模拟基金与行业数据验证研究和独立审核，**尚未完成真实客户选基配置、自动审核修复 Controller 或状态恢复**。
 
-按用户选择，先构建与运行工具无关的 Python 核心，再决定接入 Kimi Code、Codex 或其他宿主。课堂的 Kimi 插件示范是参考实现，不是本项目已具备的功能。
+运行宿主已确定为 **Codex，本地 plugin 模式**。通用 Python 核心保留独立性；课堂 Kimi 插件架构用于参考，本项目不依赖 Kimi Code。
+
+最终产品是面向个人投资者的基金选择与配置研究：客户适配、市场与板块轮动、基金质量和费用、持仓暴露、配置方案、备选和持续复核。基础收益/回撤计算只是其中一环，完整范围见 [产品路线](docs/product-roadmap.md)。
 
 ## 作者与仓库
 
@@ -35,6 +37,10 @@
 | [免费公开数据来源](docs/data-sources.md) | 已调查的接口、官网来源及连通性验证状态 |
 | [第二步验证记录](docs/step2-verification.md) | 测试覆盖及已执行命令 |
 | [模拟计算报告](examples/outputs/step2/report.md) | 本轮实际生成的中文示例 |
+| [Codex 插件逐步教程](docs/codex-plugin-guide.md) | 角色、提示词、六个 Skills 和研究/独立审核工具调用 |
+| [第三步实际验证](docs/step3-verification.md) | 真正的模型研究、独立审核、失败拦截与接口测试记录 |
+| [研究与审核演示报告](examples/outputs/step3/report.md) | 包含同类比较、轮动、配置解释和 Critic 的实际模拟输出 |
+| [最终产品路线](docs/product-roadmap.md) | 板块轮动、选基、配置与监控的数据依赖和验收标准 |
 
 ## 环境与运行
 
@@ -46,7 +52,15 @@ python -m unittest discover -s tests -v
 python scripts/run_demo.py
 ```
 
-测试预期输出 `Ran 27 tests` 和 `OK`。演示自动创建新的 `runs/step2-*` 目录，内含 `report.md`、`metrics.json` 和 `portfolio_index.csv`。这是一条确定性计算命令，不是完整的 Agent 公司运行命令。非法输入返回退出码 2；已有输出目录拒绝覆盖。
+测试预期输出 `Ran 39 tests` 和 `OK`。第二步演示自动创建新的 `runs/step2-*` 目录，内含 `report.md`、`metrics.json` 和 `portfolio_index.csv`。这是一条确定性计算命令，不是完整的 Agent 公司运行命令。非法输入返回退出码 2；已有输出目录拒绝覆盖。
+
+第三步的离线证据入口（选择新输出文件）：
+
+```powershell
+python scripts/run_research_tools.py prepare --project-root . --output runs/lesson3/evidence.json
+```
+
+完整的真实 Codex 调用和独立审核步骤见插件教程。模型运行需要本机 Codex 登录及网络；离线计算和测试不依赖模型账号。AKShare 不是核心依赖；已实测基金净值和申万行业历史接口可用，基金列表超时、东财板块端点 ProxyError，详见数据来源说明。
 
 可选参数示例（指定一个尚不存在的目录）：
 
@@ -65,9 +79,14 @@ python scripts/run_demo.py --request examples/client_request.json --candidate ex
 | `src/fundpilot/portfolio.py` | 需求、期初配置检查、预算舍入、持有组合计算 |
 | `src/fundpilot/validation.py` | JSON、数值及日期的通用校验 |
 | `src/fundpilot/cli.py` | 串联计算并生成本阶段输出 |
+| `src/fundpilot/rotation.py` | 模拟行业相对强弱、趋势及观察名单 |
+| `src/fundpilot/research.py` | 冻结证据、绑定引用 schema、研究与审核交接校验 |
+| `plugins/fundpilot/` | 本地插件、角色、提示词、Skills、输出 schema 及打包的 runtime |
+| `.agents/plugins/marketplace.json` | 仓库本地插件目录 |
 | `scripts/` | 无需安装的演示入口与模拟数据生成器 |
 | `data/synthetic/` | 7 只虚构基金的固定输入 |
 | `tests/test_core.py` | 手算金融样例、错误输入和 CLI 验证 |
+| `tests/test_research.py` | 冻结证据、防止旧审核复用、轮动手算及交接检查 |
 | `examples/outputs/step2/` | 可提交的固定模拟输出；日常运行结果在忽略的 `runs/` 下 |
 
 ## 数据和边界

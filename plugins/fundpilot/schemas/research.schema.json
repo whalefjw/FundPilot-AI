@@ -1,0 +1,136 @@
+{
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "research"
+      ]
+    },
+    "evidence_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_date": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_kind": {
+      "type": "string",
+      "enum": [
+        "synthetic"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DEMO_ONLY"
+      ]
+    },
+    "client_fit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "market_view": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rotation_view": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fund_selection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fund_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "fund_id",
+          "assessment",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "allocation_view": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "text",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "missing_data": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "role",
+    "evidence_sha256",
+    "as_of_date",
+    "data_kind",
+    "status",
+    "client_fit",
+    "market_view",
+    "rotation_view",
+    "fund_selection",
+    "allocation_view",
+    "claims",
+    "missing_data",
+    "limits"
+  ],
+  "additionalProperties": false
+}
