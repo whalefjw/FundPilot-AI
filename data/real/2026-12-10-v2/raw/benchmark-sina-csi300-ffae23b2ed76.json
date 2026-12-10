@@ -1,0 +1,15 @@
+{
+  "key": "benchmark-sina-csi300-ffae23b2ed76",
+  "url": "https://finance.sina.com.cn/realstock/company/sh000300/hisdata/klc_kl.js",
+  "parameters": {
+    "d": "2020_2_4"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T06:05:19.943304+00:00",
+  "tls_verified": true,
+  "final_url": "https://finance.sina.com.cn/realstock/company/sh000300/hisdata/klc_kl.js?d=2020_2_4",
+  "content_type": "application/x-javascript",
+  "sha256": "9af402e35cfbd9447370bb4bd9d97b0310d957b4f6b9527316eacb4a541dbfa5",
+  "bytes": 101546,
+  "elapsed_seconds": 0.156
+}

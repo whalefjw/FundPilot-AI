@@ -1,0 +1,19 @@
+{
+  "problem_source": "examples/outputs/step4-baseline/review.json",
+  "baseline_version": "0.4.0",
+  "candidate_version": "0.4.1",
+  "baseline_finding": "Missing quantitative correlation/holding-overlap disclosure",
+  "changes": [
+    "Observed NAV return correlations with asynchronous-QDII limitation",
+    "Quantified direct disclosed holding overlap, by exact disclosure period",
+    "Expanded short-bond pool; conservative-cap feasibility",
+    "Explicit source-platform subscription barriers and conditional execution"
+  ],
+  "validation": {
+    "unit_tests": 58,
+    "actual_independent_review": "examples/outputs/step4/review.json",
+    "blocking_findings": 0,
+    "warnings": 0
+  },
+  "decision": "adopt diagnostic and execution-condition changes; no investment-performance claim"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "official-fees-110022",
+  "url": "https://api.efunds.com.cn/owch/oURL/app/fee_m.shtml?fundcode=110022",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T05:58:07.979419+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.efunds.com.cn/owch/oURL/app/fee_m.shtml?fundcode=110022",
+  "content_type": "text/html;charset=UTF-8",
+  "sha256": "f10d4f83044e8671ba3414cc381efcd35c936d9d043fbb2b41b2b544b122ac3e",
+  "bytes": 6218,
+  "elapsed_seconds": 0.421
+}

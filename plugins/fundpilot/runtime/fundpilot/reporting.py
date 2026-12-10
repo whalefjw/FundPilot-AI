@@ -14,6 +14,16 @@ def render(evidence, research, review):
     for item in research["fund_selection"]:
         lines += ["### " + item["fund_id"], "", item["assessment"], "",
                   "证据：" + ", ".join(f"`{ref}`" for ref in item["evidence_ids"]), ""]
+    execution = evidence.get("facts", {}).get("portfolio.execution_conditions")
+    if execution:
+        lines += ["## 申购可行性检查（程序生成）", "", "上述权重是研究目标，尚未形成可执行订单。以下信息来自采集时的平台披露，执行前仍需核对官方公告和购买渠道。", ""]
+        if execution["barriers"]:
+            lines += ["| 基金 | 采集时申购状态 | 披露日限额（元） |", "| --- | --- | --- |"]
+            for code, item in execution["barriers"].items():
+                lines.append(f"| {code} | {item['source_text']} | {item['published_daily_cap_cny'] if item['published_daily_cap_cny'] is not None else '未披露'} |")
+            lines += ["", f"受影响目标权重：{execution['affected_target_weight']:.2%}。暂停申购的部分不得提交申购，限额不得视为允许一次买满。相应资金先保留为客户现金，待恢复开放或另行研究、审核替代方案。这里的现金安排尚未纳入上文目标组合历史指标。", ""]
+        else:
+            lines += ["采集时未发现候选基金的申购限制；这不保证客户渠道当前可买。", ""]
     lines += ["## 主张与依据", ""]
     for claim in research["claims"]:
         lines += ["- " + claim["text"], "  证据：" + ", ".join(f"`{ref}`" for ref in claim["evidence_ids"])]

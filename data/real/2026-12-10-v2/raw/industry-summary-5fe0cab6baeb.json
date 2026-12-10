@@ -1,0 +1,13 @@
+{
+  "key": "industry-summary-5fe0cab6baeb",
+  "url": "http://q.10jqka.com.cn/thshy/index/field/199112/order/desc/page/2/ajax/1/",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T06:07:47.458439+00:00",
+  "tls_verified": false,
+  "final_url": "http://q.10jqka.com.cn/thshy/index/field/199112/order/desc/page/2/ajax/1/",
+  "content_type": "text/html; charset=gbk",
+  "sha256": "89ee28ae2ba620283694a31ad294b579cb2053c52c149b168a40de81e73a8d46",
+  "bytes": 28766,
+  "elapsed_seconds": 0.094
+}

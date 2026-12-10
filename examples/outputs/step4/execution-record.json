@@ -1,0 +1,33 @@
+{
+  "source_version": "0.4.1",
+  "status": "AWAITING_HUMAN",
+  "round": 1,
+  "calls": 2,
+  "budget": {
+    "max_rounds": 3,
+    "max_calls": 6,
+    "seconds": 1800,
+    "call_timeout": 360
+  },
+  "human_accepted": false,
+  "sessions": [
+    {
+      "role": "research",
+      "thread_id": "01a25ead-46ca-7e50-969b-95cc363ef4f7",
+      "output_sha256": "79b31afe1761ab888a897665068a67b6512f5f40778a2c52363b6c21fb85ac9d"
+    },
+    {
+      "role": "critic",
+      "thread_id": "01a25eb1-8a95-73e1-bd16-b942de81b12d",
+      "output_sha256": "b7da4a6efb32a66fe9e2d0af17da5809d9922a1ecdbe16b11768af9e7cb4151f"
+    }
+  ],
+  "delivery_hashes": {
+    "evidence": "3abbb1c45bf94f52efad65318768cf8769c3a27628229ba360ecc28c4610aefc",
+    "research": "79b31afe1761ab888a897665068a67b6512f5f40778a2c52363b6c21fb85ac9d",
+    "review": "b7da4a6efb32a66fe9e2d0af17da5809d9922a1ecdbe16b11768af9e7cb4151f",
+    "report": "e38c628468db1be1f0b1f6fbcfb2136f0dec30be3b2fb3f37e6cedb597ea10c6"
+  },
+  "snapshot": "data/real/2026-12-10-v2",
+  "snapshot_seal_sha256": "ec061f83fcfa9e28617d5177c2d7510619fb51b51495314c7f3688d5e25dd375"
+}

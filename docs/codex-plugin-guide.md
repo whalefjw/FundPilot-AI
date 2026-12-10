@@ -1,92 +1,90 @@
-# 第三步：Codex 插件、角色、提示词和 Skills
+# Codex 本地插件使用教程
 
-本项目已确定使用 Codex，本地插件名为 `fundpilot@fundpilot-local`。插件为 Skills 加 Python 工具的组合；不需要 Kimi Code、不引入另一个模型 API 服务，也没有尚不存在的 MCP 服务器。模型调用沿用本机 Codex 的已登录配置。
+本项目使用 `fundpilot@fundpilot-local`，当前版本 0.4.1。插件是 Skills、角色合同、提示词和 Python runtime 的组合，没有额外的 MCP 服务器，也不依赖 Kimi Code。模型调用使用本机 Codex 已登录配置。
 
-## 四个概念各管什么
+## 第一步：安装或刷新
 
-| 概念 | 本项目中的文件 | 作用 |
-| --- | --- | --- |
-| 角色 | `plugins/fundpilot/references/roles.md` | 界定数据、市场与轮动、基金研究、配置、Critic 的职责和交接 |
-| 提示词 | `plugins/fundpilot/prompts/` | 指导本次研究或审核，明确事实引用、未知项和输出要求 |
-| Skill | `plugins/fundpilot/skills/*/SKILL.md` | 定义何时触发、先读什么、如何用工具、何时停止 |
-| Python 工具 | `src/fundpilot/`，打包进插件的 `runtime/` | 计算、数据检查、冻结哈希、结构化交接校验 |
-
-角色文档是行为合同，不能代替运行时权限。当前真实演示使用两个全新、只读 sandbox 的 Codex 会话：研究会话综合使用生成侧专业指令，另一个会话独立审核。没有声称五个专业角色已各自独立调用模型。
-
-## 按顺序理解一次研究
-
-1. **需求进入。** 明确客户、截至日期和约束。演示客户是虚构的；真实个人需求不能直接套用示例参数。
-2. **Data 调工具检查。** prepare 读取需求、候选和数据，调用第二步 `analyze`。日期、数值、权重及类别检查失败就没有有效研究输入。
-3. **Market & Rotation 取得代码证据。** 同一个 prepare 调用 `sector_rotation`，生成行业相对强弱和趋势观察。当前示例是模拟总回报指数；并未取得真实市场观点。
-4. **Research 比较基金。** 模型拿到冻结 facts 字典，做同类比较，解释取舍、缺点及备选，不在脑中另算收益。每个判断引用准确 ID，例如 `fund.SYN_EQ_A.max_drawdown`。
-5. **Allocation 解释配置。** 将候选与客户目标对照，解释类别作用、集中度、现金与调整条件。缺持仓映射、战术边界等数据时，不凭行业得分自动改权重。
-6. **代码核对研究交接。** check-research 检查哈希、日期、模拟标记、引用和必要缺失项。它不能自动证明自然语言推断正确。
-7. **独立 Critic 重新审。** review-prompt 把冻结证据和准确研究文件交给另一个新上下文，同时记录研究文件字节哈希。Critic 不接收研究者隐藏推理或自评。
-8. **代码核对审核交接。** check-review 检查覆盖范围、引用、版本和 blocking/结论一致性。修改研究文件会使旧审核无效。当前模拟稿无论是否有必修错误都不具备真实交付或人工验收资格。
-
-```mermaid
-flowchart LR
-    U[客户需求与范围] --> P[Python prepare：旧计算核心加轮动证据]
-    P --> E[冻结证据和 facts ID]
-    E --> R[Codex 研究：比较基金并解释配置]
-    R --> G[check-research]
-    G --> C[全新 Codex Critic 上下文]
-    C --> V[check-review：版本和问题一致性]
-    V --> H[演示成果；真实交付仍需数据、Controller 与人工决定]
-```
-
-## 在项目根目录复现
-
-离线核心仍无需第三方依赖。以下使用尚不存在的 `runs/lesson3`；已存在就换一个新目录，不覆盖历史文件。
+以下命令在项目根目录执行：
 
 ```powershell
 python scripts/build_plugin.py
-python scripts/run_research_tools.py prepare --project-root . --output runs/lesson3/evidence.json
-python scripts/run_research_tools.py research-prompt --project-root . --evidence runs/lesson3/evidence.json --output runs/lesson3/research-prompt.md
-python scripts/run_research_tools.py schema --project-root . --evidence runs/lesson3/evidence.json --role research --output runs/lesson3/research.schema.json
-python scripts/run_research_tools.py schema --project-root . --evidence runs/lesson3/evidence.json --role review --output runs/lesson3/review.schema.json
-```
-
-然后通过 Codex 生成结构化研究，这一步会使用模型服务：
-
-```powershell
-$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-Get-Content runs/lesson3/research-prompt.md -Raw -Encoding utf8 | codex exec --ephemeral --sandbox read-only --output-schema runs/lesson3/research.schema.json --output-last-message runs/lesson3/research.json --json - > runs/lesson3/research-events.jsonl
-python scripts/run_research_tools.py check-research --project-root . --evidence runs/lesson3/evidence.json --research runs/lesson3/research.json
-```
-
-结构检查通过后生成独立审核输入，在**另一个新的 Codex 进程**中审阅：
-
-```powershell
-python scripts/run_research_tools.py review-prompt --project-root . --evidence runs/lesson3/evidence.json --research runs/lesson3/research.json --output runs/lesson3/critic-prompt.md
-Get-Content runs/lesson3/critic-prompt.md -Raw -Encoding utf8 | codex exec --ephemeral --sandbox read-only --output-schema runs/lesson3/review.schema.json --output-last-message runs/lesson3/review.json --json - > runs/lesson3/review-events.jsonl
-python scripts/run_research_tools.py check-review --project-root . --evidence runs/lesson3/evidence.json --research runs/lesson3/research.json --review runs/lesson3/review.json
-```
-
-每条命令成功后再执行下一条。不要在检查失败后继续，不要把占位或手工编写的审核文件当实际 Critic 记录。Codex 调用依赖已登录状态和网络，39 项离线测试不依赖模型服务。
-
-## 插件结构及安装
-
-源代码位于 `plugins/fundpilot/`；根 portable manifest 和 `.codex-plugin/plugin.json` 保持名称与版本一致。六个 Skills 分别为 research、data、rotation、selection、allocation、review；并非六个不同模型。
-
-`scripts/build_plugin.py` 将项目核心复制到插件 runtime 并保存源文件哈希。这样安装到缓存后，工具无需引用缓存外的 Python 源码；用户输入仍由明确指定的 project-root 提供。修改核心后应重新 build，再按宿主支持流程更新插件。
-
-仓库目录文件为 `.agents/plugins/marketplace.json`。本机已执行：
-
-```powershell
 codex plugin marketplace add D:\kimi-projects\FundPilot-AI --json
 codex plugin add fundpilot@fundpilot-local --json
 codex plugin list --marketplace fundpilot-local --json
 ```
 
-CLI 已安装插件 0.2.1，并检查其安装和启用状态。当前已打开的聊天不保证热加载新技能；新 Codex 会话可选择 FundPilot AI，或描述“使用 FundPilot 插件的 research Skill 研究这个工作区的模拟案例”。不需要为了加载插件自动新建用户聊天。
+marketplace 已添加时只需刷新 plugin。当前聊天不保证热加载新技能，后续会话在插件/技能选择器中选择 FundPilot 即可。本机已验证安装版本 0.4.1。
 
-安装流程和结构依据 [OpenAI 官方插件文档](https://developers.openai.com/plugins/build/plugins)。本项目只在本机安装，没有上传为公开或账号云插件。
+## 第二步：在入口后输入本次需求
 
-## 轮动规则及局限
+CLI 输入 `/skills` 选择 FundPilot 的 **start**，或通过 `$` 菜单提及 Skill；桌面使用插件/技能选择器。选择后写自然语言，不必编辑 JSON。例如：
 
-当前规则：分别计算行业最近 21、63、126 个观测期的收益，减去同口径基准收益；在当前行业截面上转换为百分位，按 20%、50%、30% 加权。相等值取中位名次。观察名单还要求位于 126 期均线上方且 RS63 为正；不能因排名最高就忽略负信号。
+> 课程验证案例：可投资10万元，期限5年，中等风险，5%资金用于应急，历史回撤达到15%时复核，单只基金不超过30%。请分析基金和板块，并给出配置草稿。
 
-这是本项目自定义、尚未验证的研究启发式。没有回测、样本外验证或择时有效性证据。信号在收盘后观察，不声称能在同一收盘价成交。真实价格指数可另作价格动量信号，但必须明确口径，不得伪装成基金含分红总回报或直接混用不同基准。
+正式使用时写真实客户参数，不必沿用示例。回撤阈值用于历史风险复核，不能理解为保证未来最多亏损15%。只写“帮我选基金”时，入口会追问金额、期限、风险偏好、流动性和回撤复核阈值。
 
-后续目标、验收标准及数据依赖见 [产品路线](product-roadmap.md)。自动预算、修复循环、权限控制、长期状态和恢复仍属于第四步。
+用户没有声明的个人财务信息不会使用教程默认值。未支持的约束需先明确，不能偷偷丢弃。当前只研究场外公募基金池，不要求客户开通场内 ETF 账户。客户渠道费率和当前可买状态须另行核对。
+
+官方入口说明见 [Codex Skills](https://learn.chatgpt.com/docs/build-skills)。本地没有注册 `/fundpilot` 原生 slash command；入口 Skill 实现的是选择命令后输入需求的体验。
+
+## 第三步：观察一次完整运行
+
+start Skill 提取需求，保存原文与结构化 intake 到项目 `runs/`，然后调用插件内的 Python 工具。参数不是拼接成 shell 代码。Controller 依次执行：
+
+```mermaid
+flowchart TD
+    U[本次自然语言需求] --> I[start Skill 提取并补问]
+    I --> D[校验真实封存快照与候选配置]
+    D --> E[计算并冻结证据]
+    E --> R[新的 Codex 研究上下文]
+    R --> G[代码检查引用和版本]
+    G --> C[新的独立 Critic 上下文]
+    C --> V[代码检查审核与交付条件]
+    V -->|必修问题| B[预算内生成修复包]
+    B --> R
+    V -->|通过| H[AWAITING_HUMAN 待人工验收]
+```
+
+研究与审核是两个实际模型调用；Data、Market & Rotation、Fund Research、Allocation 的专业合同由生成侧综合使用，不能把七个 Skill 名称理解成七个独立模型。
+
+## 第四步：查看状态、暂停和恢复
+
+在项目源码中执行的等价命令如下，模型侧可使用已安装插件的 `scripts/fundpilot_tools.py`：
+
+```powershell
+python scripts/run_workflow.py start --run-dir runs/my-research --request examples/requests/verification_request.json
+python scripts/run_workflow.py status --run-dir runs/my-research
+python scripts/run_workflow.py pause --run-dir runs/my-research
+python scripts/run_workflow.py resume --run-dir runs/my-research
+python scripts/run_workflow.py cancel --run-dir runs/my-research
+```
+
+start 默认读取 `data/real/latest.json`；可用 `--snapshot` 明确指定快照。每次新研究使用新目录。暂停/取消在安全检查点生效，不会强制中断正在完成的模型调用。恢复保留有效的研究文件、已用预算和审核记录；输入或代码变更进入 `NEEDS_RECONCILIATION`，不能手改状态绕过。
+
+默认最多3轮、6次模型调用、1800秒；每次模型限360秒。预算耗尽、失败或取消不能以恢复命令清零。报告到 `AWAITING_HUMAN` 后才向用户展示冻结版本。
+
+## 第五步：由人决定接受
+
+确认审核后的准确版本后，只有用户明确要求接受时，才可以执行：
+
+```powershell
+python scripts/run_workflow.py accept --run-dir runs/my-research --confirm-human-acceptance
+```
+
+模型不得自行调用。课程验证需求 `is_fictional=true` 永远不能变成真实客户验收。接受研究也不等于授权任何交易。
+
+## 七个 Skills 与工具分工
+
+| Skill | 职责 |
+| --- | --- |
+| start | 本次自然语言需求、缺项追问、启动 Controller |
+| research | 组织研究并引用冻结 facts |
+| data | 核对真实来源、口径、日期和缺口 |
+| rotation | 分析行业价格强弱、趋势和观察名单 |
+| selection | 同类基金费用、风险、经理和持仓比较 |
+| allocation | 解释战略候选、预算、相关性与执行条件 |
+| review | 独立审阅，列出必修问题与一般改进 |
+
+角色合同见 `plugins/fundpilot/references/roles.md`；提示词在 `prompts/`；Skills 在 `skills/`；确定性工具在 `src/fundpilot/`。修改核心后必须重新 build 和刷新插件，不能假定缓存自动更新。
+
+本地可信工作区的锁、只读模型 sandbox 和代码 Gate 并不等于多租户身份权限系统。完整数据范围、实际验证及当前未完成项见 [第四步教程](step4-guide.md)。第三步模拟运行记录仍保留在 [历史验证](step3-verification.md)；如复现旧模拟 prepare，需显式加 `--synthetic-demo`。

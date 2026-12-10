@@ -1,98 +1,68 @@
 # FundPilot AI（基金领航）
 
-面向个人投资者的 AI 公募基金研究与资产配置公司原型。客户提交投资目标和约束，系统组织基金研究、候选组合构建和独立审核，交付有数据依据、可复查的研究报告，由人作出最终决策。
+面向个人投资者的公募基金选择与资产配置研究原型。用户在 Codex 插件入口后输入本次需求，系统检查真实公开数据、构建候选配置、研究基金和板块轮动，并交给另一个独立模型会话审核。报告由人最终决定是否接受；系统不执行交易。
 
-本项目用于 AI Coding in Finance 期末作业。
+本项目用于 AI Coding in Finance 期末作业。姓名、学号待学生填写。仓库：[whalefjw/FundPilot-AI](https://github.com/whalefjw/FundPilot-AI)。
 
-## 当前进度
+## 当前可用功能
 
-已完成公司设计、离线计算核心，以及第三阶段的 Codex 插件、研究角色、提示词和 Skills。插件已在本机安装；离线测试扩展到 39 项。第三阶段使用模拟基金与行业数据验证研究和独立审核，**尚未完成真实客户选基配置、自动审核修复 Controller 或状态恢复**。
+版本 **0.4.1**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话。
 
-运行宿主已确定为 **Codex，本地 plugin 模式**。通用 Python 核心保留独立性；课堂 Kimi 插件架构用于参考，本项目不依赖 Kimi Code。
+默认研究入口使用真实数据，不存在接口失败后切换模拟数据的路径。2026-12-10 已封存 13 只真实基金、90 个同花顺行业、沪深300基准、CPI/PMI/LPR、公开费用和持仓，以及中证官网月度估值资料。基金共有 954 个对齐观测，2023-01-03 至 2026-12-08；行业历史截至 2026-12-09。覆盖范围是这个小型基金池，尚非全市场选基。
 
-最终产品是面向个人投资者的基金选择与配置研究：客户适配、市场与板块轮动、基金质量和费用、持仓暴露、配置方案、备选和持续复核。基础收益/回撤计算只是其中一环，完整范围见 [产品路线](docs/product-roadmap.md)。
+配置研究包括实际费用、经理披露、净值收益相关性、部分公开直接持仓重叠、行业强弱/趋势/宽度和申购限制。行业信号用于观察，尚未获准据此自动调整战略权重。ETF 完整穿透、日频行业估值/拥挤度和客户渠道交易成本仍有缺口，不能由模型编造。
 
-## 作者与仓库
+## 先试插件入口
 
-- 姓名：待学生填写。
-- 学号：待学生填写；最终压缩包应命名为 `studentID-aic.zip`，替换其中的学号。
-- GitHub：[whalefjw/FundPilot-AI](https://github.com/whalefjw/FundPilot-AI)。
+在已安装插件的 Codex 中选择 FundPilot 的 **start** Skill，再输入需求，例如：
 
-## 客户与产品
+> 这是课程验证示例：10万元，投资5年，中等风险，保留5%应急现金，历史回撤达到15%时复核，单只基金最多30%。请生成真实数据研究报告。
 
-- 客户：希望通过公募基金配置资产、缺少研究时间的个人投资者。
-- 输入：资金规模、期限、流动性需求、风险偏好、配置约束，以及带来源和日期的基金数据。
-- 计划输出：基金比较表、候选组合、风险及费用说明、独立审核意见、人工验收记录和数据版本清单。
-- 持续服务：基于新数据重新运行，比较组合变化，保留历史记录并提示需要人工复核的事项。
+实际使用时换成本次客户的需求。CLI 可通过 `/skills` 选择该 Skill，或通过 `$` 菜单提及；桌面使用技能/插件选择器。没有注册名为 `/fundpilot` 的原生命令。缺少关键需求时入口会合并追问，不套用示例参数，也不要求客户手填 JSON。
 
-## 从这里开始
-
-| 文件 | 用途 |
-| --- | --- |
-| [作业要求对照](docs/assignment-map.md) | 区分老师硬性要求、课堂示范和项目设计选择 |
-| [公司与工作流设计](docs/company-design.md) | 产品范围、角色职责、工作流、验收标准 |
-| [逐步开发计划](docs/development-plan.md) | 每一步做什么、学什么、如何判断完成 |
-| [虚构客户需求](examples/client_request.json) | 后续开发和演示的固定输入，不代表用户真实财务情况 |
-| [计算方法与数据格式](docs/calculation-methods.md) | 指标公式、组合规则、约束和当前限制 |
-| [免费公开数据来源](docs/data-sources.md) | 已调查的接口、官网来源及连通性验证状态 |
-| [第二步验证记录](docs/step2-verification.md) | 测试覆盖及已执行命令 |
-| [模拟计算报告](examples/outputs/step2/report.md) | 本轮实际生成的中文示例 |
-| [Codex 插件逐步教程](docs/codex-plugin-guide.md) | 角色、提示词、六个 Skills 和研究/独立审核工具调用 |
-| [第三步实际验证](docs/step3-verification.md) | 真正的模型研究、独立审核、失败拦截与接口测试记录 |
-| [研究与审核演示报告](examples/outputs/step3/report.md) | 包含同类比较、轮动、配置解释和 Critic 的实际模拟输出 |
-| [最终产品路线](docs/product-roadmap.md) | 板块轮动、选基、配置与监控的数据依赖和验收标准 |
+安装与完整步骤见 [插件教程](docs/codex-plugin-guide.md)，Controller 原理和验证见 [第四步教程](docs/step4-guide.md)。
 
 ## 环境与运行
 
-核心代码仅使用 Python 标准库，按 Python 3.9+ 编写，已在当前电脑的 Python 3.9.18 验证。无需 pip 安装或 API Key。以下命令在项目根目录执行：
+已验证 Windows、Python 3.9.18。离线数学核心仅用标准库。实时采集依赖 `requirements-live.txt`；从保存的真实快照生成研究证据还需要原生 `pdftotext`，用于解析中证官网 PDF。模型研究需要已登录的 Codex CLI 和网络；本项目不另接付费数据 API。Codex 模型服务是否收费取决于用户自己的账户。
+
+在项目根目录运行：
 
 ```powershell
-python --version
 python -m unittest discover -s tests -v
-python scripts/run_demo.py
+python scripts/run_workflow.py start --run-dir runs/my-research --request examples/requests/verification_request.json
+python scripts/run_workflow.py status --run-dir runs/my-research
 ```
 
-测试预期输出 `Ran 39 tests` 和 `OK`。第二步演示自动创建新的 `runs/step2-*` 目录，内含 `report.md`、`metrics.json` 和 `portfolio_index.csv`。这是一条确定性计算命令，不是完整的 Agent 公司运行命令。非法输入返回退出码 2；已有输出目录拒绝覆盖。
+上述需求文件是明确标记的课程验证参数，不代表仓库作者或当前用户的财务情况。真实客户的 intake 与运行产物放在被忽略的 `runs/`，不要提交。输出目录必须是新目录。完整流程会调用真实模型；不运行模型也可直接查看已归档的输出和证据。
 
-第三步的离线证据入口（选择新输出文件）：
+重新取数时选择新的快照目录：
 
 ```powershell
-python scripts/run_research_tools.py prepare --project-root . --output runs/lesson3/evidence.json
+python -m pip install -r requirements-live.txt
+python scripts/collect_real_data.py --output data/real/new-snapshot
 ```
 
-完整的真实 Codex 调用和独立审核步骤见插件教程。模型运行需要本机 Codex 登录及网络；离线计算和测试不依赖模型账号。AKShare 不是核心依赖；已实测基金净值和申万行业历史接口可用，基金列表超时、东财板块端点 ProxyError，详见数据来源说明。
+采集入口先取得官方估值 PDF 与行业即时宽度，再收集基金和行业历史，成功后才会封存并更新 `data/real/latest.json`。封存后禁止覆盖，失败保留具体错误，基金数据过期会阻止研究。各来源观察期不同，不能把最新取得的月报称为当天估值。
 
-可选参数示例（指定一个尚不存在的目录）：
+## 文件入口
 
-```powershell
-python scripts/run_demo.py --request examples/client_request.json --candidate examples/portfolio.json --manifest data/synthetic/manifest.json --output runs/my-demo
-```
-
-模拟数据已保存在仓库，可用 `python scripts/generate_synthetic_data.py` 重新生成。生成器会重写 `data/synthetic/` 中的两个模拟数据文件，不能用于真实数据目录。
-
-## 实现文件
-
-| 路径 | 职责 |
+| 文件 | 用途 |
 | --- | --- |
-| `src/fundpilot/data.py` | 数据说明、CSV、日历和序列校验 |
-| `src/fundpilot/metrics.py` | 收益、样本波动及历史最大回撤 |
-| `src/fundpilot/portfolio.py` | 需求、期初配置检查、预算舍入、持有组合计算 |
-| `src/fundpilot/validation.py` | JSON、数值及日期的通用校验 |
-| `src/fundpilot/cli.py` | 串联计算并生成本阶段输出 |
-| `src/fundpilot/rotation.py` | 模拟行业相对强弱、趋势及观察名单 |
-| `src/fundpilot/research.py` | 冻结证据、绑定引用 schema、研究与审核交接校验 |
-| `plugins/fundpilot/` | 本地插件、角色、提示词、Skills、输出 schema 及打包的 runtime |
-| `.agents/plugins/marketplace.json` | 仓库本地插件目录 |
-| `scripts/` | 无需安装的演示入口与模拟数据生成器 |
-| `data/synthetic/` | 7 只虚构基金的固定输入 |
-| `tests/test_core.py` | 手算金融样例、错误输入和 CLI 验证 |
-| `tests/test_research.py` | 冻结证据、防止旧审核复用、轮动手算及交接检查 |
-| `examples/outputs/step2/` | 可提交的固定模拟输出；日常运行结果在忽略的 `runs/` 下 |
+| [第四步教程](docs/step4-guide.md) | 本次 Controller、真实数据、恢复和改进过程 |
+| [插件教程](docs/codex-plugin-guide.md) | 安装、按次输入需求、状态命令和七个 Skills |
+| [数据来源与缺口](docs/data-sources.md) | 用户 report 的结论、替代源、口径和更新要求 |
+| [第四步验证](docs/step4-verification.md) | 实际运行、测试、独立审核及恢复证据 |
+| [真实报告](examples/outputs/step4/report.md) | 真实市场数据与课程验证需求生成的报告 |
+| [首次真实报告](examples/outputs/step4-baseline/report.md) | 改进前的历史基线及 Critic 提示 |
+| [公司设计](docs/company-design.md) / [作业对照](docs/assignment-map.md) | 客户、产品、角色及老师要求 |
+| [开发计划](docs/development-plan.md) / [产品路线](docs/product-roadmap.md) | 已完成工作和后续验收条件 |
+| [计算方法](docs/calculation-methods.md) | 指标、资产约束、资金舍入和历史路径 |
 
-## 数据和边界
-
-第一轮使用带有明确标签的模拟数据验证工程流程，随后增加真实公开基金数据及来源记录。模拟结果不能充当真实基金的投资证据；历史风险指标不能保证未来损失上限。系统不执行交易。
+`src/fundpilot/` 为通用核心；`plugins/fundpilot/` 为插件、角色、提示词、Skills 和打包 runtime；`data/real/` 保存有 SHA256 的真实源文件；`evidence/step4/` 保存验证记录。`data/synthetic/`、第二/三步演示只保留作历史教学与数学测试；生产研究入口不会回退使用它们。
 
 ## 开发与提交
 
-按阶段保留有意义的 Git 提交，记录设计、实现、修复和验证。提交前需补全作者信息、安装运行说明、实际输出和验证证据。最终 ZIP 必须包含完整 `.git/`，不能用 GitHub 的 Download ZIP 或 `git archive` 代替本地项目打包。密钥和私人客户数据不得进入文件或历史。
+关键变更保留有意义的 Git 提交。最终仍需真实新日期更新案例、最终人工验收、补全姓名和学号，以及干净目录复现和打包验证。历史风险不是未来亏损上限，战略模板不是最优组合证明。
+
+最终压缩包命名为实际学号加 `-aic.zip`，必须包含完整隐藏 `.git/` 和历史，不能以 GitHub Download ZIP 或 `git archive` 代替。凭据、账户日志及私人客户需求不得进入文件或历史。

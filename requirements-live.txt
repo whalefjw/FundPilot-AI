@@ -1,0 +1,7 @@
+# Verified collector environment on 2026-12-10, Python 3.9.18 (not required for offline math tests).
+akshare==1.18.88
+pandas==2.2.3
+requests==2.31.0
+beautifulsoup4==4.13.3
+lxml==6.2.1
+numpy==2.0.2

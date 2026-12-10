@@ -250,6 +250,11 @@ def run(folder, runner=None):
                 else:
                     review = load_json(review_path)
                     if review["verdict"] == "no_blocking_findings":
+                        delivery_control = load_json(folder / "control.json") if (folder / "control.json").exists() else {}
+                        if delivery_control.get("pause") or delivery_control.get("cancel"):
+                            state["status"] = "CANCELLED" if delivery_control.get("cancel") else "PAUSED"
+                            save(folder, state, "safe_delivery_checkpoint")
+                            return state
                         if not inputs_current(state):
                             state["status"] = "NEEDS_RECONCILIATION"
                             save(folder, state, "inputs_changed_before_delivery")

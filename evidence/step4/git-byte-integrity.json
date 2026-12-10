@@ -1,0 +1,10 @@
+{
+  "checked_index_blobs": 1218,
+  "all_sealed_snapshot_bytes_match": true,
+  "fix": "Explicit -text attributes for raw responses and PDFs, followed by index renormalization",
+  "reason": "Raw response CRLF normalization changed committed bytes; exact bytes now preserved without changing sealed snapshots",
+  "snapshot_paths": [
+    "data/real/2026-12-10",
+    "data/real/2026-12-10-v2"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "key": "bonds-006409-72d81420fa79",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "zqcc",
+    "code": "006409",
+    "rt": "0.1785148368872425",
+    "year": "2026"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T06:34:55.474607+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=zqcc&code=006409&rt=0.1785148368872425&year=2026",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "d42930bbe40221ecf2f03972e949aefb9a26c72b03a9fe22ae359e06fca7f50b",
+  "bytes": 3880,
+  "elapsed_seconds": 0.109
+}

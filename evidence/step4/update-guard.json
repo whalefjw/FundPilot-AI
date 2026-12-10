@@ -1,0 +1,9 @@
+{
+  "actual_public_source_call": true,
+  "received_rows": 90,
+  "unique_industries": 89,
+  "status": "REJECTED_INCOMPLETE_PAGINATION",
+  "complete_sealed_snapshot_overwritten": false,
+  "error": "Industry summary has incomplete or duplicate coverage",
+  "verified_supplement_cache_replay": "PASS: official PDF restored byte-identically; full industry summary retained"
+}

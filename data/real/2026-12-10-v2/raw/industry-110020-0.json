@@ -1,0 +1,17 @@
+{
+  "key": "industry-110020-0",
+  "url": "https://api.fund.eastmoney.com/f10/HYPZ/",
+  "parameters": {
+    "fundCode": "110020",
+    "year": "2026",
+    "callback": "jQuery183006997159478989867_1648016188499"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T05:45:50.256518+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/HYPZ/?fundCode=110020&year=2026&callback=jQuery183006997159478989867_1648016188499",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "26cdebe6a9276bdb67c15ba485f36f17247b99dac1683d6e0fed8806d1b1c0e2",
+  "bytes": 15282,
+  "elapsed_seconds": 0.11
+}

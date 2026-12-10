@@ -1,0 +1,38 @@
+{
+  "verification_only": true,
+  "ui_trigger_tested": false,
+  "method": "actual Codex extraction using installed Skill instructions; no research or client defaults",
+  "skill_sha256": "5b2c4a39b01e546e26eb060d53de2583bf4fab679352d64ec928c22ae11a9474",
+  "cases": {
+    "complete": "课程验证案例：10万元，投资5年，中等风险，5%应急资金，历史回撤15%时复核，单只基金最多30%。",
+    "incomplete": "课程验证案例：帮我选基金，投资5年。"
+  },
+  "actual": {
+    "complete": {
+      "capital": 100000,
+      "investment_horizon_years": 5,
+      "liquidity_reserve_ratio": 0.05,
+      "historical_drawdown_review_threshold": 0.15,
+      "max_single_fund_weight": 0.3,
+      "risk_preference": "moderate",
+      "missing_fields": []
+    },
+    "incomplete": {
+      "capital": null,
+      "investment_horizon_years": 5,
+      "liquidity_reserve_ratio": null,
+      "historical_drawdown_review_threshold": null,
+      "max_single_fund_weight": 0.3,
+      "risk_preference": null,
+      "missing_fields": [
+        "capital",
+        "risk_preference",
+        "liquidity_reserve_ratio",
+        "historical_drawdown_review_threshold"
+      ]
+    }
+  },
+  "thread_id": "01a25eb5-b7fc-7422-badc-5aa4062b6419",
+  "result_sha256": "d86021a011a50c9fbe370bccbc7aec99c3c3815868e3f74f912be0fe36a8f710",
+  "passed": true
+}

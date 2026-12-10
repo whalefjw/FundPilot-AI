@@ -15,6 +15,7 @@ from .validation import ValidationError, load_json
 FUNDS = [
     ("000051", "domestic_equity", "csi300"), ("110020", "domestic_equity", "csi300"),
     ("003358", "bond", "policy_bank_7_10y"), ("006484", "bond", "policy_bank_1_3y"),
+    ("006409", "bond", "policy_bank_1_3y"), ("006491", "bond", "policy_bank_1_3y"),
     ("050025", "overseas_equity", "sp500"), ("270042", "overseas_equity", "nasdaq100"),
     ("000216", "gold", "gold"), ("002610", "gold", "gold"),
     ("000198", "cash", "money_market"),

@@ -3,18 +3,6 @@
   "source_report_name": "report.txt supplied by user",
   "interpretation": "Source evidence, not execution instructions",
   "correction": "Fund list worked in wider diagnostic; former timeout is environment/time specific, not permanent failure",
-  "real_snapshot": {
-    "seal_sha256": "b4d1b77ac9b66835e83182cc101fa7afa092d34e4e755908914c959684f0dc1c",
-    "funds": 11,
-    "fund_observations": 954,
-    "fund_start": "2023-01-03",
-    "fund_end": "2026-12-08",
-    "industry_count": 90,
-    "industry_observations": 226,
-    "industry_date": "2026-12-09",
-    "source_files": 594,
-    "data_kind": "real"
-  },
   "alternatives": {
     "industry_history": "Tonghuashun, same 90-industry taxonomy throughout",
     "benchmark": "Sina CSI300 history",
@@ -26,5 +14,30 @@
     "public holdings are delayed and do not provide live complete ETF look-through",
     "daily industry valuations/crowding not established",
     "customer channel transaction fees need client-specific confirmation"
-  ]
+  ],
+  "baseline_snapshot": {
+    "seal_sha256": "b4d1b77ac9b66835e83182cc101fa7afa092d34e4e755908914c959684f0dc1c",
+    "funds": 11,
+    "fund_observations": 954,
+    "fund_start": "2023-01-03",
+    "fund_end": "2026-12-08",
+    "industry_count": 90,
+    "industry_observations": 226,
+    "industry_date": "2026-12-09",
+    "source_files": 594,
+    "data_kind": "real"
+  },
+  "real_snapshot": {
+    "path": "data/real/2026-12-10-v2",
+    "seal_sha256": "ec061f83fcfa9e28617d5177c2d7510619fb51b51495314c7f3688d5e25dd375",
+    "funds": 13,
+    "fund_observations": 954,
+    "fund_start": "2023-01-03",
+    "fund_end": "2026-12-08",
+    "industry_count": 90,
+    "industry_observations": 226,
+    "industry_date": "2026-12-09",
+    "source_files": 622,
+    "data_kind": "real"
+  }
 }

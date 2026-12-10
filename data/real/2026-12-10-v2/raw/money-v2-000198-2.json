@@ -1,0 +1,19 @@
+{
+  "key": "money-v2-000198-2",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "000198",
+    "pageIndex": 2,
+    "pageSize": 20,
+    "startDate": "2023-01-01",
+    "endDate": "2026-12-09"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T05:53:06.279700+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=000198&pageIndex=2&pageSize=20&startDate=2023-01-01&endDate=2026-12-09",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "86d9426cc6a2144c74fc8612394156e6d20d928c3cb5a828d8d74b69badab16c",
+  "bytes": 4429,
+  "elapsed_seconds": 0.047
+}

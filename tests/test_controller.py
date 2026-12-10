@@ -74,6 +74,14 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(c.run(self.folder,runner=self.runner)['calls'],1)
         self.assertEqual(self.calls,['research'])
 
+    def test_cancel_after_critic_prevents_delivery(self):
+        self.new()
+        def cancelling(*args):
+            self.runner(*args)
+            if args[2]=='critic':c.control(self.folder,'cancel')
+        self.assertEqual(c.run(self.folder,runner=cancelling)['status'],'CANCELLED')
+        self.assertFalse((self.folder/'report.md').exists())
+
     def test_blocking_review_causes_bounded_repair(self):
         self.new(max_rounds=2,max_calls=4)
         def blocking(*args):

@@ -1,0 +1,24 @@
+{
+  "key": "lpr-4",
+  "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "parameters": {
+    "reportName": "RPTA_WEB_RATE",
+    "columns": "ALL",
+    "sortColumns": "TRADE_DATE",
+    "sortTypes": "-1",
+    "token": "894050c76af8597a853f5b408b759f5d",
+    "pageNumber": 4,
+    "pageSize": "500",
+    "p": "1",
+    "pageNo": "1",
+    "pageNum": "1"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-10T05:47:33.651980+00:00",
+  "tls_verified": true,
+  "final_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_WEB_RATE&columns=ALL&sortColumns=TRADE_DATE&sortTypes=-1&token=894050c76af8597a853f5b408b759f5d&pageNumber=4&pageSize=500&p=1&pageNo=1&pageNum=1",
+  "content_type": "text/plain;charset=UTF-8",
+  "sha256": "6b6a0165cfe266019c88888f79be54e201e17faee7ce0658fc472a84d9b87a49",
+  "bytes": 7096,
+  "elapsed_seconds": 0.094
+}

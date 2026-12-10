@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .cli import analyze, sha256
 from .data import FundSeries, load_dataset
+from .diagnostics import correlation_matrix, holding_overlap, trading_disclosure
 from .metrics import summarize
 from .portfolio import validate_request, validate_weights
 from .real_data import verify_snapshot
@@ -85,6 +86,8 @@ def candidate_for(dataset, profiles, request):
         for code, profile in profiles.items():
             if profile["asset_class"] != asset or profile["peer_group"] in {"computer_sector", "active_consumption"}:
                 continue
+            if request["investment_horizon_years"] < 3 and profile["peer_group"] == "policy_bank_7_10y":
+                continue
             fees = [fee_rate(profile["profile"].get(key)) for key in ("管理费率", "托管费率", "销售服务费率")]
             if any(value is None for value in fees):
                 continue
@@ -146,6 +149,15 @@ def prepare_real(snapshot, run_dir, intake):
     facts["portfolio.selection_rule"] = candidate["selection_evidence"]
     facts["portfolio.asset_class_weights"] = calculations["initial_asset_class_weights"]
     facts["portfolio.initial_budget_cents"] = calculations["initial_budget_cents"]
+    facts["portfolio.observed_return_correlations"] = correlation_matrix(dataset.series)
+    facts["portfolio.disclosed_holding_overlap"] = holding_overlap(profiles, candidate["weights"])
+    trading = {code: trading_disclosure(snapshot, code) for code in profiles}
+    for code, disclosure in trading.items():
+        facts[f"fund.{code}.subscription_disclosure"] = disclosure
+    barriers = {code: trading[code] for code in candidate["weights"] if trading[code]["subscription_status"] != "open"}
+    facts["portfolio.execution_conditions"] = {"candidate_kind": "strategic research allocation; not an executable order",
+        "barriers": barriers, "affected_target_weight": sum(candidate["weights"][code] for code in barriers),
+        "action": "Do not subscribe to suspended funds or assume quotas allow target budgets; keep affected funds as uninvested client cash pending a newly reviewed feasible alternative or verified reopening. No automatic replacement."}
     for row in rotation["sectors"]:
         for key in ("relative_strength_score", "relative_momentum_63", "watchlist_eligible"):
             facts[f"sector.{row['sector_id']}.{key}"] = row[key]
@@ -198,6 +210,6 @@ def prepare_real(snapshot, run_dir, intake):
     evidence = {"schema_version": "1.0", "data_kind": "real", "as_of_date": seal["collected_at_utc"][:10],
                 "request": request, "calculations": calculations, "rotation": rotation, "facts": facts,
                 "snapshot_sha256": sha256(snapshot / "sealed.json"),
-                "scope": "current 11-fund universe, not whole-market fund selection or a historical strategy backtest"}
+                "scope": f"current {len(profiles)}-fund universe, not whole-market fund selection or a historical strategy backtest"}
     evidence["evidence_sha256"] = canonical_hash(evidence)
     return evidence

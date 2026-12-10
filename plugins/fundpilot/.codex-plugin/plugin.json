@@ -1,12 +1,12 @@
 {
   "name": "fundpilot",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Fund selection, allocation research and independent review in Codex",
   "skills": "./skills/",
   "interface": {
     "displayName": "FundPilot AI",
     "shortDescription": "基金选择、资产配置与独立审核",
-    "longDescription": "使用 Python 计算证据，组织基金、市场与轮动研究，并独立审核。当前可运行示例使用模拟数据。",
+    "longDescription": "按本次客户需求，使用真实公开基金与行业数据，组织基金选择、资产配置研究和独立审核，并保留恢复状态。",
     "developerName": "FundPilot AI",
     "category": "Productivity",
     "capabilities": []
