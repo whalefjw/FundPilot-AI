@@ -53,7 +53,7 @@
 
 ## 5. 从插件运行
 
-本机已安装 `fundpilot@fundpilot-local` 0.5.0。选择start并输入本次需求；可用focus_fund_codes指定本轮重点比较的已验证代码。超出数据池时，程序会要求先取数，而不是补造指标。
+本机已安装 `fundpilot@fundpilot-local` 0.5.1。选择start并输入本次需求；可用focus_fund_codes指定本轮重点比较的已验证代码。超出数据池时，程序会要求先取数，而不是补造指标。模型子进程隔离父聊天标识，保留账户、代理和安全策略。
 
 等价项目命令：
 

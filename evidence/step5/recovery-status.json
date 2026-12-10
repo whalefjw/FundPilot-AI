@@ -14,5 +14,7 @@
   "user_reported_standalone_cli_works": true,
   "subprocess_connectivity_still_unresolved": true,
   "human_accepted": false,
-  "calculation_preview": "examples/outputs/step5-preview/report.html"
+  "calculation_preview": "examples/outputs/step5-preview/report.html",
+  "later_observed_status": "EXHAUSTED",
+  "later_observed_revision": 9
 }

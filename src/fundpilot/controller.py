@@ -119,6 +119,16 @@ def inputs_current(state):
         return False
 
 
+def model_environment():
+    """Fresh role processes must not attach to the parent desktop chat context."""
+    environment = dict(os.environ)
+    for key in ("CODEX_THREAD_ID", "CODEX_SESSION_ID", "CODEX_TOOL_CALL_ID",
+                "CODEX_APP_TOOLS_PIPE_PATH", "CODEX_INTERNAL_ORIGINATOR_OVERRIDE"):
+        environment.pop(key, None)
+    # Authentication, proxy settings and sandbox/policy flags are inherited.
+    return environment
+
+
 def model_call(folder, state, role, prompt, schema, output):
     command = shutil.which("codex.cmd") if os.name == "nt" else shutil.which("codex")
     if not command:
@@ -129,6 +139,7 @@ def model_call(folder, state, role, prompt, schema, output):
         process = subprocess.Popen([command, "exec", "--ephemeral", "--sandbox", "read-only", "-C", state["workspace"],
                                     "--output-schema", str(schema), "--output-last-message", str(output), "--json", "-"],
                                    stdin=subprocess.PIPE, stdout=stdout, stderr=stderr,
+                                   env=model_environment(),
                                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         state["active_call"] = {"pid": process.pid, "role": role, "started_at": now(), "output": str(output)}
         save(folder, state, f"{role}_dispatched")

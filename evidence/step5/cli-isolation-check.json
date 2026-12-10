@@ -1,0 +1,13 @@
+{
+  "source": "actual standalone CLI child connectivity check",
+  "is_mock": false,
+  "completed": true,
+  "thread_ids": [
+    "01a25f1a-a98c-7c82-aab7-81f3643db0ea"
+  ],
+  "answer": [
+    "OK"
+  ],
+  "change": "remove parent chat/session/tool-pipe metadata only; inherit authentication, proxy and policy flags",
+  "causality": "successful connectivity observation, not proof the network is permanently repaired"
+}

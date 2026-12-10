@@ -1,0 +1,37 @@
+{
+  "version": "0.5.1",
+  "status": "PAUSED",
+  "revision": 11,
+  "calls": 2,
+  "round": 3,
+  "active_worker": null,
+  "budget": {
+    "max_rounds": 3,
+    "max_calls": 6,
+    "seconds": 1800,
+    "call_timeout": 360
+  },
+  "attempts": [
+    {
+      "round": "round-1",
+      "thread_ids": [
+        "01a25f40-de28-7a30-a795-2132230339e0"
+      ],
+      "completed": false,
+      "error": "workspace routing discovery timed out"
+    },
+    {
+      "round": "round-2",
+      "thread_ids": [
+        "01a25f44-68a1-7180-a61a-e42974158782"
+      ],
+      "completed": false,
+      "error": "workspace routing discovery failed"
+    }
+  ],
+  "human_accepted": false,
+  "independent_review_complete": false,
+  "tests_passed": 73,
+  "runtime_source_cache_verified": true,
+  "preview": "examples/outputs/step5-preview/report.html"
+}

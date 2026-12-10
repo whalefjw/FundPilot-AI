@@ -3,6 +3,8 @@
 import copy
 import hashlib
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -57,6 +59,20 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(self.calls,['research','critic'])
         self.assertEqual(state['calls'],2)
         with self.assertRaises(ValidationError): c.accept(self.folder)
+
+    def test_real_child_isolates_parent_identity_but_keeps_policy_and_proxy(self):
+        with patch.dict(os.environ, {'CODEX_THREAD_ID':'unit-parent-thread',
+                                   'CODEX_SESSION_ID':'unit-parent-session',
+                                   'CODEX_SANDBOX_NETWORK_DISABLED':'1',
+                                   'HTTPS_PROXY':'http://127.0.0.1:1'}):
+            code="import os,json;print(json.dumps({k:os.environ.get(k) for k in ['CODEX_THREAD_ID','CODEX_SESSION_ID','CODEX_SANDBOX_NETWORK_DISABLED','HTTPS_PROXY']}))"
+            result=subprocess.run([sys.executable,'-c',code],capture_output=True,check=True,env=c.model_environment())
+            child=json.loads(result.stdout.decode('utf-8'))
+            self.assertIsNone(child['CODEX_THREAD_ID'])
+            self.assertIsNone(child['CODEX_SESSION_ID'])
+            self.assertEqual(child['CODEX_SANDBOX_NETWORK_DISABLED'],'1')
+            self.assertEqual(child['HTTPS_PROXY'],'http://127.0.0.1:1')
+            self.assertEqual(os.environ['CODEX_THREAD_ID'],'unit-parent-thread')
 
     def test_pause_resume_reuses_verified_research(self):
         self.new()
