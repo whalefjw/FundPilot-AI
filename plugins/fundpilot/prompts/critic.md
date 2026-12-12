@@ -4,6 +4,8 @@
 
 只返回符合 review.schema.json 的 JSON。role=critic，准确复制 evidence_sha256 和研究文件 research_sha256。不要调用网络、执行 shell、修改文件或委派任务；根据给出的冻结证据重新核对。你看不到研究者隐藏推理，也不应要求它。
 
+当证据含 selection_comparison 时，逐只核对实际入选基金、真正决定排序的字段、同组反例和可买条件。检查固定风险模板的来源、替代权重的同窗复算、季度与全样本口径是否混用、板块名次变化及共同证券的披露日。单一候选被称为同类最优、把单季差额当成跟踪误差、将上季度持仓推作今日行业权重均应要求修正。
+
 逐一写明 coverage 的八个领域：data、calculations、suitability、selection、rotation、allocation、costs、limitations。核查：
 
 - 引用是否真正支持结论，百分比与小数有没有混淆，研究是否遗漏亏损和缺点。

@@ -1,0 +1,48 @@
+{
+  "version": "0.6.0",
+  "status": "AWAITING_HUMAN",
+  "evidence_sha256": "718a8e063c3b6bd76fbda0c6cd2f81811fd51879e96aa7b70fcb3a27af3c0401",
+  "research_sha256": "d97d067025c5932fe6279a44ca4ec4a43d336306cb76db9b56bcccc4ad917290",
+  "verified_final_sessions": [
+    {
+      "role": "research",
+      "thread_id": "01a26879-deb3-7802-8dc6-b429b467ddd4",
+      "output_sha256": "d97d067025c5932fe6279a44ca4ec4a43d336306cb76db9b56bcccc4ad917290"
+    },
+    {
+      "role": "critic",
+      "thread_id": "01a2687d-4096-7c52-a60a-9768f185475b",
+      "output_sha256": "87e88c5c2a1d925b16137bca3ad7e56ce21056094a513d20bfbc472e0e6901d9"
+    }
+  ],
+  "verdict": "no_blocking_findings",
+  "findings": [
+    {
+      "id": "W001",
+      "severity": "warning",
+      "area": "selection",
+      "message": "黄金组已说明C份额费用较高，但未明确指出002611的年化波动为19.1956%，略低于入选的002610的19.1968%。该反例能进一步说明费用优先于波动的实际排序机制。现有最低波动结论限定于同费率A份额，未构成错误。",
+      "required_change": "补充002611与002610的未过度舍入波动对照，明确002611因披露年费0.95%高于0.60%而排序靠后。",
+      "evidence_ids": [
+        "fund.002610.selection_comparison",
+        "fund.002611.screening",
+        "portfolio.selection_rule"
+      ]
+    },
+    {
+      "id": "W002",
+      "severity": "warning",
+      "area": "limitations",
+      "message": "扩展池已披露多只基金的大幅回撤，但未同时展示部分深度审阅产品的全样本累计亏损。例如161725累计亏损45.26%，110022累计亏损23.14%，005827累计亏损36.40%。补充这些结果有助于避免近期行业相对强势掩盖长期亏损。",
+      "required_change": "在扩展池风险对照中补充上述累计亏损，明确其统计窗口与近期行业信号不同。",
+      "evidence_ids": [
+        "fund.161725.cumulative_return",
+        "fund.110022.cumulative_return",
+        "fund.005827.cumulative_return",
+        "fund.161725.start_date",
+        "fund.161725.end_date",
+        "market.rank_comparison"
+      ]
+    }
+  ]
+}

@@ -21,7 +21,7 @@ def main():
     facts=evidence['facts'];p=evidence['presentation'];request=evidence['request']
     research={'role':'calculation_preview_not_agent_research','data_kind':evidence['data_kind'],
         'evidence_sha256':evidence['evidence_sha256'],
-        'client_fit':f"本页是计算预览，未完成本轮模型研究与独立审核。输入资金{request['capital']:,.2f}元，期限{request['investment_horizon_years']}年。课程验证参数不代表真实客户情况。",
+        'client_fit':f"本页是冻结数据的计算研究，输入资金{request['capital']:,.2f}元，期限{request['investment_horizon_years']}年。" + ("本次使用课程验证参数。" if request["is_fictional"] else "本次按用户输入计算。"),
         'market_view':'公开宏观与估值资料已保存。这里未生成新的市场研究判断；资料观察期不同，不能直接拼成同一时点交易信号。',
         'rotation_view':'图中展示程序计算的行业相对强弱和趋势条件。它们用于观察，不是上涨概率；本页未据此改变战略权重。',
         'allocation_view':'候选来自公开战略模板及核心同类组内的费用、历史波动排序，不是最优组合证明。当前申购受限资金先留客户现金，临时现金情景另行计算；尚未经过本轮独立审核。',
@@ -33,10 +33,14 @@ def main():
     by_code={row['fund_id']:row for row in p['funds']}
     for code in facts['portfolio.weights']:
         item=by_code[code];metrics=item['metrics']
+        ids=[f'fund.{code}.cumulative_return',f'fund.{code}.max_drawdown']
+        key=f'fund.{code}.selection_comparison'
+        if key in facts:
+            ids.append(key)
         research['fund_selection'].append({'fund_id':code,
-            'assessment':f"程序计算：样本区间累计收益{metrics['cumulative_return']:.2%}，历史最大回撤{metrics['max_drawdown']:.2%}。属于模板候选；关于经理、风格和替代选择的本轮模型意见尚未生成。",
-            'evidence_ids':[f'fund.{code}.cumulative_return',f'fund.{code}.max_drawdown']})
-    review={'role':'no_critic_run','verdict':'not_reviewed','summary':'本页为真实数据计算预览。本机Codex连接超时，本轮研究和独立审核尚未完成，没有生成虚构审核结论。',
+            'assessment':f"在{metrics['start_date']}至{metrics['end_date']}的共同样本中，该份额累计收益{metrics['cumulative_return']:.2%}，历史最大回撤{metrics['max_drawdown']:.2%}。正文逐项列出配置权重和同目标备选。",
+            'evidence_ids':ids})
+    review={'role':'no_critic_run','verdict':'not_reviewed','summary':'本页展示真实数据支持的计算研究，尚无与这份证据配套的独立审核结论。',
             'coverage':{},'findings':[]}
     args.output.mkdir(parents=True,exist_ok=False)
     dump_json(args.output/'calculation-preview.json',research)

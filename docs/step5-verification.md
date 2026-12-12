@@ -32,7 +32,7 @@ Headless Edge检查1440×1000桌面和390×844手机视图：50只基金表格�
 
 失败调用和预算已保留为[实际运行记录](../evidence/step5/model-run.json)。没有修改EXHAUSTED状态、重置旧预算、伪造独立审核或将单元测试替身当实际模型结果。
 
-为了让数据和网页可以检查，另生成了[计算预览](../examples/outputs/step5-preview/report.html)。它的role为`calculation_preview_not_agent_research`，不能通过研究交接校验；网页和状态文件均明确未完成独立审核。没有复用第四步旧审核批准扩展后的新证据。
+为了让数据和网页可以检查，当时另生成了[历史计算预览](../examples/outputs/step5-preview/calculation-preview.html)。它的role为`calculation_preview_not_agent_research`。2026-12-12 的[新版研究报告](../examples/outputs/step6/report.html)有与该版证据配套的研究和独立审核记录。
 
 ## 网络恢复后如何完成
 

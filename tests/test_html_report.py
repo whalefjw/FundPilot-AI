@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from fundpilot.real_research import prepare_real
 from fundpilot.html_report import render_html,safe_json,source_link
+from fundpilot.decision_analysis import quarter_peers, quarter_tracking
 
 
 class HTMLReportTests(unittest.TestCase):
@@ -50,6 +51,36 @@ class HTMLReportTests(unittest.TestCase):
             self.assertEqual(sum(row['budget_cents'] for row in payload['allocations'][mode]),10000000)
         self.assertIn('页面预览',output)
         self.assertNotIn('已独立审核 · 待人工验收',output)
+
+    def test_each_selected_share_has_peers_and_recomputable_signals(self):
+        facts = self.evidence["facts"]
+        p = self.evidence["presentation"]
+        rows = {f["fund_id"]: f for f in p["funds"]}
+        for code, weight in facts["portfolio.weights"].items():
+            case = facts[f"fund.{code}.selection_comparison"]
+            self.assertEqual(case["eligible_by_rule"][case["rank_in_eligible_asset_bucket"]-1], code)
+            self.assertTrue(all(rows[i]["peer_group"] == rows[code]["peer_group"] for i in case["same_peer"]))
+            index = rows[code]["file"]["total_return_index"]
+            self.assertAlmostEqual(case["technical"]["windows"]["63"]["return"], index[-1]/index[-64]-1)
+            self.assertAlmostEqual(case["technical"]["ma126_gap"], index[-1]/(sum(index[-126:])/126)-1)
+            self.assertAlmostEqual(case["return_contribution"], weight*(index[-1]/index[0]-1))
+        scenario = facts["portfolio.equity_to_bonds_scenario"]
+        self.assertAlmostEqual(sum(scenario["weights"].values()), 1)
+        replay = sum(weight * rows[i]["metrics"]["cumulative_return"] for i, weight in scenario["weights"].items())
+        self.assertAlmostEqual(scenario["metrics"]["cumulative_return"], replay)
+        self.assertLessEqual(max(scenario["weights"].values()), self.evidence["request"]["constraints"]["max_single_fund_weight"]+1e-9)
+
+    def test_disclosed_quarter_matches_exact_share_and_publication_date(self):
+        snapshot = ROOT / "data/real/2026-12-10-expanded"
+        pdf_text = snapshot / "lookthrough/reports/050025.txt"
+        node = json.loads((snapshot/"lookthrough.json").read_text(encoding="utf-8"))["nodes"]["050025"]
+        share_a = quarter_tracking(pdf_text, "博时标普500ETF联接A", node["source"])
+        share_c = quarter_tracking(pdf_text, "博时标普500ETF联接C", node["source"])
+        self.assertAlmostEqual(share_a["return"], .01)
+        self.assertAlmostEqual(share_c["return"], .0091)
+        self.assertIsNone(quarter_tracking(pdf_text, "无此份额", node["source"]))
+        self.assertFalse(quarter_peers(snapshot, "2026-10-26"))
+        self.assertEqual(quarter_peers(snapshot, "2026-10-27")["groups"]["sp500"][0]["return"], share_a["return"])
 
 
 if __name__=='__main__':unittest.main()

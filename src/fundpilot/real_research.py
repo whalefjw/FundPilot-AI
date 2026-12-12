@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .cli import analyze, sha256
 from .data import FundSeries, load_dataset
+from .decision_analysis import equity_to_bonds, quarter_peers, sector_connections
 from .diagnostics import correlation_matrix, holding_overlap, trading_disclosure
 from .lookthrough import portfolio_exposure, expand_fund
 from .metrics import summarize
@@ -84,6 +85,7 @@ def fee_rate(raw):
 def candidate_for(dataset, profiles, request):
     weights = {}
     choices = []
+    rankings = {}
     maximum = request["constraints"]["max_single_fund_weight"]
     for asset, target in request["illustrative_asset_class_targets"].items():
         if target == 0:
@@ -102,13 +104,15 @@ def candidate_for(dataset, profiles, request):
         count = max(1, math.ceil((target - 1e-10) / maximum))
         if len(eligible) < count:
             raise ValidationError(f"Insufficient eligible real funds for {asset} at the single-fund cap")
-        for fees, volatility, code in sorted(eligible)[:count]:
+        ranked = sorted(eligible)
+        rankings[asset] = [code for fees, volatility, code in ranked]
+        for fees, volatility, code in ranked[:count]:
             weights[code] = target / count
             choices.append({"fund_id": code, "asset_class": asset, "disclosed_annual_fee_sum": fees,
                             "selection_rule": "lower disclosed recurring fees, then lower observed volatility; no alpha claim"})
     validate_weights(weights, maximum)
     return {"schema_version": "1.0", "request_id": request["request_id"], "strategy": "buy_and_hold",
-            "weights": weights, "selection_evidence": choices}
+            "weights": weights, "selection_evidence": choices, "eligible_by_asset": rankings}
 
 
 def prepare_real(snapshot, run_dir, intake):
@@ -189,6 +193,27 @@ def prepare_real(snapshot, run_dir, intake):
     facts["scope.unavailable_fund_disclosures"] = {code: profile["unavailable_fields"] for code,profile in profiles.items() if profile.get("unavailable_fields")}
     from .presentation import build_presentation
     presentation = build_presentation(dataset, profiles, candidate["weights"], trading, nodes, catalogue, calculations, rotation)
+    fund_rows = {row["fund_id"]: row for row in presentation["funds"]}
+    for code, weight in candidate["weights"].items():
+        fund = fund_rows[code]
+        ranked = candidate["eligible_by_asset"][fund["asset_class"]]
+        facts[f"fund.{code}.selection_comparison"] = {
+            "rank_in_eligible_asset_bucket": ranked.index(code) + 1,
+            "eligible_by_rule": ranked, "same_peer": [i for i in fund_rows if fund_rows[i]["peer_group"] == fund["peer_group"]],
+            "technical": fund["file"]["technical"], "tracking_quarter": fund["file"]["tracking_quarter"],
+            "return_contribution": weight * fund["metrics"]["cumulative_return"],
+            "peers": [{"code": i, "fee": fund_rows[i]["annual_recurring_fee"],
+                       "volatility": fund_rows[i]["metrics"]["annualized_volatility"],
+                       "drawdown": fund_rows[i]["metrics"]["max_drawdown"],
+                       "return": fund_rows[i]["metrics"]["cumulative_return"],
+                       "peer_group": fund_rows[i]["peer_group"]} for i in ranked]}
+    facts["portfolio.equity_to_bonds_scenario"] = equity_to_bonds(
+        dataset, candidate["weights"], fund_rows, request["constraints"]["max_single_fund_weight"])
+    facts["market.sector_fund_connections"] = sector_connections(presentation["funds"], rotation, candidate["weights"])
+    facts["market.rank_comparison"] = {"prior_date": rotation["prior_rank_date"], "end_date": rotation["as_of_date"],
+        "leaders_and_laggards": rotation["sectors"][:3] + rotation["sectors"][-3:],
+        "watchlist_count": sum(row["watchlist_eligible"] for row in rotation["sectors"])}
+    facts["scope.published_peer_comparisons"] = quarter_peers(snapshot, min(dataset.manifest["as_of_date"],seal["collected_at_utc"][:10]))
     facts["portfolio.temporary_cash_metrics"] = presentation["paths"]["temporary"]["metrics"]
     facts["portfolio.temporary_cash_metrics"]["method"] = "current subscription barriers applied retrospectively; blocked allocations earn zero as uninvested cash; not actual historic client performance"
     for row in rotation["sectors"]:

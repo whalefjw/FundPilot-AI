@@ -1,6 +1,9 @@
 """Frozen chart data computed from the same verified series as research facts."""
 
+import re
+
 from .data import FundSeries
+from .decision_analysis import fund_file
 from .lookthrough import expand_fund, portfolio_exposure
 from .metrics import summarize
 from .portfolio import buy_and_hold, allocate_cents
@@ -25,7 +28,6 @@ def build_presentation(dataset, profiles, weights, trading, nodes, catalogue, ca
     funds = []
     for code, profile in sorted(profiles.items()):
         def rate(key):
-            import re
             found = re.search(r"([\d.]+)%", str(profile["profile"].get(key, "")))
             return float(found.group(1))/100 if found else None
         fees = [rate(k) for k in ("管理费率", "托管费率", "销售服务费率")]
@@ -33,7 +35,8 @@ def build_presentation(dataset, profiles, weights, trading, nodes, catalogue, ca
                       "peer_group": profile["peer_group"], "metrics": calculations["fund_metrics"][code],
                       "annual_recurring_fee": sum(fees) if all(v is not None for v in fees) else None,
                       "source_type": profile["profile"].get("基金类型"), "subscription": trading[code],
-                      "source_url": profile["source_url"], "lookthrough": expand_fund(code, profiles, nodes)})
+                      "source_url": profile["source_url"], "lookthrough": expand_fund(code, profiles, nodes),
+                      "file": fund_file(profile, dataset.series[code], nodes.get(code, {}), dataset.manifest_path.parent)})
     targets = [{"fund_id": code, "name": profiles[code]["name"], "asset_class": profiles[code]["asset_class"],
                 "weight": weight, "budget_cents": calculations["initial_budget_cents"][code],
                 "blocked": code in blocked} for code, weight in weights.items()]

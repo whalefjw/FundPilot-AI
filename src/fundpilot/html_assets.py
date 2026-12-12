@@ -7,6 +7,7 @@ CSS = r"""
 @media(max-width:720px){html{scroll-padding-top:12px}.frame{display:block}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 20px;gap:9px}.brand{font-size:21px}.brand small,.sidebar>.small{display:none}.sidebar nav{display:flex;flex-wrap:wrap;gap:0 18px}.sidebar a{font-size:12px;padding:3px 0}main{padding:24px 20px}.topline{font-size:12px;align-items:flex-start;margin-bottom:25px}.print-button{padding:6px 9px;font-size:12px}.section{padding:31px 0}h1{font-size:31px}h2{font-size:23px}.brief{gap:14px 25px}.brief dd{font-size:20px}.metrics{gap:8px}.metric{padding-left:9px}.metric strong{font-size:22px}.metric span{font-size:11px}td,th{padding:10px 11px}.asset-row{grid-template-columns:minmax(90px,140px) 1fr 57px;gap:9px}.scope-line{gap:18px}.scope-line strong{font-size:22px}.toolbar input{width:100%}.callout{padding:14px 15px}.chart{min-height:160px}button{font-size:14px;padding:7px 11px}}
 @media(max-width:720px){.topline{display:grid;grid-template-columns:1fr auto;gap:10px}.topline>span:first-child{grid-column:1/-1}.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0;gap:12px}.intro{font-size:14px}.chart text{font-size:28px}}
 .chart .curve{vector-effect:non-scaling-stroke}
+.lookup{margin:1.5rem 0;padding:1.35rem clamp(1rem,3vw,2rem);background:var(--soft);border-left:4px solid var(--teal);border-radius:4px}.lookup>label{display:block;font-weight:650;margin-bottom:8px}.lookup input{width:min(100%,34rem)}.lookup h3,.decision h3{color:var(--blue)}#catalogue-body,.source-menu{display:flex;flex-wrap:wrap;gap:8px 20px}#catalogue-body a,.source-menu a{font-size:.9rem}.file-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px 20px}.file-fields dt{color:var(--muted);font-size:.8rem}.file-fields dd{margin:0;overflow-wrap:anywhere}.decision{border-top:1px solid var(--line);padding:1rem 0;scroll-margin-top:20px}.decision h3{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.decision h3>span{font-variant-numeric:tabular-nums}.decision h3 a{text-decoration:none}.decision h3 small{font-size:.8rem;color:var(--muted)}.decision h4{margin-bottom:0}.decision td,.decision th{white-space:nowrap}.fact-value{max-height:22rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83rem}.decision p,#allocation p,#rotation p{max-width:80ch}.lookup:has(#fund-file:not(:empty)) #fund-file{margin-top:1rem;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.frame{display:block}.sidebar,.switch,.toolbar,.print-button,.comparison{display:none}main{padding:0}.section{break-inside:avoid;padding:22px 0}details{display:block}details>div{display:block}table{font-size:10px}td,th{padding:6px}body{font-size:11px}.topline{margin-bottom:15px}.chart{max-height:220px}.table-wrap{overflow:visible}a{color:inherit;text-decoration:none}h1{font-size:28px}h2{font-size:20px}}
 """
@@ -24,7 +25,7 @@ function allocation(){
  const rows=P.allocations[mode];$('allocation-bar').replaceChildren();$('allocation-legend').replaceChildren();$('allocation-body').replaceChildren();
  const totals={};rows.forEach(r=>totals[r.asset_class]=(totals[r.asset_class]||0)+r.weight);
  Object.entries(totals).forEach(([kind,weight])=>{const segment=el('div',undefined,'allocation-segment');segment.style.width=(weight*100)+'%';segment.style.backgroundColor=colors[kind]||'#aab8c7';segment.title=(labels[kind]||kind)+' '+pct(weight);$('allocation-bar').append(segment);const legend=el('span');const swatch=el('i',undefined,'swatch');swatch.style.backgroundColor=colors[kind]||'#aab8c7';legend.append(swatch,document.createTextNode((labels[kind]||kind)+' '+pct(weight)));$('allocation-legend').append(legend)});
- rows.forEach(r=>{const tr=el('tr'),name=el('td',r.name);name.append(el('span',r.fund_id==='UNINVESTED_CASH'?'保留现金，未自动购买货币基金':r.fund_id,'small'));if(r.blocked)name.append(el('span','存在申购限制','pill warn'));tr.append(name,el('td',pct(r.weight),'numeric'),el('td',money(r.budget_cents/100),'numeric'));$('allocation-body').append(tr)});
+ rows.forEach(r=>{const tr=el('tr'),name=el('td',r.name);name.append(el('span',r.fund_id==='UNINVESTED_CASH'?'保留现金，未自动购买货币基金':r.fund_id,'small'));if(r.fund_id!=='UNINVESTED_CASH'){const reason=el('a','查看选基依据');reason.href='#decision-'+r.fund_id;name.append(reason)}if(r.blocked)name.append(el('span','存在申购限制','pill warn'));tr.append(name,el('td',pct(r.weight),'numeric'),el('td',money(r.budget_cents/100),'numeric'));$('allocation-body').append(tr)});
  $('mode-note').textContent=mode==='strategy'?'战略权重是研究目标，受限部分尚不能按此执行。':'暂停、限额或未知状态的目标资金先留作客户现金；实际渠道仍需确认。';
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  const m=P.paths[mode].metrics;$('metric-return').textContent=pct(m.cumulative_return);$('metric-volatility').textContent=pct(m.annualized_volatility);$('metric-drawdown').textContent=pct(m.max_drawdown);chart();
@@ -51,16 +52,93 @@ function assets(){const code=$('exposure-fund').value,item=code==='portfolio'?P.
  if(!$('exposure-paths').children.length)$('exposure-paths').append(el('p','该范围尚无已核实的多层路径。','small'));
 }
 function fundTable(){const q=$('fund-search').value.trim().toLowerCase(),kind=$('fund-type').value;
- const rows=P.funds.filter(f=>(!kind||f.asset_class===kind)&&(!q||(f.fund_id+f.name+f.peer_group).toLowerCase().includes(q))).sort((a,b)=>{const value=f=>sortKey==='fund_id'?f.fund_id:sortKey==='fee'?f.annual_recurring_fee:f.metrics[sortKey];let x=value(a),y=value(b);if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*(sortAsc?1:-1)});
+ if(!q&&!kind){$('fund-count').textContent='输入或选择类别开始比较。';$('fund-body').replaceChildren();return}
+ const rows=P.funds.filter(f=>(!kind||f.asset_class===kind)&&(!q||(f.fund_id+f.name+f.peer_group+(peers[f.peer_group]||'')).toLowerCase().includes(q))).sort((a,b)=>{const value=f=>sortKey==='fund_id'?f.fund_id:sortKey==='fee'?f.annual_recurring_fee:f.metrics[sortKey];let x=value(a),y=value(b);if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*(sortAsc?1:-1)});
  $('fund-count').textContent='当前显示 '+rows.length+' / '+P.funds.length+' 只已取得详细数据的基金。';$('fund-body').replaceChildren();
  rows.forEach(f=>{const tr=el('tr'),check=el('input');check.type='checkbox';check.checked=selected.has(f.fund_id);check.setAttribute('aria-label','比较 '+f.name);check.addEventListener('change',()=>{if(check.checked&&selected.size>=3){check.checked=false;$('compare-message').textContent='最多同时比较3只基金；请先取消一只。';return}check.checked?selected.add(f.fund_id):selected.delete(f.fund_id);compare()});const td=el('td');td.append(check);const name=el('td',f.name);name.append(el('span',f.fund_id+' / '+(labels[f.asset_class]||f.asset_class),'small'));tr.append(td,name,el('td',pct(f.metrics.cumulative_return),'numeric'),el('td',pct(f.metrics.max_drawdown),'numeric'),el('td',pct(f.annual_recurring_fee),'numeric'),el('td',f.subscription.subscription_status==='open'?'采集时开放':f.subscription.subscription_status==='limited'?'有限额':f.subscription.subscription_status==='suspended'?'暂停申购':'待确认'));$('fund-body').append(tr)});
 }
 function compare(){$('compare-message').textContent='';$('comparison').replaceChildren();if(!selected.size)return;const table=el('table'),thead=el('thead'),head=el('tr');head.append(el('th','比较项目'));const funds=[...selected].map(code=>P.funds.find(f=>f.fund_id===code));funds.forEach(f=>head.append(el('th',f.name)));thead.append(head);table.append(thead);const body=el('tbody');[['同类分组',f=>peers[f.peer_group]||f.peer_group],['区间收益',f=>pct(f.metrics.cumulative_return)],['年化波动',f=>pct(f.metrics.annualized_volatility)],['历史最大回撤',f=>pct(f.metrics.max_drawdown)],['已披露经常性年费率',f=>pct(f.annual_recurring_fee)],['具体证券穿透覆盖',f=>pct(f.lookthrough.resolved_nav_weight)]].forEach(([label,fn])=>{const row=el('tr');row.append(el('td',label));funds.forEach(f=>row.append(el('td',fn(f))));body.append(row)});table.append(body);const wrap=el('div',undefined,'table-wrap');wrap.append(table);$('comparison').append(wrap,el('p','分组、指数、久期或份额不同时，不能直接按收益高低判断优劣。同一底层资产的多只基金不代表新增分散。','small'))}
-function catalogue(){const q=$('catalogue-search').value.trim().toLowerCase(),rows=P.catalogue.filter(f=>!q||(f.fund_id+f.name+f.source_type).toLowerCase().includes(q));$('catalogue-count').textContent='匹配 '+rows.length+' 条，展示前100条。目录包含不同份额，不代表都可买或已完成研究。';$('catalogue-body').replaceChildren();const ids=new Set(P.funds.map(f=>f.fund_id));rows.slice(0,100).forEach(f=>{const tr=el('tr');tr.append(el('td',f.fund_id),el('td',f.name),el('td',f.source_type),el('td',ids.has(f.fund_id)?'本次有详细数据':'仅目录，需补充数据'));$('catalogue-body').append(tr)})}
+const directory = new Map(P.catalogue.map(f=>[f.fund_id,f]));
+const files = new Map(P.funds.map(f=>[f.fund_id,f]));
+for(const f of P.funds)if(!directory.has(f.fund_id))directory.set(f.fund_id,f);
+function external(url,label){
+ const link=el('a',label);
+ try{const parsed=new URL(url);if(!['https:','http:'].includes(parsed.protocol))return el('span',label);link.href=parsed.href}
+ catch{return el('span',label)}
+ link.target='_blank';link.rel='noopener noreferrer';return link;
+}
+function sourceMenu(code){
+ const menu=el('div',undefined,'source-menu');
+ for(const [key,label] of [['jbgk','概况与投资范围'],['jjjz','历史净值'],['jjjl','基金经理'],['jjfl','费率与申赎'],['ccmx','披露持仓'],['jjgg','管理人公告']])
+  menu.append(external('https://fundf10.eastmoney.com/'+key+'_'+code+'.html',label));
+ return menu;
+}
+function fieldList(items){
+ const dl=el('dl',undefined,'file-fields');
+ for(const [label,value] of items){const block=el('div');block.append(el('dt',label),el('dd',value??'未取得'));dl.append(block)}
+ return dl;
+}
+function dataTable(headers,rows){
+ const wrap=el('div',undefined,'table-wrap'),tab=el('table'),head=el('thead'),tr=el('tr'),body=el('tbody');
+ for(const h of headers)tr.append(el('th',h));head.append(tr);
+ for(const values of rows){const row=el('tr');for(const value of values)row.append(el('td',value??'—'));body.append(row)}
+ tab.append(head,body);wrap.append(tab);return wrap;
+}
+function disclosure(title,child){const node=el('details');node.append(el('summary',title),child);return node}
+function showFile(entry){
+ const panel=$('fund-file'),code=entry.fund_id,f=files.get(code);
+ panel.replaceChildren(el('h3',entry.name+'　'+code),sourceMenu(code));
+ if(!f){panel.append(el('p','公开目录收录 · '+(entry.source_type||'类型待核对')+'。以上链接联网打开该份额的公开资料。完整历史、费用和可买条件尚未纳入本次统一测算。','note'));return}
+ const detail=f.file||{},profile=detail.profile||{};
+ panel.append(el('p','本次研究池 · '+(peers[f.peer_group]||f.peer_group)+' · 净值截至 '+f.metrics.end_date,'small'));
+ const summary=fieldList([['管理人',profile['基金管理人']],['基金经理',profile['基金经理人']],['成立日期 / 规模',profile['成立日期/规模']],
+  ['净资产规模与披露日',profile['净资产规模']],['跟踪标的',profile['跟踪标的']],['合同业绩比较基准',profile['业绩比较基准']],
+  ['管理 / 托管 / 销售服务费率',['管理费率','托管费率','销售服务费率'].map(k=>profile[k]??'未取得').join(' / ')],
+  ['披露申赎状态',f.subscription.source_text],['区间总回报',pct(f.metrics.cumulative_return)],['年化波动 / 最大回撤',pct(f.metrics.annualized_volatility)+' / '+pct(f.metrics.max_drawdown)]]);
+ panel.append(summary);
+ const win=detail.technical?.windows||{};
+ if(Object.keys(win).length)panel.append(dataTable(['总回报窗口','起点','终点','区间涨跌'],Object.entries(win).map(([k,v])=>[k+'个共同观测期',v.start_date,f.metrics.end_date,pct(v.return)])));
+ if(detail.total_return_index?.length===P.dates.length){
+  const download=el('button','下载复算净值序列 CSV');
+  download.addEventListener('click',()=>{
+   const csv=['date,total_return_index',...P.dates.map((date,i)=>date+','+detail.total_return_index[i])].join('\r\n');
+   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=el('a');
+   a.href=url;a.download=code+'-total-return.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  panel.append(download,el('p','CSV 提供共同观测日与含分红再投资的总回报指数。货币基金按万份收益复利，可用同一序列重算区间收益、波动、回撤和均线。','small'));
+ }
+ if(detail.manager_history)panel.append(disclosure('历任基金经理',dataTable(detail.manager_history.columns,detail.manager_history.rows)));
+ if(detail.fee_tables?.length){const fee=el('div');for(const t of detail.fee_tables)fee.append(dataTable(t.columns.map(k=>/^\d+$/.test(k)?'':k),t.rows));panel.append(disclosure('费用、确认时间与渠道费率原表',fee))}
+ panel.append(el('p','已穿透至具体证券或合约的比例 '+pct(f.lookthrough.resolved_nav_weight)+'。','small'));
+ if(f.lookthrough.securities.length)panel.append(disclosure('披露资产与占原基金净值比例',dataTable(['底层资产','披露日','占原基金净值'],f.lookthrough.securities.map(s=>[s.name,s.as_of_date,pct(s.nav_weight)]))));
+ if(detail.industry?.length)panel.append(disclosure('直接披露行业配置',dataTable(['来源行业类别','披露日','占净值'],detail.industry.map(s=>[s['行业类别'],s['截止时间'],s['占净值比例']==null?'未取得':s['占净值比例']+'%']))));
+ if(detail.report_source?.source_url)panel.append(external(detail.report_source.source_url,'打开管理人季报原文'));
+ const note=document.getElementById('decision-'+code);if(note){const link=el('a','阅读本次入选理由与同类对照');link.href='#decision-'+code;const para=el('p');para.append(link);panel.append(para)}
+}
+function catalogue(){
+ const q=$('catalogue-search').value.trim().toLowerCase(),list=$('catalogue-body'),panel=$('fund-file');
+ list.replaceChildren();panel.replaceChildren();
+ if(!q){$('catalogue-count').textContent='可检索 '+P.catalogue.length.toLocaleString()+' 条公开基金与份额记录。输入代码直接打开档案。';return}
+ if(directory.has(q)){$('catalogue-count').textContent='已匹配基金代码';showFile(directory.get(q));return}
+ const rows=Array.from(directory.values()).filter(f=>(f.fund_id+f.name+(f.source_type||'')).toLowerCase().includes(q));
+ $('catalogue-count').textContent=rows.length?'匹配 '+rows.length+' 条，显示前 '+Math.min(8,rows.length)+' 条。选择一只查看资料。':'本次目录没有匹配项，可核对代码或到公开平台查询。';
+ if(!rows.length){list.append(external('https://so.eastmoney.com/web/s?keyword='+encodeURIComponent(q),'搜索东方财富公开资料'));return}
+ for(const entry of rows.slice(0,8)){
+  const select=el('a',entry.name+'　'+entry.fund_id);
+  select.href='#fund-'+entry.fund_id;list.append(select);
+ }
+}
+function openFromHash(){
+ const code=/^#fund-([0-9]{6})$/.exec(location.hash)?.[1];
+ if(!code||!directory.has(code))return;
+ $('catalogue-search').value=code;catalogue();$('lookup').scrollIntoView();
+}
+window.addEventListener('hashchange',openFromHash);
+document.addEventListener('click',event=>{const a=event.target.closest('a');if(a?.hash&&a.getAttribute('href')===location.hash&&/^#fund-/.test(location.hash))openFromHash()});
 function rotation(){const score=$('rotation-mode').value==='score',rows=[...P.rotation.sectors].sort((a,b)=>score?b.relative_strength_score-a.relative_strength_score:b.relative_momentum_63-a.relative_momentum_63).slice(0,10);$('sector-bars').replaceChildren();const max=Math.max(...rows.map(r=>Math.abs(score?r.relative_strength_score:r.relative_momentum_63)),.01);rows.forEach(r=>{const value=score?r.relative_strength_score:r.relative_momentum_63,row=el('div',undefined,'asset-row'),label=el('div',r.name||r.sector_id,'asset-label');label.append(el('small',r.watchlist_eligible?'通过趋势观察条件':'未通过趋势观察条件'));const track=el('div',undefined,'asset-track'),fill=el('div',undefined,'asset-fill');fill.style.width=Math.abs(value)/max*100+'%';fill.style.backgroundColor=value<0?'#a4314b':'#167d9a';track.append(fill);row.append(label,track,el('div',score?value.toFixed(1):pct(value),'numeric'));$('sector-bars').append(row)})}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;allocation()}));document.querySelectorAll('[data-metric]').forEach(b=>b.addEventListener('click',()=>{metric=b.dataset.metric;chart()}));
 document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{sortAsc=sortKey===b.dataset.sort?!sortAsc:true;sortKey=b.dataset.sort;fundTable()}));
 $('fund-search').addEventListener('input',fundTable);$('fund-type').addEventListener('change',fundTable);$('exposure-fund').addEventListener('change',assets);$('catalogue-search').addEventListener('input',catalogue);$('rotation-mode').addEventListener('change',rotation);$('print-report').addEventListener('click',()=>window.print());
-allocation();assets();fundTable();catalogue();rotation();
+allocation();assets();fundTable();catalogue();rotation();openFromHash();
 })();
 """

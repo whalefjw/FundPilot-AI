@@ -134,6 +134,16 @@ class RotationTests(unittest.TestCase):
         self.assertEqual(down["relative_strength_score"], 0)
         self.assertFalse(down["watchlist_eligible"])
 
+    def test_previous_rank_ignores_later_price_moves(self):
+        data = self.fixture()
+        # A sharp decline after the comparison date reverses the current rank only.
+        prices = data["sectors"][0]["values"]
+        prices[-21:] = [prices[-22] * .01] * 21
+        result = self.run_fixture(data)
+        self.assertEqual(result["prior_rank_date"], data["dates"][-22])
+        up = next(row for row in result["sectors"] if row["sector_id"] == "UP")
+        self.assertEqual((up["prior_rank"], up["rank"]), (1, 2))
+
     def test_ties_do_not_favor_an_alphabetic_sector(self):
         data = self.fixture()
         for sector in data["sectors"]:

@@ -1,6 +1,6 @@
 # Codex 本地插件使用教程
 
-本项目使用 `fundpilot@fundpilot-local`，当前版本0.5.1。插件是Skills、角色合同、提示词和Python runtime的组合，没有额外MCP服务器，不依赖Kimi Code。模型调用使用本机Codex已登录配置；完整研究输出report.html。
+本项目使用 `fundpilot@fundpilot-local`，当前版本0.6.1。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。
 
 ## 第一步：安装或刷新
 
@@ -13,7 +13,7 @@ codex plugin add fundpilot@fundpilot-local --json
 codex plugin list --marketplace fundpilot-local --json
 ```
 
-marketplace已添加时只需刷新plugin。当前聊天不保证热加载新技能，后续会话在插件/技能选择器中选择FundPilot即可。本机已安装0.5.1。
+marketplace已添加时只需刷新plugin。后续会话可在插件或技能选择器中选择FundPilot。本机已安装0.6.1。
 
 ## 第二步：在入口后输入本次需求
 

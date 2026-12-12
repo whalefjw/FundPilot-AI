@@ -12,8 +12,18 @@ const report=path.resolve(process.argv[3]),output=path.resolve(process.argv[4]);
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())});
  await page.goto(pathToFileURL(report).href);
- await page.waitForFunction(()=>document.querySelectorAll('#fund-body tr').length>0);
- const count=await page.locator('#fund-body tr').count();
+ await page.waitForFunction(()=>document.querySelector('#catalogue-count')?.textContent.includes('可检索'));
+ if(await page.locator('#fund-body tr,#catalogue-body a').count())throw Error('Unrequested directory listing on load');
+ const decisions=await page.locator('#decisions article').count();
+ if(decisions!==await page.locator('#allocation-body tr').count())throw Error('Missing decision note');
+ if(process.argv.includes('--course-reviewed')){
+  const gold=await page.locator('#decision-002610').innerText(),sectors=await page.locator('#rotation').innerText();
+  if(!gold.includes('19.1956%')||!gold.includes('19.1968%'))throw Error('Fee versus volatility counterexample absent');
+  if(!['-45.26%','-36.40%','-23.14%'].every(v=>sectors.includes(v)))throw Error('Full-window losses absent');
+  if(!(await page.locator('.status').innerText()).includes('已独立审核'))throw Error('Review status absent');
+  const text=await page.locator('#allocation').innerText();
+  if(!text.includes('10.24%')||!text.includes('26.55%'))throw Error('Weight scenario or bond overlap absent');
+ }
  if(!await page.locator('#history-chart .curve').count())throw Error('No historical chart');
  await page.screenshot({path:path.join(output,'desktop.png')});
  await page.getByRole('button',{name:'当前资金安排',exact:true}).click();
@@ -29,9 +39,22 @@ const report=path.resolve(process.argv[3]),output=path.resolve(process.argv[4]);
  await page.locator('#exposure-fund').selectOption('110020');
  await page.locator('#exposure details summary').click();
  const paths=await page.locator('#exposure-paths .path').count();
- await page.locator('#directory summary').click();
- await page.locator('#catalogue-search').fill('110020');
- const catalogueMatches=await page.locator('#catalogue-body tr').count();
+ await page.locator('#decision-110020 h3 a').click();
+ const file=page.locator('#fund-file');
+ await file.getByText('余海燕、庞亚平',{exact:true}).waitFor();
+ if(!(await file.innerText()).includes('沪深300指数'))throw Error('Detailed fund profile missing');
+ const download=page.waitForEvent('download');
+ await file.getByRole('button',{name:'下载复算净值序列 CSV'}).click();
+ const csv=fs.readFileSync(await (await download).path(),'utf8').trim().split(/\r?\n/);
+ if(csv.length<128||!csv[1].startsWith('2023-01-03,'))throw Error('NAV download missing dates');
+ await page.locator('#catalogue-search').fill('000620');
+ if(!await file.getByRole('link',{name:'费率与申赎'}).count()||!(await file.innerText()).includes('易方达现金增利'))throw Error('Catalogue-only lookup failed');
+ if(await file.getByRole('link',{name:'费率与申赎'}).getAttribute('href')!=='https://fundf10.eastmoney.com/jjfl_000620.html')throw Error('Wrong share class in link');
+ await page.locator('#catalogue-search').fill('999999xyz');
+ if(!(await page.locator('#catalogue-count').innerText()).includes('没有匹配'))throw Error('Missing empty state');
+ await page.locator('#catalogue-search').fill('沪深300');
+ if(await page.locator('#catalogue-body a').count()>8)throw Error('Unbounded results');
+ await page.locator('#catalogue-search').fill('');
  await page.locator('#rotation-mode').selectOption('relative');
  await page.locator('#rotation-mode').selectOption('score');
  const sectorScores=await page.locator('#sector-bars .numeric').allTextContents();
@@ -41,7 +64,8 @@ const report=path.resolve(process.argv[3]),output=path.resolve(process.argv[4]);
  await page.locator('h1').scrollIntoViewIfNeeded();
  await page.screenshot({path:path.join(output,'mobile.png')});
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
- const result={report:path.basename(report),detailedFundRows:count,linkedPathRows:paths,catalogueSearchMatches:catalogueMatches,
+ const result={report:path.basename(report),decisionNotes:decisions,linkedPathRows:paths,downloadedNAVRows:csv.length-1,
+  quietInitialDirectory:true,deepLink:true,directoryOnlyCode:true,unknownCode:true,
   desktopViewport:[1440,1000],mobileViewport:[390,844],mobileOverflow:overflow,consoleErrors:errors,externalRequests:requests,
   allocationToggle:true,drawdownToggle:true,fundSearch:true,twoFundComparison:true,industryMetricToggle:true};
  fs.writeFileSync(path.join(output,'browser-check.json'),JSON.stringify(result,null,2)+'\n');
