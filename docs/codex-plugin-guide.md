@@ -1,6 +1,6 @@
 # Codex 本地插件使用教程
 
-本项目使用 `fundpilot@fundpilot-local`，当前版本0.10.0。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。查看[第十步履历与同类取舍](step10-guide.md)了解经理任期、滚动对照和独立复算。查看[第九步数据准备与买入条件](step9-guide.md)了解市场、行业和产品的三层检查。
+本项目使用 `fundpilot@fundpilot-local`，当前版本0.11.0。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。查看[第十一步个人配置命令](step11-guide.md)了解已有持仓和现金预算计算。查看[第十步履历与同类取舍](step10-guide.md)了解经理任期、滚动对照和独立复算。查看[第九步数据准备与买入条件](step9-guide.md)了解市场、行业和产品的三层检查。
 
 ## 第一步：安装或刷新
 
@@ -17,9 +17,9 @@ marketplace已添加时只需刷新plugin。后续会话可在插件或技能选
 
 ## 第二步：在入口后输入本次需求
 
-CLI 输入 `/skills` 选择 FundPilot 的 **start**，或通过 `$` 菜单提及 Skill；桌面使用插件/技能选择器。选择后写自然语言，不必编辑 JSON。例如：
+CLI 输入 `/skills` 选择 FundPilot 的 **start** 或 **allocation**，或通过 `$` 菜单提及 Skill；桌面使用插件/技能选择器。选择后写自然语言，不必编辑 JSON。例如：
 
-> 课程验证案例：可投资10万元，期限5年，中等风险，5%资金用于应急，历史回撤达到15%时复核，单只基金不超过30%。请分析基金和板块，并给出配置草稿。
+> 课程示例。总资产46万元，负债6万元，现金18万元，另外有000051市值2万元和006409市值1万元。应急留4万元，预留还本2万元，其他支出3万元。这次最多再投7万元，期限4年，进取型，亏1.2万元时复核。请生成配置报告。
 
 正式使用时写真实客户参数，不必沿用示例。回撤阈值用于历史风险复核，不能理解为保证未来最多亏损15%。只写“帮我选基金”时，入口会追问金额、期限、风险偏好、流动性和回撤复核阈值。
 
@@ -29,7 +29,7 @@ CLI 输入 `/skills` 选择 FundPilot 的 **start**，或通过 `$` 菜单提及
 
 ## 第三步：观察一次完整运行
 
-start Skill 提取需求，保存原文与结构化 intake 到项目 `runs/`，然后调用插件内的 Python 工具。参数不是拼接成 shell 代码。Controller 依次执行：
+start Skill 提取需求，保存去除身份信息的输入摘要与结构化 intake 到项目 `runs/`，然后调用插件内的 Python 工具。参数不是拼接成 shell 代码。Controller 依次执行：
 
 ```mermaid
 flowchart TD
@@ -52,7 +52,8 @@ flowchart TD
 在项目源码中执行的等价命令如下，模型侧可使用已安装插件的 `scripts/fundpilot_tools.py`：
 
 ```powershell
-python scripts/run_workflow.py start --run-dir runs/my-research --request examples/requests/verification_request.json
+python scripts/run_workflow.py profile --request examples/requests/account-verification.json
+python scripts/run_workflow.py start --run-dir runs/my-research --request examples/requests/account-verification.json
 python scripts/run_workflow.py status --run-dir runs/my-research
 python scripts/run_workflow.py pause --run-dir runs/my-research
 python scripts/run_workflow.py resume --run-dir runs/my-research
@@ -84,7 +85,7 @@ python scripts/run_workflow.py accept --run-dir runs/my-research --confirm-human
 | data | 核对真实来源、口径、日期和缺口 |
 | rotation | 先筛选行业，再核对候选代码、份额、跟踪标的及对应持仓 |
 | selection | 同类基金费用、风险、经理和持仓比较 |
-| allocation | 解释战略候选、预算、相关性与执行条件 |
+| allocation | 接收资产、持仓、期限与风险偏好，生成个人配置清单，解释战略候选、预算及执行条件 |
 | review | 独立审阅，列出必修问题与一般改进 |
 
 角色合同见 `plugins/fundpilot/references/roles.md`；提示词在 `prompts/`；Skills 在 `skills/`；确定性工具在 `src/fundpilot/`。修改核心后必须重新 build 和刷新插件，不能假定缓存自动更新。

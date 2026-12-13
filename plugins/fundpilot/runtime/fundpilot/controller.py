@@ -322,9 +322,9 @@ def run(folder, runner=None):
 
 def main(argv=None, project_root=None, plugin_root=None):
     parser = argparse.ArgumentParser(description="FundPilot real-data workflow")
-    parser.add_argument("action", choices=("start", "resume", "status", "pause", "cancel", "accept"))
+    parser.add_argument("action", choices=("profile", "start", "resume", "status", "pause", "cancel", "accept"))
     parser.add_argument("--project-root", type=Path, default=project_root)
-    parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--request", type=Path)
     parser.add_argument("--max-rounds", type=int, default=3)
@@ -334,6 +334,20 @@ def main(argv=None, project_root=None, plugin_root=None):
     args = parser.parse_args(argv)
     try:
         root = Path(args.project_root).resolve() if args.project_root else None
+        if args.action == "profile":
+            if not args.request:
+                parser.error("profile requires --request")
+            req = normalize_request(load_json(args.request))
+            if "account_cents" not in req:
+                raise ValidationError("请按个人配置入口提供 account")
+            a = req["account_cents"]
+            print(json.dumps({"amounts_cny": {k: a[k]/100 for k in (
+                "net_assets", "protected", "shortfall", "investable_cash", "held", "capital", "loss_budget")},
+                "holdings_cny": {k: v/100 for k,v in a["holdings"].items()},
+                "horizon_tier": a["horizon_tier"]}, ensure_ascii=True, indent=2))
+            return 0
+        if not args.run_dir:
+            parser.error("--run-dir is required")
         if args.action == "start":
             if root is None or args.request is None:
                 parser.error("start requires project-root and request; use the plugin start Skill for intake")

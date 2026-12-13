@@ -1,0 +1,89 @@
+{
+  "course_examples_only": true,
+  "request_sha256": "c8d232b5fe63f315a70d6f634135527c15e899be6dd2d7a37e30eae97a21d4c5",
+  "snapshot_sha256": "5bcd1772fc5432df00ed61c0295193d2b98fc8036250df83874099b5fb2b4866",
+  "amounts_unit": "CNY",
+  "method": "deterministic recalculation, no separate model review of alternative scenarios",
+  "scenarios": [
+    {
+      "years": 5,
+      "loss_budget": 15000,
+      "tier": "moderate",
+      "pauses": [],
+      "buy_total": 68000.0,
+      "cash_left": 12000.0,
+      "trial_drawdown": 0.12052379770059363,
+      "after_drawdown": 0.12052379770059363,
+      "purchases": {
+        "110020": 17000.0,
+        "006409": 16000.0,
+        "006491": 20000.0,
+        "050025": 0.0,
+        "002610": 10000.0,
+        "000198": 5000.0,
+        "000051": 0.0
+      }
+    },
+    {
+      "years": 2,
+      "loss_budget": 15000,
+      "tier": "conservative",
+      "pauses": [],
+      "buy_total": 78072.29,
+      "cash_left": 1927.71,
+      "trial_drawdown": 0.05259666322036627,
+      "after_drawdown": 0.05259666322036627,
+      "purchases": {
+        "110020": 0.0,
+        "006409": 17028.11,
+        "006491": 20883.53,
+        "006484": 20883.54,
+        "050025": 0.0,
+        "002610": 4819.28,
+        "000198": 14457.83,
+        "000051": 0.0
+      }
+    },
+    {
+      "years": 5,
+      "loss_budget": 10000,
+      "tier": "conservative",
+      "pauses": [],
+      "buy_total": 78072.29,
+      "cash_left": 1927.71,
+      "trial_drawdown": 0.05259666322036627,
+      "after_drawdown": 0.05259666322036627,
+      "purchases": {
+        "110020": 0.0,
+        "006409": 17028.11,
+        "006491": 20883.53,
+        "006484": 20883.54,
+        "050025": 0.0,
+        "002610": 4819.28,
+        "000198": 14457.83,
+        "000051": 0.0
+      }
+    },
+    {
+      "years": 5,
+      "loss_budget": 11800,
+      "tier": "moderate",
+      "pauses": [
+        "现有或拟补仓组合的历史回撤超过复核线"
+      ],
+      "buy_total": 0.0,
+      "cash_left": 80000.0,
+      "trial_drawdown": 0.12052379770059363,
+      "after_drawdown": 0.036827443967132445,
+      "purchases": {
+        "110020": 0.0,
+        "006409": 0.0,
+        "006491": 0.0,
+        "050025": 0.0,
+        "002610": 0.0,
+        "000198": 0.0,
+        "000051": 0.0
+      }
+    }
+  ]
+}

@@ -7,6 +7,9 @@ def render(evidence, research, review):
              "数据：真实公开数据。" if real else "数据：历史模拟演示。",
              "状态：独立审核后的待人工验收草稿；不执行交易。", "",
              f"研究快照日期：{evidence['as_of_date']}。", ""]
+    if "client.topups" in evidence.get("facts", {}):
+        from .html_account import markdown
+        lines += markdown(evidence["facts"])
     for title, key in (("客户需求与适配", "client_fit"), ("市场环境", "market_view"),
                        ("板块轮动", "rotation_view"), ("配置方案与备选", "allocation_view")):
         lines += ["## " + title, "", research[key], ""]
@@ -21,7 +24,7 @@ def render(evidence, research, review):
             lines += ["| 基金 | 采集时申购状态 | 披露日限额（元） |", "| --- | --- | --- |"]
             for code, item in execution["barriers"].items():
                 lines.append(f"| {code} | {item['source_text']} | {item['published_daily_cap_cny'] if item['published_daily_cap_cny'] is not None else '未披露'} |")
-            lines += ["", f"受影响目标权重：{execution['affected_target_weight']:.2%}。暂停申购的部分不得提交申购，限额不得视为允许一次买满。相应资金先保留为客户现金，待恢复开放或另行研究、审核替代方案。这里的现金安排尚未纳入上文目标组合历史指标。", ""]
+            lines += ["", f"受影响目标权重：{execution['affected_target_weight']:.2%}。暂停申购的部分不得提交申购，限额不得视为允许一次买满。相应新增预算先保留为客户现金，不影响已持有份额，待恢复开放或另行研究、审核替代方案。这里的现金安排尚未纳入上文目标组合历史指标。", ""]
         else:
             lines += ["采集时未发现候选基金的申购限制；这不保证客户渠道当前可买。", ""]
     lines += ["## 主张与依据", ""]

@@ -8,6 +8,7 @@ import subprocess
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from .account import balance_sheet, choose_template, topups
 from .cli import analyze, sha256
 from .data import FundSeries, load_dataset
 from .decision_analysis import equity_to_bonds, quarter_peers, sector_connections
@@ -31,7 +32,14 @@ POLICIES = {
 CORE_PEERS = {"csi300", "policy_bank_1_3y", "policy_bank_7_10y", "sp500", "gold", "money_market"}
 
 
-def normalize_request(intake):
+def normalize_request(intake, tier=None):
+    account = None
+    if "account" in intake:
+        account = balance_sheet(intake)
+        intake = dict(intake, capital=account["capital"]/100, liquidity_reserve_ratio=0,
+                      historical_drawdown_review_threshold=account["loss_budget"]/account["capital"])
+    elif any(field in intake for field in ("holdings","total_assets","liabilities","cash","loss_budget")):
+        raise ValidationError("资产及持仓须完整填写到 account，不可忽略持仓")
     if intake.get("unsupported_constraints"):
         raise ValidationError("Unsupported client constraints must be resolved, not silently ignored")
     required = ("capital", "investment_horizon_years", "risk_preference", "liquidity_reserve_ratio",
@@ -44,7 +52,8 @@ def normalize_request(intake):
         raise ValidationError("Unknown risk profile; ask the client rather than infer it")
     if "is_fictional" in intake and not isinstance(intake["is_fictional"], bool):
         raise ValidationError("is_fictional must be a boolean")
-    targets = dict(POLICIES[risk])
+    effective = tier or (account["horizon_tier"] if account else risk)
+    targets = dict(POLICIES[effective])
     reserve = float(intake["liquidity_reserve_ratio"])
     if not 0 <= reserve < 1:
         raise ValidationError("Liquidity reserve must be in [0,1)")
@@ -82,6 +91,8 @@ def normalize_request(intake):
         if not isinstance(intake["focus_fund_codes"], list) or any(not isinstance(code,str) or not re.fullmatch(r"\d{6}",code) for code in intake["focus_fund_codes"]):
             raise ValidationError("Focus funds must be a list of six-digit code strings")
         request["focus_fund_codes"] = intake["focus_fund_codes"]
+    if account:
+        request.update(account_cents=account, effective_risk=effective)
     validate_request(request)
     return request
 
@@ -133,7 +144,10 @@ def prepare_real(snapshot, run_dir, intake):
     if not 0 <= (research_day - date.fromisoformat(dataset.manifest["as_of_date"])).days <= 7:
         raise ValidationError("Real NAV snapshot is stale or future-dated; collect a new snapshot")
     profiles = {file.stem: load_json(file) for file in (snapshot / "funds").glob("*.json")}
-    candidate = candidate_for(dataset, profiles, request)
+    if "account_cents" in request:
+        request, candidate = choose_template(dataset, profiles, request, intake, normalize_request, candidate_for)
+    else:
+        candidate = candidate_for(dataset, profiles, request)
     dump_json(run_dir / "normalized-request.json", request)
     dump_json(run_dir / "candidate.json", candidate)
     calculations, _ = analyze(run_dir / "normalized-request.json", run_dir / "candidate.json", snapshot / "manifest.json")
@@ -278,6 +292,11 @@ def prepare_real(snapshot, run_dir, intake):
             return tuple(int(number) for number in numbers[:3])
         ordered = sorted(rows, key=period, reverse=True)
         facts[f"macro.{name}.recent_source_rows"] = ordered[:3]
+    if "account_cents" in request:
+        facts["client.account"] = request["account_cents"]
+        facts["client.topups"] = topups(request, presentation, dataset.series)
+        facts["portfolio.execution_conditions"]["action"] = (
+            "Strategic barriers apply to new subscriptions only. Preserve holdings. Use client.topups for all amounts.")
     facts["client.request"] = request
     facts["scope.missing_data"] = ["customer_channel_specific_transaction_costs", "complete_ETF_lookthrough",
                                    "daily_industry_valuations_and_crowding", "historical_point_in_time_constituents"]

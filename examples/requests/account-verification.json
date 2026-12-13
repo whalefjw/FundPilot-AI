@@ -1,0 +1,26 @@
+{
+  "request_id": "account-example-20261213",
+  "is_fictional": true,
+  "account": {
+    "total_assets": 350000,
+    "liabilities": 80000,
+    "cash": 135000,
+    "emergency": 30000,
+    "debt_due": 15000,
+    "planned_spending": 10000,
+    "holdings": {
+      "110020": 8000,
+      "000051": 5000,
+      "006409": 4000,
+      "050025": 3000
+    },
+    "loss_budget": 15000
+  },
+  "investment_horizon_years": 5,
+  "risk_preference": "moderate",
+  "max_single_fund_weight": 0.3,
+  "exchange_etf_access": true,
+  "sector_budget_ratio": 0.05,
+  "sector_loss_budget_ratio": 0.01,
+  "original_request_text": "课程验证示例。总资产35万元，负债8万元，现金13.5万元，预留应急金3万元、到期债务本金1.5万元和其他计划开支1万元。现有基金市值110020为8000元，000051为5000元，006409为4000元，050025为3000元。剩余现金都可用于本次配置，保留已有持仓。期限5年，中等风险，亏损1.5万元时复核，单只不超过30%。能买场内ETF，行业配置上限5%，单行业压力亏损预算1%，均以配置本金为基数。"
+}

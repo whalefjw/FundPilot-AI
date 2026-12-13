@@ -31,6 +31,9 @@ def investor_sections(evidence):
                f'{"样本已超线，先重新评估风险承受力。" if risk["threshold_breached"] else "样本内未超线，未来仍可能突破。"}</p></article>'
                f'<article><h3>行业资金从哪里来</h3><p>{personal}。行业上限{pct(request.get("sector_budget_ratio"))}，'
                '只从境内股票份额调入，保留债券、海外和应急资金预算。</p></article></div>')
+    if "client.topups" in facts:
+        summary = (f'<section id="verdict" class="section investor-intro"><h2>完整战略组合的历史对照</h2>'
+                   f'<p>{action} 以下从零建仓的假设情景均未计入已有持仓。个人预算见<a href="#account">配置清单</a>。</p>')
     def performance(label, m):
         return [label, pct(m.get("annualized_return")),pct(m["cumulative_return"]),pct(m["max_drawdown"])]
     paths = [performance("核心战略",strategic),performance("申购受限部分留现金",temporary)]

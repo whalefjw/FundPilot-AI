@@ -1,6 +1,6 @@
 interface:
   display_name: "FundPilot allocation"
-  short_description: "Fund research with checked evidence"
+  short_description: "个人配置与逐只基金补买清单"
 policy:
   products:
     - CODEX

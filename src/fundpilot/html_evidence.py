@@ -74,7 +74,7 @@ def allocation_note(evidence):
     cap = request["constraints"]["max_single_fund_weight"]
     threshold = request["historical_drawdown_review_threshold"]
     scenario = facts.get("portfolio.equity_to_bonds_scenario")
-    risk = {"moderate": "中等", "conservative": "保守", "growth": "进取"}[request["risk_preference"]]
+    risk = {"moderate": "中等", "conservative": "保守", "growth": "进取"}[request.get("effective_risk", request["risk_preference"])]
     rows = []
     for kind, (name, role) in ROLES.items():
         members = [f for f in p["allocations"]["strategy"] if f["asset_class"] == kind]
@@ -85,8 +85,8 @@ def allocation_note(evidence):
         split = f" 单只上限{cap:.0%}，该类等分给{len(members)}只，每只{members[0]['weight']:.1%}。" if len(members) > 1 else ""
         rows.append([name, percentage(weight), role + split, pp(contribution)])
     status = "超过复核线，需要重新核对风险承受能力" if target["max_drawdown"] > threshold else "低于复核线，未来仍可能突破"
-    note = (f'<h3>权重从哪里来</h3><p>本次输入期限{request["investment_horizon_years"]:g}年、{risk}风险偏好、'
-            f'期初流动性需求{request["liquidity_reserve_ratio"]:.0%}。各类预算来自对应风险档的预设模板，'
+    note = (f'<h3>权重从哪里来</h3><p>本次输入期限{request["investment_horizon_years"]:g}年、采用{risk}档、'
+            f'组合内额外预留比例{request["liquidity_reserve_ratio"]:.0%}。各类预算来自对应风险档的预设模板，'
             f'再考虑流动性需求、排除项和单只上限。样本最大回撤{target["max_drawdown"]:.2%}，相对输入的{threshold:.2%}复核线，{status}。</p>')
     note += table(["资金用途", "期初权重", "承担的任务与风险", "对区间组合收益的贡献"], rows)
     note += f'<p class="small">贡献等于期初权重乘以该基金区间总回报，加总为组合收益{target["cumulative_return"]:.2%}。净值区间 {target["start_date"]} 至 {target["end_date"]}，期初买入并持有。</p>'
@@ -194,7 +194,7 @@ def fund_decisions(evidence, assessments=None):
             sec = securities[0]
             parts.append(f'<p><strong>主要风险敞口。</strong>{escape(sec["as_of_date"])}披露的可识别资产中，{escape(sec["name"])}占原基金净值{sec["nav_weight"]:.2%}；本次穿透覆盖{fund["lookthrough"]["resolved_nav_weight"]:.2%}。下一期报告若显示目标或持仓结构变化，需复核该基金承担的任务。</p>')
         parts.append(f'<p><strong>申赎条件。</strong>{escape(fund["subscription"]["source_text"])}。' +
-                     ('受限目标资金单列为客户现金，重新开放或复核可行替代后再决策。' if fund["subscription"]["subscription_status"] != "open"
+                     ('受限的新增资金单列为客户现金，重新开放或复核可行替代后再决策。' if fund["subscription"]["subscription_status"] != "open"
                       else '实际下单前核实渠道费用、额度与到账时间。') + '</p>')
         parts.append('<p class="small">核对资料　' + fund_sources(fund) + '</p></article>')
         notes.append("".join(parts))

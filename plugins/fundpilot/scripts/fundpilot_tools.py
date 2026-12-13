@@ -8,7 +8,7 @@ sys.path.insert(0, str(PLUGIN / "runtime"))
 from fundpilot.research import main
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] in {"start", "resume", "status", "pause", "cancel", "accept"}:
+    if len(sys.argv) > 1 and sys.argv[1] in {"profile", "start", "resume", "status", "pause", "cancel", "accept"}:
         from fundpilot.controller import main as workflow
         raise SystemExit(workflow(plugin_root=PLUGIN))
     raise SystemExit(main(plugin_root=PLUGIN))

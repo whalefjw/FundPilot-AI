@@ -1,7 +1,9 @@
 ---
 name: allocation
-description: "Develop and explain FundPilot allocation candidates within client constraints, with diversification, sector exposure and monitoring conditions."
+description: "输入资产情况与基金持仓生成个性化补买清单和配置报告。Develop and explain FundPilot allocation candidates within client constraints, with diversification, sector exposure and monitoring conditions."
 ---
+
+若用户要从个人信息生成报告，直接执行[个人配置入口](../../references/personal-plan.md)，完成 profile、start、独立审核和 HTML 交付。仅讨论配置方法时使用下列说明。
 
 读取 [角色合同](../../references/roles.md)、[产品范围](../../references/product-scope.md) 和 [工具指南](../../references/tool-guide.md)。用现有组合工具校验权重、单基金上限、类别目标及初始现金，不自己估算替代。
 

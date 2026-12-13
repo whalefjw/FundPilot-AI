@@ -5,6 +5,7 @@ const {pathToFileURL}=require('url');
 const {chromium}=require(path.resolve(process.argv[2]));
 const report=path.resolve(process.argv[3]),output=path.resolve(process.argv[4]);
 const timing=process.argv.includes('--timing');
+const account=process.argv.includes('--account');
 const career=process.argv.includes('--career');
 const discovery=timing||process.argv.includes('--discovery');
 const industry=discovery||process.argv.includes('--industry');
@@ -20,6 +21,18 @@ const industry=discovery||process.argv.includes('--industry');
  if(await page.locator('#fund-body tr,#catalogue-body a').count())throw Error('Unrequested directory listing on load');
  const decisions=await page.locator('#decisions article').count();
  if(decisions!==await page.locator('#allocation-body tr').count())throw Error('Missing decision note');
+ if(account){
+  if(await page.locator('#account .plan-row').count()!==7)throw Error('Personal plan omitted a holding');
+  const ledger=await page.locator('#account').innerText();
+  for(const s of ['68,000.00','12,000.00','12.05%','80,000.00','30,000.00','20,000.00'])
+   if(!ledger.includes(s))throw Error('Missing account amount '+s);
+  for(const [id,amount] of Object.entries({'110020':'17,000','006409':'16,000','006491':'20,000','050025':'0','000051':'0','000198':'5,000','002610':'10,000'}))
+   if(!(await page.locator('#plan-'+id+' b').innerText()).includes('¥'+amount+'.00'))throw Error('Incorrect topup '+id);
+  await page.locator('#account').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
+  await page.screenshot({path:path.join(output,'account.png')});
+  await page.locator('#plan-110020 a').click();
+  await page.waitForFunction(()=>location.hash==='#decision-110020');
+ }
  if(career){
   const content=page.locator('#career-content'),query=page.locator('#career-query');
   await page.locator('#peer-110020 summary').click();
@@ -96,7 +109,7 @@ const industry=discovery||process.argv.includes('--industry');
   await insurance.scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(output,'insurance.png')});
  }
- await page.getByRole('button',{name:'当前资金安排',exact:true}).click();
+ await page.getByRole('button',{name:account?'受限留现金情景':'当前资金安排',exact:true}).click();
  if(industry&&(await page.locator('#metric-cagr').innerText()).trim()==='6.66%')throw Error('CAGR failed to switch');
  if(!(await page.locator('#allocation-body').innerText()).includes('客户现金'))throw Error('Conditional cash allocation absent');
  await page.getByRole('button',{name:'距历史高点的跌幅',exact:true}).click();
@@ -140,6 +153,13 @@ const industry=discovery||process.argv.includes('--industry');
  const sectorScores=await page.locator('#sector-bars .numeric').allTextContents();
  if(sectorScores.some(s=>Number(s)>100||Number(s)<0))throw Error('Sector score displayed outside 0-100');
  await page.setViewportSize({width:390,height:844});
+ if(account){
+  await page.locator('#account').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
+  await page.screenshot({path:path.join(output,'account-mobile.png')});
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Account mobile overflow');
+  await page.locator('#plan-110020').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
+  await page.screenshot({path:path.join(output,'topups-mobile.png')});
+ }
  if(career){
   await page.locator('#career-query').fill('张坤');
   await page.locator('#career').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
@@ -166,7 +186,7 @@ const industry=discovery||process.argv.includes('--industry');
  await page.screenshot({path:path.join(output,'mobile.png')});
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
  const result={report:path.basename(report),decisionNotes:decisions,linkedPathRows:paths,downloadedNAVRows:csv.length-1,
-  timing,career,quietInitialDirectory:true,deepLink:true,directoryOnlyCode:true,unknownCode:true,
+  timing,career,account,quietInitialDirectory:true,deepLink:true,directoryOnlyCode:true,unknownCode:true,
   desktopViewport:[1440,1000],mobileViewport:[390,844],mobileOverflow:overflow,consoleErrors:errors,externalRequests:requests,
   allocationToggle:true,drawdownToggle:true,fundSearch:true,twoFundComparison:true,industryMetricToggle:true,
   sectorDiscovery:discovery,sectorETFProfiles:industry,sideBySideReturns:industry,reportSHA256:require('crypto').createHash('sha256').update(fs.readFileSync(report)).digest('hex')};

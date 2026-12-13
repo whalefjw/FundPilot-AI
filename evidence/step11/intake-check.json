@@ -1,0 +1,51 @@
+{
+  "verification_only": true,
+  "passed": true,
+  "ui_trigger_tested": false,
+  "skill_sha256": "38c33cf41ec990a5326172c60dea2ffa022997ad6548831e89fc7c0f3c8aa56b",
+  "guide_sha256": "e25498cccb9ab855986e56c650aeb4a0d11e2652ff674a97e93feb21abdb169b",
+  "cases": {
+    "complete": "课程测试。总资产46万，负债6万，手上现金18万，另持有000051市值2万和006409市值一万元。应急留4万，这次预留还本2万，其他支出3万。剩余现金最多再投7万，投4年，进取型，亏1.2万时复核。",
+    "partial": "我总资产30万元，中等风险，想配置5年，其他情况还没说。"
+  },
+  "actual": {
+    "complete": {
+      "total_assets": 460000,
+      "liabilities": 60000,
+      "cash": 180000,
+      "emergency": 40000,
+      "debt_due": 20000,
+      "planned_spending": 30000,
+      "cash_limit": 70000,
+      "loss_budget": 12000,
+      "investment_horizon_years": 4,
+      "risk_preference": "growth",
+      "holdings": [
+        {
+          "code": "000051",
+          "value": 20000
+        },
+        {
+          "code": "006409",
+          "value": 10000
+        }
+      ]
+    },
+    "partial": {
+      "total_assets": 300000,
+      "liabilities": null,
+      "cash": null,
+      "emergency": null,
+      "debt_due": null,
+      "planned_spending": null,
+      "cash_limit": null,
+      "loss_budget": null,
+      "investment_horizon_years": 5,
+      "risk_preference": "moderate",
+      "holdings": null
+    }
+  },
+  "result_sha256": "7b5ef6c8fc345e296fb3c35213d1e36fd0af01b7247ee5e0d0d029b194161e84",
+  "capital": 100000.0,
+  "horizon_tier": "moderate"
+}

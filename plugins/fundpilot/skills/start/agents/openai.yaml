@@ -1,6 +1,6 @@
 interface:
   display_name: "FundPilot start"
-  short_description: "Start real-data fund research"
+  short_description: "输入资产、持仓、期限与偏好，生成逐只基金配置报告"
 policy:
   products:
     - CODEX
