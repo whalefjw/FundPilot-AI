@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "request_id": "account-example-20261213",
+  "is_fictional": true,
+  "currency": "CNY",
+  "capital": 100000.0,
+  "investment_horizon_years": 5,
+  "risk_preference": "moderate",
+  "liquidity_reserve_ratio": 0,
+  "historical_drawdown_review_threshold": 0.15,
+  "drawdown_threshold_is_future_guarantee": false,
+  "human_acceptance_required": true,
+  "illustrative_asset_class_targets": {
+    "domestic_equity": 0.3,
+    "bond": 0.4,
+    "overseas_equity": 0.15,
+    "gold": 0.1,
+    "cash": 0.05
+  },
+  "constraints": {
+    "public_mutual_funds_only": true,
+    "allow_leverage": false,
+    "allow_short_selling": false,
+    "max_single_fund_weight": 0.3
+  },
+  "policy": "disclosed strategic template; no tactical sector tilt or return guarantee",
+  "original_request_text": "课程验证示例。总资产35万元，负债8万元，现金13.5万元，预留应急金3万元、到期债务本金1.5万元和其他计划开支1万元。现有基金市值110020为8000元，000051为5000元，006409为4000元，050025为3000元。剩余现金都可用于本次配置，保留已有持仓。期限5年，中等风险，亏损1.5万元时复核，单只不超过30%。能买场内ETF，行业配置上限5%，单行业压力亏损预算1%，均以配置本金为基数。",
+  "sector_budget_ratio": 0.05,
+  "sector_loss_budget_ratio": 0.01,
+  "exchange_etf_access": true,
+  "account_cents": {
+    "total_assets": 35000000,
+    "liabilities": 8000000,
+    "cash": 13500000,
+    "emergency": 3000000,
+    "debt_due": 1500000,
+    "planned_spending": 1000000,
+    "holding_days": {},
+    "observed_loss": null,
+    "holdings": {
+      "110020": 800000,
+      "000051": 500000,
+      "006409": 400000,
+      "050025": 300000
+    },
+    "held": 2000000,
+    "protected": 5500000,
+    "investable_cash": 8000000,
+    "shortfall": 0,
+    "outside_cash": 0,
+    "other_assets": 19500000,
+    "net_assets": 27000000,
+    "capital": 10000000,
+    "loss_budget": 1500000,
+    "horizon_tier": "moderate",
+    "unit": "CNY cents"
+  },
+  "effective_risk": "moderate",
+  "policy_trials": [
+    {
+      "tier": "moderate",
+      "drawdown": 0.11531515430942674
+    }
+  ]
+}

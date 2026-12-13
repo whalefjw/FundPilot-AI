@@ -28,7 +28,7 @@ def balance_sheet(intake):
     if set(intake) - accepted:
         raise ValidationError("存在未识别的个人约束，请核对 " + ", ".join(sorted(set(intake)-accepted)))
     account = mapping(intake["account"], "account")
-    extra = set(account) - set(FIELDS) - {"holdings", "cash_limit", "loss_budget"}
+    extra = set(account) - set(FIELDS) - {"holdings", "cash_limit", "loss_budget", "observed_loss", "holding_days"}
     if extra:
         raise ValidationError("未识别的账户约束 " + ", ".join(sorted(extra)))
     a = {field: cents(required(account, field), field) for field in FIELDS}
@@ -39,6 +39,11 @@ def balance_sheet(intake):
         holdings[code] = cents(value, code)
         if not holdings[code]:
             raise ValidationError("持仓市值应为正，无持仓请传空对象")
+    days = mapping(account.get("holding_days", {}), "holding_days")
+    for code,n in days.items():
+        if code not in holdings or type(n) is not int or n<0:
+            raise ValidationError("持有天数须为已有持仓的非负整数，分批买入填最短持有天数")
+    observed = cents(account["observed_loss"], "observed_loss") if "observed_loss" in account else None
     held = sum(holdings.values())
     if a["cash"] + held > a["total_assets"]:
         raise ValidationError("现金加持仓超过总资产，检查是否重复计入")
@@ -67,7 +72,7 @@ def balance_sheet(intake):
     if preference not in TIERS:
         raise ValidationError("请确认风险偏好")
     tier = TIERS[min(TIERS.index(preference), 0 if years < 3 else 1 if years < 5 else 2)]
-    return dict(**a, holdings=holdings, held=held, protected=protected, investable_cash=cash,
+    return dict(**a, holding_days=days, observed_loss=observed, holdings=holdings, held=held, protected=protected, investable_cash=cash,
                 shortfall=max(0, protected-a["cash"]), outside_cash=free-cash,
                 other_assets=a["total_assets"]-a["cash"]-held, net_assets=a["total_assets"]-a["liabilities"],
                 capital=capital, loss_budget=budget, horizon_tier=tier, unit="CNY cents")
@@ -123,6 +128,8 @@ def topups(request, presentation, series):
     targets = {r["fund_id"]: r["budget_cents"] for r in presentation["allocations"]["strategy"]}
     cap = int(Decimal(str(request["constraints"]["max_single_fund_weight"])) * total)
     reasons = []
+    if a.get("observed_loss") is not None and a["observed_loss"] >= a["loss_budget"]:
+        reasons.append("实际组合亏损已达复核预算，先核对资金需求与风险承受力")
     if a["shortfall"]:
         reasons.append("应急金、到期还款或计划支出尚有缺口")
     if a["net_assets"] <= 0:

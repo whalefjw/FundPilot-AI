@@ -1,6 +1,6 @@
 interface:
   display_name: "FundPilot allocation"
-  short_description: "个人配置与逐只基金补买清单"
+  short_description: "个人配置与分批买入、加减仓及退出计划"
 policy:
   products:
     - CODEX

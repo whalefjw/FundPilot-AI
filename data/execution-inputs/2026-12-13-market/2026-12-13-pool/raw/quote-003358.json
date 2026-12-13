@@ -1,0 +1,18 @@
+{
+  "key": "quote-003358",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "003358",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:25:20.297601+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=003358&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "87b3b5e38fd3b74d5c9f0655f2935d5a78905564e698988290bc5e1689e8b898",
+  "bytes": 2386,
+  "elapsed_seconds": 0.047
+}

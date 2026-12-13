@@ -1,0 +1,18 @@
+{
+  "key": "quote-000083",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "000083",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:24:52.550148+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=000083&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "22d46e0e807d47a7e292dd889275a7a42c5cc272e7f9b22ae413416beb7d45af",
+  "bytes": 2321,
+  "elapsed_seconds": 0.047
+}

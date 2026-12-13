@@ -1,0 +1,18 @@
+{
+  "key": "quote-000218",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "000218",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:24:57.383446+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=000218&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "d07ee9216b4cfc6bb64bd16e929f3e600e582a55aa888601190892a372e3b7c3",
+  "bytes": 2346,
+  "elapsed_seconds": 0.047
+}

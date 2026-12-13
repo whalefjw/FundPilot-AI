@@ -1,0 +1,29 @@
+{
+  "source_version": "0.12.0",
+  "status": "AWAITING_HUMAN",
+  "human_accepted": false,
+  "completed_at": "2026-12-13T06:34:54.320152+00:00",
+  "round": 1,
+  "calls": 2,
+  "verified_final_sessions": [
+    {
+      "role": "research",
+      "thread_id": "01a26e18-34f2-7222-b9cf-110eb3e0253e",
+      "output_sha256": "7ca23e826e06f2774c0ced2c2640d77a3be2c038a429e948b2bacd232727c000"
+    },
+    {
+      "role": "critic",
+      "thread_id": "01a26e1b-869d-7f90-bb9a-a367776d123e",
+      "output_sha256": "e5c28a1e4196933bc84a10f614d269c275ad4610445ba9a3114cae9ddf31440d"
+    }
+  ],
+  "input_fingerprint": "338b866e5a160836023406e796a86c08ad2780eaee67101d6837cfad667d6a16",
+  "evidence_sha256": "4c5a7ada37365e44c26c4cdeda2bcf9dc75297fbc6867c9725cc4ad6a029e89c",
+  "delivery_hashes": {
+    "evidence": "8b54976dc2d10ccd4e117ef686f33d6caf68373b45696cad7d22c74debb79f8e",
+    "research": "7ca23e826e06f2774c0ced2c2640d77a3be2c038a429e948b2bacd232727c000",
+    "review": "e5c28a1e4196933bc84a10f614d269c275ad4610445ba9a3114cae9ddf31440d",
+    "report": "e0e928cfaede343c310b1960e765ccd99e9118a006919e3383ce836d27e4f702",
+    "html": "6e539375e3bd45f134a4e7e163da44d6835f4f3ad5b33480fcf940fcac315f20"
+  }
+}

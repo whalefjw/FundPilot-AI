@@ -1,0 +1,18 @@
+{
+  "key": "quote-003376",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "003376",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:25:21.506439+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=003376&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "b6229513fc8c11b5c0fb5ed226e2aa7b3d1604161f817a5fc95a1d9054ae8635",
+  "bytes": 2330,
+  "elapsed_seconds": 0.047
+}

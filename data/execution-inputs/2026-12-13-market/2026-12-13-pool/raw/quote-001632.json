@@ -1,0 +1,18 @@
+{
+  "key": "quote-001632",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "001632",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:25:14.277397+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=001632&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "0b7e75e70e12a2bd1493de413f2ae93bb23bbbd20e6e1682b9fda0add8d3135b",
+  "bytes": 2334,
+  "elapsed_seconds": 0.046
+}

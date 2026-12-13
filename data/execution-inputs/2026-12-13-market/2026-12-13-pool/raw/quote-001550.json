@@ -1,0 +1,18 @@
+{
+  "key": "quote-001550",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "001550",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:25:07.034022+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=001550&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "a2775cd3e7be274145e3f67d0a2880b873339fc2eeeb01e5002e10a932c00323",
+  "bytes": 2334,
+  "elapsed_seconds": 0.046
+}

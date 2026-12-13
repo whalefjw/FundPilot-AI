@@ -1,0 +1,20 @@
+{
+  "evidence_sha256": "4c5a7ada37365e44c26c4cdeda2bcf9dc75297fbc6867c9725cc4ad6a029e89c",
+  "course_example": true,
+  "amounts_unit": "CNY",
+  "buy": {
+    "110020": 17000,
+    "006409": 16000,
+    "006491": 20000,
+    "002610": 10000,
+    "000198": 5000,
+    "050025": 0,
+    "000051": 0
+  },
+  "cash": 12000,
+  "first": "2023-01-03",
+  "last": "2026-12-10",
+  "observations": 956,
+  "before_drawdown": 0.03682744396713244,
+  "after_drawdown": 0.12052379770059357
+}

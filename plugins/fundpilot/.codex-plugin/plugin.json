@@ -1,6 +1,6 @@
 {
   "name": "fundpilot",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Fund selection, allocation research and independent review in Codex",
   "skills": "./skills/",
   "interface": {

@@ -5,7 +5,8 @@ const {pathToFileURL}=require('url');
 const {chromium}=require(path.resolve(process.argv[2]));
 const report=path.resolve(process.argv[3]),output=path.resolve(process.argv[4]);
 const timing=process.argv.includes('--timing');
-const account=process.argv.includes('--account');
+const execution=process.argv.includes('--execution');
+const account=execution||process.argv.includes('--account');
 const career=process.argv.includes('--career');
 const discovery=timing||process.argv.includes('--discovery');
 const industry=discovery||process.argv.includes('--industry');
@@ -21,6 +22,26 @@ const industry=discovery||process.argv.includes('--industry');
  if(await page.locator('#fund-body tr,#catalogue-body a').count())throw Error('Unrequested directory listing on load');
  const decisions=await page.locator('#decisions article').count();
  if(decisions!==await page.locator('#allocation-body tr').count())throw Error('Missing decision note');
+ if(execution){
+  const container=page.locator('#execution');
+  if(await container.locator('.order').count()!==7)throw Error('Staged plan omitted a fund');
+  const ledger=await container.innerText();
+  for(const s of ['13,000.00','55,000.00','12,000.00','67,000.00','3.57%','1,848.39','2026-12-14','2026-12-21'])
+   if(!ledger.includes(s))throw Error('Missing execution figure '+s);
+  await container.evaluate(n=>n.scrollIntoView({behavior:'instant'}));
+  await page.screenshot({path:path.join(output,'execution.png')});
+  for(const [id,n] of Object.entries({'110020':'0','006409':'8,000','006491':'0','050025':'0','000051':'0','000198':'5,000','002610':'0'})){
+   const row=page.locator('#order-'+id);
+   if(!(await row.locator('em').innerText()).endsWith('¥'+n+'.00'))throw Error('Wrong first tranche '+id);
+   if(!await row.evaluate(node=>node.open))await row.locator('summary').click();
+   const t=await row.innerText();
+   for(const s of ['怎么加仓','何时减持或退出','核对费用'])if(!t.includes(s))throw Error('Missing rule '+s);
+   if(id==='050025'&&!t.includes('暂停申购'))throw Error('Suspended overseas fund');
+   if(id==='006491'&&!t.includes('防追高'))throw Error('Missing bond heat gate');
+   if(id==='110020'&&!t.includes('4,250.00'))throw Error('Missing conditional tranche');
+   await row.locator('summary').click();
+  }
+ }
  if(account){
   if(await page.locator('#account .plan-row').count()!==7)throw Error('Personal plan omitted a holding');
   const ledger=await page.locator('#account').innerText();
@@ -153,6 +174,14 @@ const industry=discovery||process.argv.includes('--industry');
  const sectorScores=await page.locator('#sector-bars .numeric').allTextContents();
  if(sectorScores.some(s=>Number(s)>100||Number(s)<0))throw Error('Sector score displayed outside 0-100');
  await page.setViewportSize({width:390,height:844});
+ if(execution){
+  await page.locator('#order-110020 summary').click();
+  await page.locator('#execution').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
+  await page.screenshot({path:path.join(output,'execution-mobile.png')});
+  await page.locator('#order-110020').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
+  await page.screenshot({path:path.join(output,'order-mobile.png')});
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Execution mobile overflow');
+ }
  if(account){
   await page.locator('#account').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
   await page.screenshot({path:path.join(output,'account-mobile.png')});
@@ -186,7 +215,7 @@ const industry=discovery||process.argv.includes('--industry');
  await page.screenshot({path:path.join(output,'mobile.png')});
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
  const result={report:path.basename(report),decisionNotes:decisions,linkedPathRows:paths,downloadedNAVRows:csv.length-1,
-  timing,career,account,quietInitialDirectory:true,deepLink:true,directoryOnlyCode:true,unknownCode:true,
+  timing,career,account,execution,quietInitialDirectory:true,deepLink:true,directoryOnlyCode:true,unknownCode:true,
   desktopViewport:[1440,1000],mobileViewport:[390,844],mobileOverflow:overflow,consoleErrors:errors,externalRequests:requests,
   allocationToggle:true,drawdownToggle:true,fundSearch:true,twoFundComparison:true,industryMetricToggle:true,
   sectorDiscovery:discovery,sectorETFProfiles:industry,sideBySideReturns:industry,reportSHA256:require('crypto').createHash('sha256').update(fs.readFileSync(report)).digest('hex')};

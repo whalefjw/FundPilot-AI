@@ -1,0 +1,18 @@
+{
+  "key": "quote-005827",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "005827",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:25:22.710913+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=005827&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "982026cc7286ee257696791ea0679a16ba5f0a61acf759946714671549388f5b",
+  "bytes": 2386,
+  "elapsed_seconds": 0.047
+}

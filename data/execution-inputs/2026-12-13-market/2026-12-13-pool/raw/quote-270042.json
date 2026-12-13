@@ -1,0 +1,18 @@
+{
+  "key": "quote-270042",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "270042",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:25:48.141332+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=270042&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "59a59fff817a77347fbcc1703192c4d572d2112b8f9cfdd51f72b5dc71ba9eed",
+  "bytes": 2363,
+  "elapsed_seconds": 0.047
+}

@@ -7,6 +7,9 @@ def render(evidence, research, review):
              "数据：真实公开数据。" if real else "数据：历史模拟演示。",
              "状态：独立审核后的待人工验收草稿；不执行交易。", "",
              f"研究快照日期：{evidence['as_of_date']}。", ""]
+    if "client.execution" in evidence.get("facts", {}):
+        from .html_execution import markdown as execution_markdown
+        lines += execution_markdown(evidence["facts"])
     if "client.topups" in evidence.get("facts", {}):
         from .html_account import markdown
         lines += markdown(evidence["facts"])

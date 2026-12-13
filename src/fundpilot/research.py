@@ -126,6 +126,8 @@ def check_research(evidence, research):
             raise ValidationError("Claim has missing/unknown evidence references")
     if "client.topups" in known:
         refs = {ref for claim in claims for ref in claim["evidence_ids"]}
+        if "client.execution" in known and "client.execution" not in refs:
+            raise ValidationError("Missing staged execution evidence in claims")
         if not {"client.topups", "client.account"}.issubset(refs):
             raise ValidationError("Missing personal account and top-up evidence in claims")
         if not set(known["portfolio.weights"]).issubset({s.get("fund_id") for s in selections}):

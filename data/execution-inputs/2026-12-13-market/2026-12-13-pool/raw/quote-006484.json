@@ -1,0 +1,18 @@
+{
+  "key": "quote-006484",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "006484",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:25:28.745920+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=006484&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "82ffa9f1bb14602c6c9fd1331c8711f5c099b672b55c9150211722618e6d3e7f",
+  "bytes": 2390,
+  "elapsed_seconds": 0.032
+}

@@ -1,0 +1,18 @@
+{
+  "key": "quote-050013",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "050013",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:25:32.395497+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=050013&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "10abcd642e0f78c1e5886fe5db129fae657446cf7013db1f604966453c520dcd",
+  "bytes": 2339,
+  "elapsed_seconds": 0.047
+}

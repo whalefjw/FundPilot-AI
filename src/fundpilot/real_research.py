@@ -8,6 +8,7 @@ import subprocess
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from .execution import build_execution
 from .account import balance_sheet, choose_template, topups
 from .cli import analyze, sha256
 from .data import FundSeries, load_dataset
@@ -295,8 +296,9 @@ def prepare_real(snapshot, run_dir, intake):
     if "account_cents" in request:
         facts["client.account"] = request["account_cents"]
         facts["client.topups"] = topups(request, presentation, dataset.series)
+        facts["client.execution"] = build_execution(snapshot, research_day.isoformat(), facts, profiles, dataset.series)
         facts["portfolio.execution_conditions"]["action"] = (
-            "Strategic barriers apply to new subscriptions only. Preserve holdings. Use client.topups for all amounts.")
+            "Strategic barriers apply to new subscriptions only. Preserve holdings. client.topups is the ceiling only. Use client.execution for proposed first orders.")
     facts["client.request"] = request
     facts["scope.missing_data"] = ["customer_channel_specific_transaction_costs", "complete_ETF_lookthrough",
                                    "daily_industry_valuations_and_crowding", "historical_point_in_time_constituents"]

@@ -1,0 +1,18 @@
+{
+  "key": "quote-164906",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "164906",
+    "pageIndex": 1,
+    "pageSize": 10,
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:25:46.926200+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=164906&pageIndex=1&pageSize=10&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "bd7f3929b8a255a09c3105a7a32e298be6df3e8554370f9cb9927e6f4a28cb56",
+  "bytes": 2334,
+  "elapsed_seconds": 0.047
+}
