@@ -161,8 +161,3 @@ python -m unittest discover -s tests -v
 
 完整测试包含真实数据和 PDF 核对，需要 `pdftotext`。
 
-## 课程提交清单
-
-1. 在现有本地项目目录完成并提交最终改动，保留记录设计、实现、修复和验证的完整 Git 历史。用 `git rev-parse --is-shallow-repository` 检查，结果应为 `false`。
-2. 将现有本地项目的全部交付物与完整隐藏目录 `.git/` 放进同一个 ZIP。用实际学号替换文件名中的 `studentID`，提交 `studentID-aic.zip`。GitHub 的 **Download ZIP** 和 `git archive` 都不包含课程要求的完整 Git 历史。
-3. 从 ZIP 解压验证，在没有远端仓库访问权限的情况下仍能打开 README、代码、Skills、提示词、示例与证据，并查看完整提交历史。归档文件和 Git 历史都应排除凭据、私人客户数据及其他秘密。
