@@ -1,6 +1,6 @@
 # Codex 本地插件使用教程
 
-本项目使用 `fundpilot@fundpilot-local`，当前版本0.16.0。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。选择 **personal-report** 直接输入中文需求，生成[整合报告与计划编号](step14-guide.md)。选择 **trade-ledger** 记录实际成交、回款或更正。[查看账本用法](step15-guide.md)。选择 **investment-review** 复盘资金、收益和计划执行。[复盘用法](step16-guide.md)。选择 backtest 可运行[第十三步历史检验](step13-guide.md)。查看[第十二步分批建仓与退出](step12-guide.md)区分首笔、后续批次、卖出复核和现金去向。查看[第十一步个人配置命令](step11-guide.md)了解已有持仓和现金预算计算。查看[第十步履历与同类取舍](step10-guide.md)了解经理任期、滚动对照和独立复算。查看[第九步数据准备与买入条件](step9-guide.md)了解市场、行业和产品的三层检查。
+本项目使用 `fundpilot@fundpilot-local`，当前版本0.17.0。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。选择 **personal-report** 直接输入中文需求，生成[整合报告与计划编号](step14-guide.md)。选择 **trade-ledger** 记录实际成交、回款或更正。[查看账本用法](step15-guide.md)。选择 **investment-review** 复盘资金、收益和计划执行。[复盘用法](step16-guide.md)。选择 **strategy-evolution** 生成策略提案并验证版本。[策略进化](step17-guide.md)。选择 backtest 可运行[第十三步历史检验](step13-guide.md)。查看[第十二步分批建仓与退出](step12-guide.md)区分首笔、后续批次、卖出复核和现金去向。查看[第十一步个人配置命令](step11-guide.md)了解已有持仓和现金预算计算。查看[第十步履历与同类取舍](step10-guide.md)了解经理任期、滚动对照和独立复算。查看[第九步数据准备与买入条件](step9-guide.md)了解市场、行业和产品的三层检查。
 
 ## 第一步：安装或刷新
 
@@ -45,7 +45,7 @@ flowchart TD
     V -->|通过| H[AWAITING_HUMAN 待人工验收]
 ```
 
-研究与审核是两个实际模型调用；Data、Market & Rotation、Fund Research、Allocation 的专业合同由生成侧综合使用，不能把七个 Skill 名称理解成七个独立模型。
+研究与审核是两个实际模型调用；Data、Market & Rotation、Fund Research、Allocation 的专业合同由生成侧综合使用，各 Skill 由调用它的 Codex 会话执行，角色分工见下文。
 
 ## 第四步：查看状态、暂停和恢复
 
@@ -76,17 +76,9 @@ python scripts/run_workflow.py accept --run-dir runs/my-research --confirm-human
 
 模型不得自行调用。课程验证需求 `is_fictional=true` 永远不能变成真实客户验收。接受研究也不等于授权任何交易。
 
-## 七个 Skills 与工具分工
+## Skills 与工具分工
 
-| Skill | 职责 |
-| --- | --- |
-| start | 本次自然语言需求、缺项追问、启动 Controller |
-| research | 组织研究并引用冻结 facts |
-| data | 核对真实来源、口径、日期和缺口 |
-| rotation | 先筛选行业，再核对候选代码、份额、跟踪标的及对应持仓 |
-| selection | 同类基金费用、风险、经理和持仓比较 |
-| allocation | 接收资产、持仓、期限与风险偏好，区分长期预算、首批金额和退出复核 |
-| review | 独立审阅，列出必修问题与一般改进 |
+查看 [README 的 12 个 Skills 清单](../README.md#全部-12-个-skills)，其中列有每个入口的输入、主要输出与使用场景。
 
 角色合同见 `plugins/fundpilot/references/roles.md`；提示词在 `prompts/`；Skills 在 `skills/`；确定性工具在 `src/fundpilot/`。修改核心后必须重新 build 和刷新插件，不能假定缓存自动更新。
 

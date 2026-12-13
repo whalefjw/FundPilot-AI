@@ -1,94 +1,94 @@
 # FundPilot AI（基金领航）
 
-面向个人投资者的公募基金选择与资产配置研究原型。用户在 Codex 插件入口后输入本次需求，系统检查真实公开数据、构建候选配置、研究基金和板块轮动，并交给另一个独立模型会话审核。报告由人最终决定是否接受；系统不执行交易。
+FundPilot 是面向个人投资者的 **Codex 本地公募基金研究插件**。你可以用中文描述资产和持仓，查看基金配置及分批买卖条件，将实际成交记入账本，再按期间复盘和检验策略。当前版本 **0.17.0**。项目用于 AI Coding in Finance 期末作业。
 
-本项目用于 AI Coding in Finance 期末作业。姓名、学号待学生填写。仓库：[whalefjw/FundPilot-AI](https://github.com/whalefjw/FundPilot-AI)。
+## 从哪一个 Skill 开始
 
-## 直接生成个人报告
+| 我想做什么 | 在 Codex 里选 | 会得到什么 |
+| --- | --- | --- |
+| 第一次做基金配置，或已有基金想调整 | [personal-report](plugins/fundpilot/skills/personal-report/SKILL.md) | 本地 HTML、逐只基金计划、现金安排及独立审核 |
+| 已经买入、赎回或收到款项 | [trade-ledger](plugins/fundpilot/skills/trade-ledger/SKILL.md) | 本地交易流水、剩余份额、可用现金和待到账款 |
+| 想弄清这段时间到底赚亏多少 | [investment-review](plugins/fundpilot/skills/investment-review/SKILL.md) | 账户、计划首笔和指数的区间对照，逐只基金归因 |
+| 想验证策略是否值得调整 | [strategy-evolution](plugins/fundpilot/skills/strategy-evolution/SKILL.md) | 冻结提案、历史和前瞻检验、独立审核及版本状态 |
+| 先看看分批、定投和轮动的历史差别 | [backtest](plugins/fundpilot/skills/backtest/SKILL.md) | 固定课程账户回测，含交易明细和成本对比 |
 
-在 Codex 打开本项目，选择 FundPilot 的 **personal-report**，用中文说明总资产、现金、负债、应急及近期预留、持仓代码和市值、投资期限、风险偏好与亏损复核预算。插件会核对缺项，通过研究与独立审核后返回本地报告。已安装的 start 和 allocation 也支持同一套个人入口。
+打开 FundPilot-AI 工作区，在 Codex 桌面从插件或技能选择器进入，CLI 可通过 `/skills` 选择。选择后直接输入中文。入口会合并核对缺项。 [安装与操作教程](docs/codex-plugin-guide.md)
 
-[查看第十四步使用说明与示例输入](docs/step14-guide.md) · [下载单文件 HTML 示例](examples/outputs/step14/report.html) · [计划明细](examples/outputs/step14/plan.json)
+## 安装与运行环境
 
-已成交后可选择 FundPilot 的 **trade-ledger** 技能，直接用中文登记买卖、到账、分红或更正，并生成本地账本网页。[查看第十五步教程](docs/step15-guide.md) · [查看课程账本](examples/outputs/step15/ledger.html)
+在能访问本仓库的情况下克隆或更新，接着在项目根目录执行。示例使用 PowerShell，命令和目录可按本机调整。
 
-用 **investment-review** 选择期间，查看账本的实际盈亏、原计划首笔对照、执行差异与同期沪深300表现。[使用说明](docs/step16-guide.md) · [课程复盘](examples/outputs/step16/report.html)
+```powershell
+git clone https://github.com/whalefjw/FundPilot-AI.git
+Set-Location FundPilot-AI
+python scripts/build_plugin.py
+codex plugin marketplace add .
+codex plugin add fundpilot@fundpilot-local --json
+```
 
-## 当前可用功能
+已添加市场的用户，拉取更新后重新 build，再刷新已安装插件。打开新 Codex 会话后选择技能。本项目使用本地仓库市场。[OpenAI 插件市场说明](https://developers.openai.com/plugins/build/plugins)
 
-版本 **0.16.0**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话，主要交付为可离线打开的 HTML 报告。
+- **阅读网页与本地计算**需要浏览器和 Python。Windows 和 Python 3.9.18 已在项目中验证，离线计算使用标准库。
+- **生成经独立审核的配置报告**需要配套封存数据、`pdftotext`、已登录的 Codex CLI 和网络。研究与 Critic 分别使用新的只读会话。
+- **更新行情**安装 `requirements-live.txt`。目前使用公开源，模型服务按自己的 Codex 账户使用。 [数据来源与更新方法](docs/data-sources.md)
 
-默认研究入口使用真实数据，接口失败时保留缺口。2026年12月13日取得30,786个公开基金及份额目录条目，50只核心基金有956个共同净值观测，覆盖2023年1月3日至2026年12月10日。90个同花顺行业、上证综指和沪深300收盘行情截至12月11日。目录包括多个份额与非开放产品，可交易性需另核。
+## 功能与实际输入
 
-配置研究包括费用、经理、相关性、证券重叠、行业强弱/趋势/宽度和申购限制。本轮核实26只联接基金与21只目标ETF的关系，并继续追溯已披露股票和黄金合约。网页显示真实已识别比例与未知部分，提供配置/现金情景切换、收益/回撤图、基金筛选与并排比较。完整实时穿透、日频行业估值/拥挤度和客户渠道费用仍有缺口。
+### 个人配置和选基
 
-## 先试插件入口
+例如选择 **personal-report** 后输入以下课程场景。实际使用时填写你的数据和约束。
 
-[第十三步 · 历史回测](examples/outputs/step13/report.html) 可下载后离线查看。用固定的课程组合比较分批、轮动、防追高与多种退出规则。覆盖真实基金和交易限制，选基与部分风控只能近似复现。[查看结果、局限与复算命令](docs/step13-guide.md)
+> 总资产 35 万元，负债 8 万元，现金 13.5 万元。预留应急 3 万元、还本 1.5 万元和其他支出 1 万元。持有 110020 市值 8,000 元、000051 市值 5,000 元、006409 市值 4,000 元、050025 市值 3,000 元。保留已有持仓，其余现金可投入。期限 5 年，中等风险，组合亏损 1.5 万元时复核。请生成配置报告，列出首笔、后续加减仓和退出条件。
 
-下载后[打开第十二步分批买入和退出报告](examples/outputs/step12/report.html)。示例沿用第十一步课程持仓。8万元可用现金中，首笔筛查通过1.3万元，5.5万元等待择时或后续批次，1.2万元因暂停申购暂留。展开基金可查看首笔、追加、减持、退出和赎回资金安排。[查看规则与复算](docs/step12-guide.md)
+- **资产与现金**按期初现金、预留、负债和既有持仓核算。首屏把本轮首笔、等待条件及暂留资金分开，因此可以直接核对可用现金。
+- **每只基金**给出配置理由、已有金额、拟补额度、分批与退出条件，并提示费率、申赎状态和回款安排。
+- **同类对比与经理履历**展示同一期间的区间收益、年化收益和回撤，并列出可复算的历任产品表现与同类取舍。ETF 联接关系可继续查看已披露的底层股份、债券和合约。
+- **行业与择时**先筛行业，再核对候选基金跟踪标的、申购资格、估值及追高风险。网页可搜基金代码、名称或行业。入围行业有对应的继续观察、等待或执行条件。
+- **证据与风险**提供历史图、费用口径、原始证据和独立审核。最终人工验收前，报告状态为待人工验收。
 
-回看[第十一步个人配置报告](examples/outputs/step11/report.html)。首屏按你的资产、预留、已有基金市值、期限与风险预算展示每只还要补买多少。示例原有基金2万元，可投现金8万元，拟补买6.8万元，申购受限的1.2万元留现金。[个人配置用法与口径](docs/step11-guide.md)
+课程数据快照收录了 **30,786 个基金及份额条目**，其中 **50 只核心基金**有 956 个共同净值观测，行业初筛覆盖 **90 个行业**。目录查询与有完整研究证据的基金覆盖范围不同。完整实时穿透、日频行业估值、渠道实际费用仍按可得数据在报告上标注。 [打开配置报告示例](examples/outputs/step14/report.html) · [个人配置指南](docs/step14-guide.md)
 
-也可[打开第十步研究报告](examples/outputs/step10/report.html)。在“经理历任业绩”中输入 110020，查看两位经理管理过的其他基金。打开“为什么选这只”，对照费用、同一时期的收益与回撤，查看备选胜出的情形。已核对80位经理的3,025条份额任职记录，其中45段有独立净值复算。详见[选基案例与复算说明](docs/step10-guide.md)。
+### 实际交易、复盘与策略改进
 
-也可回看[第九步研究网页](examples/outputs/step9/investor.html)，在“现在值得买吗”逐个展开11个入围行业。示例行情更新至2026年12月11日，基金目录30,786条，完成28只场内ETF比较。行业与大盘条件未满足时，新增行业额度为零。可查看[买入条件、口径与复算方法](docs/step9-guide.md)及[上一版动态选基报告](examples/outputs/step8/report.html)。搜索167301可核对保险持仓，搜索516310可查看银行ETF。
+1. **trade-ledger** 可以说“我已按原计划买入 006409，实扣金额 8,000 元，费用 4 元、成交 7,300 份，请记账”。可记录部分成交、转入转出、分红、回款、更正和原计划编号。账本保留交易理由与更正历史。 [课程账本](examples/outputs/step15/ledger.html) · [记账指南](docs/step15-guide.md)
+2. **investment-review** 可以说“复盘 personal 账本 11 月 2 日到 12 月 10 日，和原计划及沪深 300 比较”。复盘把外部入金出金与投资盈亏分别列示，核对卖出回款、费用、各基金贡献和金额差异。计划对照采用首次复核日成交、零交易费的首笔情景。 [课程复盘](examples/outputs/step16/report.html) · [复盘指南](docs/step16-guide.md)
+3. **strategy-evolution** 可以说“用这份复盘生成并验证一个规则提案，解释执行偏差”。当前候选检验暂缓买入行业 ETF 的做法。历史切分用于回顾，启用需要规则冻结后 120 个交易日、两档成本下达标、同版本独立审核和用户确认。可按版本回退。 [课程提案](examples/outputs/step17/report.html) · [版本管理指南](docs/step17-guide.md)
+4. **backtest** 可以说“比较课程组合一次买入、定投、分批、轮动、防追高和止盈止损，给我网页”。报告带区间和年化收益、回撤、不同市场阶段、交易成本和逐笔流水。 [打开回测](examples/outputs/step13/report.html) · [回测口径](docs/step13-guide.md)
 
-在已安装插件的 Codex 中选择 **FundPilot start** 或 **FundPilot allocation**，再输入需求，例如：
+## 全部 12 个 Skills
 
-> 课程示例。总资产35万元，负债8万元，现金13.5万元。应急预留3万元，近期还本1.5万元，其他计划支出1万元。基金市值110020有8000元，000051有5000元，006409有4000元，050025有3000元。剩余现金都可投入，期限5年，中等风险，亏损1.5万元时复核，保留持仓，请生成分批买入、减仓及退出预案，说明赎回后资金去向。
+| Skill | 定位 | 输入 | 主要输出 |
+| --- | --- | --- | --- |
+| [personal-report](plugins/fundpilot/skills/personal-report/SKILL.md) | 个人配置主入口 | 资产负债、现金预留、持仓、期限和风险条件 | 整合 HTML、计划编号、策略编号、冻结证据 |
+| [start](plugins/fundpilot/skills/start/SKILL.md) | 兼顾个人配置与独立新资金研究 | 本次自然语言需求和约束 | 规范化需求、运行状态和已审核研究 |
+| [allocation](plugins/fundpilot/skills/allocation/SKILL.md) | 配置与执行安排 | 风险预算、已有仓位、候选基金 | 目标与缺口、首笔金额、加减仓和退出复核 |
+| [data](plugins/fundpilot/skills/data/SKILL.md) | 数据准备与质量核对 | 行情、基金披露、份额、估值日期 | 可用样本、可追溯来源及缺失项 |
+| [selection](plugins/fundpilot/skills/selection/SKILL.md) | 同类基金选择 | 产品、经理、费用、风险与持仓数据 | 同类比较、适用场景、入选与排除依据 |
+| [rotation](plugins/fundpilot/skills/rotation/SKILL.md) | 行业研究 | 相对强弱、市场趋势、估值、可交易产品 | 行业观察名单、基金映射和入场条件 |
+| [research](plugins/fundpilot/skills/research/SKILL.md) | 综合研究 | 客户约束和冻结计算证据 | 引用证据的研究稿及风险说明 |
+| [review](plugins/fundpilot/skills/review/SKILL.md) | 独立 Critic | 冻结研究、证据及摘要 | 结构化审核、阻断问题和改进意见 |
+| [backtest](plugins/fundpilot/skills/backtest/SKILL.md) | 可复现的课程回测 | 第十三步封存历史和固定策略 | 策略对照 HTML、收益路径、交易 CSV |
+| [trade-ledger](plugins/fundpilot/skills/trade-ledger/SKILL.md) | 登记已确认成交和到账 | 日期、代码、金额、份额、费用、理由 | 本地 SQLite 账本、余额、持仓与 HTML |
+| [investment-review](plugins/fundpilot/skills/investment-review/SKILL.md) | 按期间复盘 | 账本、起止日期、原计划、行情或同日对账单 | 账户收益、基准、逐只盈亏和执行差异 |
+| [strategy-evolution](plugins/fundpilot/skills/strategy-evolution/SKILL.md) | 策略实验和版本管理 | 复盘 JSON、基准历史、后续真实行情 | 归因、前瞻门槛、独立审核、版本与回退记录 |
 
-实际使用时换成本次客户的需求。CLI 可通过 `/skills` 选择该 Skill，或通过 `$` 菜单提及；桌面使用技能/插件选择器。没有注册名为 `/fundpilot` 的原生命令。缺少关键需求时入口会合并追问，不套用示例参数，也不要求客户手填 JSON。
+## 数据与文件
 
-安装与完整步骤见[插件教程](docs/codex-plugin-guide.md)。[本次报告及证据](examples/outputs/step12/)、[旧版固定候选池](examples/outputs/step7/)和[此前宽基配置报告](examples/outputs/step6/)分别归档。每份报告的模型审核与人工验收状态见页首。
+| 目录或文档 | 用途 |
+| --- | --- |
+| [插件源码](plugins/fundpilot/) | 清单、Skills、角色提示词、结构定义和随插件安装的运行代码 |
+| [计算核心](src/fundpilot/) / [测试](tests/) | 可复算的 Python 核心、封存校验、控制流程 |
+| [封存市场数据](data/real/) / [数据口径](docs/data-sources.md) | 基金、行业、指数及其公开来源 |
+| [课程输出](examples/outputs/) / [验证证据](evidence/) | 示例报告、研究证据及测试记录 |
+| [计算方法](docs/calculation-methods.md) / [步骤计划](docs/development-plan.md) | 指标口径和每步验收条件 |
+| [课程要求对照](docs/assignment-map.md) / [公司设计](docs/company-design.md) | 课程交付及角色设计 |
 
-## 环境与运行
+私人需求、交易账本、复盘和版本状态写入 Git 忽略的 `runs/`。已登录的 Codex 会话处理研究与审核所需的信息；直接打开 HTML 可离线阅读。GitHub 的账户和成交记录均为课程示例。策略研究与账本工具没有交易接口。
 
-已验证 Windows、Python 3.9.18。离线数学核心仅用标准库。实时采集依赖 `requirements-live.txt`；从保存的真实快照生成研究证据还需要原生 `pdftotext`，用于解析中证官网 PDF。模型研究需要已登录的 Codex CLI 和网络；本项目不另接付费数据 API。Codex 模型服务是否收费取决于用户自己的账户。
-
-完整测试包含真实快照及PDF集成检查，也需要pdftotext；只运行标准库数学核心可用`python -m unittest discover -s tests -p test_core.py -v`。
-
-在项目根目录运行：
+### 重新验证
 
 ```powershell
 python -m unittest discover -s tests -v
-python scripts/run_workflow.py start --run-dir runs/my-research --snapshot data/real/2026-12-13-market --request examples/requests/sector-verification.json
-python scripts/run_workflow.py status --run-dir runs/my-research
 ```
 
-上述需求文件是明确标记的课程验证参数，不代表仓库作者或当前用户的财务情况。真实客户的 intake 与运行产物放在被忽略的 `runs/`，不要提交。输出目录必须是新目录。完整流程会调用真实模型；不运行模型也可直接查看已归档的输出和证据。
-
-重新取数时选择新的快照目录：
-
-```powershell
-python -m pip install -r requirements-live.txt
-python scripts/collect_real_data.py --output data/real/new-snapshot
-python scripts/collect_investor_inputs.py --snapshot data/real/new-snapshot --output data/decision-inputs/new-snapshot/YYYY-MM-DD
-```
-
-采集入口先取得官方估值 PDF 与行业即时宽度，再收集基金和行业历史，成功后才会封存并更新 `data/real/latest.json`。封存后禁止覆盖，失败保留具体错误，基金数据过期会阻止研究。各来源观察期不同，不能把最新取得的月报称为当天估值。
-
-## 文件入口
-
-| 文件 | 用途 |
-| --- | --- |
-| [第五步教程](docs/step5-guide.md) | 基金扩池、多层穿透、网页阅读与运行方式 |
-| [HTML研究报告](examples/outputs/step8/report.html) | 行业筛选、基金查询、同指数ETF选择、买入位置、风险金额与宽基替代情景 |
-| [第五步验证](docs/step5-verification.md) | 实际独立审核、浏览器与测试证据 |
-| [第四步教程](docs/step4-guide.md) | 本次 Controller、真实数据、恢复和改进过程 |
-| [插件教程](docs/codex-plugin-guide.md) | 安装、按次输入需求、状态命令和七个 Skills |
-| [数据来源与缺口](docs/data-sources.md) | 用户 report 的结论、替代源、口径和更新要求 |
-| [第四步验证](docs/step4-verification.md) | 实际运行、测试、独立审核及恢复证据 |
-| [真实报告](examples/outputs/step4/report.md) | 真实市场数据与课程验证需求生成的报告 |
-| [首次真实报告](examples/outputs/step4-baseline/report.md) | 改进前的历史基线及 Critic 提示 |
-| [公司设计](docs/company-design.md) / [作业对照](docs/assignment-map.md) | 客户、产品、角色及老师要求 |
-| [开发计划](docs/development-plan.md) / [产品路线](docs/product-roadmap.md) | 已完成工作和后续验收条件 |
-| [计算方法](docs/calculation-methods.md) | 指标、资产约束、资金舍入和历史路径 |
-
-`src/fundpilot/`为通用核心；`plugins/fundpilot/`为插件、角色、提示词、Skills及runtime；`config/fund-universe.json`配置数据研究池；`data/real/`保存真实来源与SHA256；`evidence/step4/`和`evidence/step5/`保存验证记录。Node/Playwright仅用于开发时浏览器检查，打开报告不需要Node、服务器或CDN。历史模拟数据只保留作教学和数学测试。
-
-## 开发与提交
-
-关键变更保留有意义的 Git 提交。最终仍需真实新日期更新案例、最终人工验收、补全姓名和学号，以及干净目录复现和打包验证。历史风险不是未来亏损上限，战略模板不是最优组合证明。
-
-最终压缩包命名为实际学号加 `-aic.zip`，必须包含完整隐藏 `.git/` 和历史，不能以 GitHub Download ZIP 或 `git archive` 代替。凭据、账户日志及私人客户需求不得进入文件或历史。
+完整测试包含真实数据与 PDF 核对。数据刷新及课程提交规则见[数据指南](docs/data-sources.md)和[作业对照](docs/assignment-map.md)。正式打包时使用真实学号命名 `学号-aic.zip` 并保留完整 Git 历史。

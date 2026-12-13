@@ -1,0 +1,42 @@
+{
+  "schema": "fundpilot-evolution-1",
+  "frozen_on": "2026-12-13",
+  "account": "course",
+  "demo": true,
+  "diagnostics": {
+    "period": [
+      "2026-11-02",
+      "2026-12-10"
+    ],
+    "actual_pnl": -24973,
+    "first_scenario_pnl": 3551,
+    "first_mismatch": [
+      "006409"
+    ],
+    "unlinked_count": 2,
+    "unspecified_buy_count": 0,
+    "fees_unknown": 0,
+    "largest_loss": {
+      "code": "002610",
+      "pnl": -29000
+    },
+    "finding": "存在执行或费用差异，单次复盘无法归因到策略规则"
+  },
+  "review_sha256": "90baa442e020086a461eedfee9832d41157c7c58626c3e77c32a9f488977c068",
+  "engine": "4f05e60276193756ddaae0dfa429b1bf3611cf5bcf6b4e0778d23490acdc01e7",
+  "base_panel": "4d30e92dcc5236bf3faea16035582efb17eff048f10e62667b9fc3c94d4e0030",
+  "history_end": "2026-12-10",
+  "rule": {
+    "baseline": "full",
+    "candidate": "cash5",
+    "policy": "limit_new_sector_etf",
+    "sector_budget_ratio": 0,
+    "forward_sessions": 120,
+    "costs": [
+      1,
+      2
+    ],
+    "comparison": "candidate gain >= baseline gain and candidate drawdown <= baseline drawdown after costs"
+  },
+  "id": "FP-EV-42481711ad10cc56"
+}

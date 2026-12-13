@@ -1,12 +1,12 @@
 {
   "name": "fundpilot",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Fund selection, allocation research and independent review in Codex",
   "skills": "./skills/",
   "interface": {
     "displayName": "FundPilot AI",
     "shortDescription": "输入资产和持仓，生成个人基金配置报告",
-    "longDescription": "选择 personal-report，用中文描述资产、持仓、期限与风险偏好。报告整合首笔和退出条件、基金与经理比较、行业筛选、历史对照和独立审核。用 trade-ledger 在本机登记已确认的交易、分红、回款和更正。用 investment-review 对照账户盈亏、原计划首笔与基准。",
+    "longDescription": "选择 personal-report，用中文描述资产、持仓、期限与风险偏好。报告整合首笔和退出条件、基金与经理比较、行业筛选、历史对照和独立审核。用 trade-ledger 在本机登记已确认的交易、分红、回款和更正。用 investment-review 对照账户盈亏、原计划首笔与基准。用 strategy-evolution 检验候选规则并管理启用版本。",
     "developerName": "FundPilot AI",
     "category": "Productivity",
     "capabilities": []

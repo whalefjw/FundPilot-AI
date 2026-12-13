@@ -340,6 +340,7 @@ def main(argv=None, project_root=None, plugin_root=None):
     parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--request", type=Path)
+    parser.add_argument("--strategy-account", default="personal")
     parser.add_argument("--max-rounds", type=int, default=3)
     parser.add_argument("--max-calls", type=int, default=6)
     parser.add_argument("--seconds", type=int, default=1800)
@@ -374,7 +375,9 @@ def main(argv=None, project_root=None, plugin_root=None):
             if root is None or args.request is None:
                 parser.error("start requires project-root and request; use the plugin start Skill for intake")
             snapshot = args.snapshot or latest_snapshot(root)
-            new_run(args.run_dir, snapshot, load_json(args.request), plugin_root or root / "plugins/fundpilot",
+            from .evolution_store import apply_policy
+            intake = apply_policy(root, load_json(args.request), args.strategy_account)
+            new_run(args.run_dir, snapshot, intake, plugin_root or root / "plugins/fundpilot",
                     args.max_rounds, args.max_calls, args.seconds, project_root=root)
             state = run(args.run_dir)
         elif args.action == "resume":

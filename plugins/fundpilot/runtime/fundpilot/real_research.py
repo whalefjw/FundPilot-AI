@@ -84,6 +84,8 @@ def normalize_request(intake, tier=None):
     for key in ("sector_budget_ratio","sector_loss_budget_ratio"):
         if key in intake and intake[key] is not None:
             request[key] = number(intake[key],key,0,1)
+    if "strategy_adoption" in intake:
+        request["strategy_adoption"] = intake["strategy_adoption"]
     if intake.get("exchange_etf_access") is not None:
         if not isinstance(intake["exchange_etf_access"], bool):
             raise ValidationError("exchange_etf_access must be a boolean")

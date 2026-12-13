@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>FundPilot 策略提案</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#173b52;font:16px/1.65 "Microsoft YaHei UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(16px,4vw,54px)}header{background:#103350;color:white;padding:clamp(19px,4vw,40px);border-radius:14px}
+header p{color:#d2e5ee}h1,h2,p{margin:0 0 12px}p,li{overflow-wrap:anywhere}section{padding:24px 0;border-bottom:1px solid #d2e1e5}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;background:white}
+td,th{padding:9px 12px;border-bottom:1px solid #dfe9ec;text-align:left;white-space:nowrap}th{background:#e3eef1}
+strong{color:#067461}header strong{color:#acf1df}.note{border-left:4px solid #ab7324;padding:12px 14px;background:#fff5e4}
+</style></head><body><main><header><h1>策略改进提案</h1>
+<p>课程示例　FP-EV-42481711ad10cc56　冻结日 2026-12-13</p>
+<p><strong>等待前瞻样本</strong>　比较保留行业轮动与暂缓行业 ETF 新增。</p></header>
+<section><h2>这次复盘发现了什么</h2>
+<p>存在执行或费用差异，单次复盘无法归因到策略规则。区间 2026-11-02 至 2026-12-10，账户盈亏 -249.73 元。贡献最小的基金为 002610，贡献 -290.00 元。</p>
+<p>计划首笔金额有差异的基金 1 只，未关联本计划的买卖 2 笔，费用待核对 0 笔。</p>
+</section><section><h2>候选规则怎样检验</h2>
+<p>保持核心组合的分批、择时和退出规则。对照组用 5% 预算做行业轮动，候选组保留同等现金预算。下面两个区间都属于已看过的历史。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">区间</th><th scope="col">日期</th><th scope="col">成本场景</th><th scope="col">基准收益</th><th scope="col">候选收益</th><th scope="col">基准回撤</th><th scope="col">候选回撤</th><th scope="col">是否双指标达标</th></tr></thead><tbody><tr><td>2023—2024 回顾段</td><td>2023-01-03 至 2024-12-31</td><td>1 倍</td><td>13.74%</td><td>13.79%</td><td>4.16%</td><td>3.89%</td><td>通过</td></tr><tr><td>2023—2024 回顾段</td><td>2023-01-03 至 2024-12-31</td><td>2 倍</td><td>13.58%</td><td>13.65%</td><td>4.20%</td><td>3.91%</td><td>通过</td></tr><tr><td>2025—2026 时间切分回顾</td><td>2025-01-02 至 2026-12-10</td><td>1 倍</td><td>8.45%</td><td>8.24%</td><td>6.13%</td><td>5.70%</td><td>未过</td></tr><tr><td>2025—2026 时间切分回顾</td><td>2025-01-02 至 2026-12-10</td><td>2 倍</td><td>8.29%</td><td>8.14%</td><td>6.18%</td><td>5.73%</td><td>未过</td></tr></tbody></table></div>
+<p class="note">冻结后已有 0 个可用交易日，至少要求 120 个。基准成本和双倍成本下，候选都要达到收益不低于基准、最大回撤不高于基准的要求。</p>
+</section><section><h2>独立审核</h2><p>评估状态为 awaiting_forward，冻结后已观察 0 个交易日，未达到首个前瞻窗口所需的 120 个交易日。两段历史回顾的结论也不一致。维持当前策略，保留现有持仓和已保存报告。</p><ul><li>提案编号、基础及双倍成本档位和 120 个交易日门槛与评估一致。逐项核对后，历史通过标记与收益、最大回撤数值相符。2023—2024 年两档成本下，候选费后收益分别高出基准约 0.042 和 0.070 个百分点，最大回撤均较小。2025—2026 年两档成本下，候选最大回撤仍较小，费后收益分别低于基准约 0.205 和 0.149 个百分点，因此均未通过。</li><li>候选在两个历史分段和两档成本下的报告费用均低于基准。摘要仅列出汇总费用，无法核实逐笔计费、滑点或其他交易摩擦的覆盖。前瞻结果为空，两档成本下的前瞻收益与回撤均待验证。</li><li>历史数据截至 2026 年 12 月 10 日，提案于 12 月 13 日冻结。2025—2026 年分段仍属于冻结前的历史回顾。真正的前瞻验证须使用冻结后首个窗口的新交易日。证据未提供行情可用时点、信号生成时点或下单与成交记录，无法核验信号是否只使用当时可得的信息。</li><li>两段历史分别覆盖 484 和 470 个交易日，各方案在每段的订单数仅为 17 至 31 笔。交易日数不能直接视为独立策略样本。证据未提供历史各时点的基金池构成与准入记录，无法排除固定池带来的幸存者偏差或事后选池偏差。</li><li>回测候选 cash5 将课程的 5% 行业仓预算留作现金。真实启用仅收紧行业 ETF 的新增上限，保留现有持仓，两者的仓位与现金路径可能不同。真实账户的单期亏损缺少可比的反事实，无法证明策略导致亏损，也无法证明收紧上限能够避免亏损。</li></ul></section>
+<section><h2>启用与回退</h2><p>通过前瞻检验和独立审核后，用户可启用对应版本。启用后，新个人报告会展示本地采用版本，并将行业 ETF 新增上限收紧为零。课程 5% 现金情景与个人配置口径有差异。回退可恢复前一版；既有账本和报告仍按原版本保存。</p></section>
+</main></body></html>

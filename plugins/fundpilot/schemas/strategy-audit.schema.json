@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "proposal_id": {
+      "type": "string"
+    },
+    "evaluation_sha256": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "clear",
+        "block"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "proposal_id",
+    "evaluation_sha256",
+    "decision",
+    "summary",
+    "findings"
+  ],
+  "additionalProperties": false
+}

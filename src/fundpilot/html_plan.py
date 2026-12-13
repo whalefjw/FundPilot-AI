@@ -110,9 +110,12 @@ def overview(evidence, study):
         <div class="position"><small>首笔上限</small><b>{money(r['first'])}</b></div>
         <div class="why"><strong>{label}</strong>　{escape(note)}<div>{anchors}</div></div></li>"""
         )
+    adopted = req.get("strategy_adoption")
+    policy_note = (f'<p class="boundary">采用本地策略版本 {escape(adopted["id"])}。本轮行业 ETF 新增上限为零。</p>' if adopted else "")
     return f"""<header id="overview">
     <div class="plan-title"><h1>我的基金配置计划</h1><span>{req['investment_horizon_years']:g} 年　{risk}风险</span></div>
     <p class="small">{identity} <span class="version">计划编号 {plan['plan_id']}</span>　<span class="version">策略编号 {escape(plan['strategy_id'])}</span></p>
+    {policy_note}
     <div class="lead-plan"><h2>{decision}</h2><p>{reason}</p>
     <p>{x['check_date']} 先核对开放状态、费率和最新行情，{x['next_review']} 再复核。遇休市顺延。本页不会下单。</p></div>
     <h2 class="money-title">这笔 {money(a['capital'])} 怎么分？</h2>

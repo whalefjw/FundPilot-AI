@@ -29,11 +29,43 @@ def series_map(rows, days):
     return [values[d] for d in days]
 
 
-def assemble(s, sup, out):
+def extend(old, new):
+    """Continue the registered daily data without revising its historical observations."""
+    n = len(old["days"])
+    if new["days"][:n] != old["days"] or len(new["days"]) <= n:
+        raise ValueError("The new panel must extend the original common trading calendar")
+    if any(new[key].keys() != old[key].keys() for key in ("sectors", "funds", "etfs")):
+        raise ValueError("Industry taxonomy or fund universe changed")
+    for key in ("csi", "sh"):
+        new[key][:n] = old[key]
+    for name, row in new["sectors"].items():
+        row[:n] = old["sectors"][name]
+    for key, fields in (
+        ("funds", ("path", "status")),
+        ("etfs", ("close", "amount", "unit", "nav")),
+    ):
+        for code, row in new[key].items():
+            reference = old[key][code]
+            for field in fields:
+                values = row[field]
+                if field in ("path", "nav") and values[n - 1] and reference[field][-1]:
+                    factor = reference[field][-1] / values[n - 1]
+                    values[n:] = [v * factor if v is not None else None for v in values[n:]]
+                values[:n] = reference[field]
+            for field, value in reference.items():
+                if field not in fields and field != "actions":
+                    row[field] = value
+            if "actions" in row:
+                tail = {d: v for d, v in row["actions"].items() if d > old["days"][-1]}
+                row["actions"] = {**reference["actions"], **tail}
+    return new
+
+
+def assemble(s, sup, out, end="2026-12-10", prior=None):
     if (out / "sealed.json").exists():
         raise ValueError("Use a new snapshot")
     bench = read(s / "benchmark.json")
-    days = [r["date"][:10] for r in bench if "2021-11-01" <= r["date"][:10] <= "2026-12-10"]
+    days = [r["date"][:10] for r in bench if "2021-11-01" <= r["date"][:10] <= end]
     assert days == sorted(set(days))
     daily = set(read(s / "manifest.json")["expected_dates"])
     start = next(i for i, d in enumerate(days) if d >= "2023-01-01")
@@ -72,7 +104,7 @@ def assemble(s, sup, out):
         calendar = market["dates"]
         values = dict(zip(calendar, sector["values"]))
         sources = {}
-        for year in range(2022, 2026):
+        for year in range(2022, int(end[:4]) + 1):
             for endpoint in ("ths", "v6"):
                 raw = out / endpoint / f"{k}-{year}.raw"
                 if not raw.exists():
@@ -133,6 +165,8 @@ def assemble(s, sup, out):
             unit=[nav.get(d) for d in days],
             nav=list(map(dict(rec["nav"]).get, days)),
         )
+    if prior:
+        panel = extend(read(prior), panel)
     dump_json(out / "panel.json", panel)
     meta = dict(
         snapshot=sha256(s / "sealed.json"),
@@ -156,5 +190,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     for field in ("snapshot", "supplement", "out"):
         p.add_argument("--" + field, type=Path, required=True)
+    p.add_argument("--end", default="2026-12-10")
+    p.add_argument("--prior-panel", type=Path)
     a = p.parse_args()
-    assemble(a.snapshot, a.supplement, a.out)
+    assemble(a.snapshot, a.supplement, a.out, a.end, a.prior_panel)

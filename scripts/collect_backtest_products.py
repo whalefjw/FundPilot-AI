@@ -39,12 +39,12 @@ PROXIES = {
 CORE = ["050025", "110020", "006409", "006491", "002610", "000051", "000198"]
 
 
-def trading(client, code):
+def trading(client, code, end="2026-12-11"):
     result = {}
     page = 0
     while True:
         page += 1
-        if page > 80:
+        if page > 200:
             raise ValueError("Unexpected page count")
         data = client.json(
             f"status-{code}-{page}",
@@ -52,7 +52,7 @@ def trading(client, code):
             {
                 "fundCode": code,
                 "startDate": "2023-01-01",
-                "endDate": "2026-12-11",
+                "endDate": end,
                 "pageIndex": page,
                 "pageSize": 20,
             },
@@ -73,6 +73,7 @@ def main():
     p.add_argument("task", choices=["trading", "etfs"])
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--supplement", type=Path, required=True)
+    p.add_argument("--end", default="2026-12-11")
     args = p.parse_args()
     out = args.out
     if (out / "sealed.json").exists():
@@ -80,7 +81,7 @@ def main():
     client = SnapshotClient(out / args.task / "raw", minimum_interval=0.85)
     if args.task == "trading":
         for code in CORE:
-            data = trading(client, code)
+            data = trading(client, code, args.end)
             dump_json(out / "trading" / f"{code}.json", data)
             print(code, len(data), sorted(set(v[0] for v in data.values())), flush=True)
     else:
@@ -108,11 +109,11 @@ def main():
                 fields = profile(provider, code)
                 if not fields["基金代码"].startswith(code):
                     raise ValueError("Identity mismatch")
-                nav, method = fund_index(provider, code, "2022-01-01", "2026-12-11")
+                nav, method = fund_index(provider, code, "2022-01-01", args.end)
                 bars = [
                     [r["date"][:10], r["close"], r["amount"]]
                     for r in quotes
-                    if "2022-01-01" <= r["date"][:10] <= "2026-12-11"
+                    if "2022-01-01" <= r["date"][:10] <= args.end
                 ]
                 dump_json(
                     dest,

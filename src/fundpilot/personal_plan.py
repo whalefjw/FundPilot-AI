@@ -35,6 +35,8 @@ def build_plan(evidence, study=None):
         sector_budget=req.get("sector_budget_ratio"),
         sector_loss_budget=req.get("sector_loss_budget_ratio"),
     )
+    if req.get("strategy_adoption"):
+        strategy["evolution"] = req["strategy_adoption"]["id"]
     strategy_id = "FP-" + x["version"] + "-" + canonical_hash(strategy)[:10]
     items = {}
     for code, r in x["rows"].items():

@@ -8,6 +8,9 @@ sys.path.insert(0, str(PLUGIN / "runtime"))
 from fundpilot.research import main
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["strategy"]:
+        from fundpilot.evolution_cli import main as evolution
+        raise SystemExit(evolution(sys.argv[2:], plugin=PLUGIN))
     if sys.argv[1:2] == ["review-period"]:
         from fundpilot.review_cli import main as review_period
         raise SystemExit(review_period(sys.argv[2:]))
