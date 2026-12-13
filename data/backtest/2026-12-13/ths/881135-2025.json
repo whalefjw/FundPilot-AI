@@ -1,0 +1,13 @@
+{
+  "key": "881135-2025",
+  "url": "https://d.10jqka.com.cn/v4/line/bk_881135/01/2025.js",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:40:13.783497+00:00",
+  "tls_verified": true,
+  "final_url": "https://d.10jqka.com.cn/v4/line/bk_881135/01/2025.js",
+  "content_type": "application/javascript",
+  "sha256": "e4614d5ddf117ea36d56156d0cfafbb0e7632ea2fb75bb8593ff94c4cfcdb4fa",
+  "bytes": 18274,
+  "elapsed_seconds": 0.062
+}

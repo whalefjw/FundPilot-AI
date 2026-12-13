@@ -8,6 +8,9 @@ sys.path.insert(0, str(PLUGIN / "runtime"))
 from fundpilot.research import main
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["backtest"]:
+        from fundpilot.backtest_report import main as backtest
+        raise SystemExit(backtest())
     if len(sys.argv) > 1 and sys.argv[1] in {"profile", "start", "resume", "status", "pause", "cancel", "accept"}:
         from fundpilot.controller import main as workflow
         raise SystemExit(workflow(plugin_root=PLUGIN))

@@ -1,0 +1,19 @@
+{
+  "key": "status-006491-26",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "006491",
+    "startDate": "2023-01-01",
+    "endDate": "2026-12-11",
+    "pageIndex": 26,
+    "pageSize": 20
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:43:51.722616+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=006491&startDate=2023-01-01&endDate=2026-12-11&pageIndex=26&pageSize=20",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "280c6d2d75d804aa7a6ce8f8e1a6a4e98ced462bfe7affb222798c9d30cf9f28",
+  "bytes": 4513,
+  "elapsed_seconds": 0.063
+}

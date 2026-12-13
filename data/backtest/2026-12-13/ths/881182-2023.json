@@ -1,0 +1,13 @@
+{
+  "key": "881182-2023",
+  "url": "https://d.10jqka.com.cn/v4/line/bk_881182/01/2023.js",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:43:10.565037+00:00",
+  "tls_verified": true,
+  "final_url": "https://d.10jqka.com.cn/v4/line/bk_881182/01/2023.js",
+  "content_type": "application/javascript",
+  "sha256": "85a993332640b3e8af7c5731bffae1452d38075516f9f13d1a46b477c9e6ee8c",
+  "bytes": 18186,
+  "elapsed_seconds": 0.062
+}

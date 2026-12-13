@@ -1,0 +1,19 @@
+{
+  "key": "status-110020-45",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "110020",
+    "startDate": "2023-01-01",
+    "endDate": "2026-12-11",
+    "pageIndex": 45,
+    "pageSize": 20
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:42:45.737060+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=110020&startDate=2023-01-01&endDate=2026-12-11&pageIndex=45&pageSize=20",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "1cf03746278dfcd70504963c32ff1e27d69ad52410468993bfa439fc9f158044",
+  "bytes": 4528,
+  "elapsed_seconds": 0.062
+}

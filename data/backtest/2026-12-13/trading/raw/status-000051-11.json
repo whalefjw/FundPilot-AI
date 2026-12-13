@@ -1,0 +1,19 @@
+{
+  "key": "status-000051-11",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "000051",
+    "startDate": "2023-01-01",
+    "endDate": "2026-12-11",
+    "pageIndex": 11,
+    "pageSize": 20
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:45:01.382977+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=000051&startDate=2023-01-01&endDate=2026-12-11&pageIndex=11&pageSize=20",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "6b86c57a3f11c83079d58d8ea9d32876a73c05e3dabbef45d3405cd42b105f44",
+  "bytes": 4522,
+  "elapsed_seconds": 0.047
+}

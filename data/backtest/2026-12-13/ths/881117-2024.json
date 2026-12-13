@@ -1,0 +1,13 @@
+{
+  "key": "881117-2024",
+  "url": "https://d.10jqka.com.cn/v4/line/bk_881117/01/2024.js",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:42:06.934786+00:00",
+  "tls_verified": true,
+  "final_url": "https://d.10jqka.com.cn/v4/line/bk_881117/01/2024.js",
+  "content_type": "application/javascript",
+  "sha256": "d111f689b8a8399b31c814a91ff340088fdd77da00567934f61094a0bf8cdd17",
+  "bytes": 18683,
+  "elapsed_seconds": 0.062
+}

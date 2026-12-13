@@ -1,0 +1,13 @@
+{
+  "key": "881136-2022",
+  "url": "https://d.10jqka.com.cn/v4/line/bk_881136/01/2022.js",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T06:43:58.159939+00:00",
+  "tls_verified": true,
+  "final_url": "https://d.10jqka.com.cn/v4/line/bk_881136/01/2022.js",
+  "content_type": "application/javascript",
+  "sha256": "6208276334b853d82c51d2bdb625d629470ec153d686f1747f3b2c3048604297",
+  "bytes": 18203,
+  "elapsed_seconds": 0.078
+}
