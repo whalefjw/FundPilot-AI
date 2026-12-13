@@ -1,6 +1,47 @@
 # FundPilot AI（基金领航）
 
-FundPilot 是面向个人投资者的 **Codex 本地公募基金研究插件**。你可以用中文描述资产和持仓，查看基金配置及分批买卖条件，将实际成交记入账本，再按期间复盘和检验策略。当前版本 **0.17.0**。项目用于 AI Coding in Finance 期末作业。
+FundPilot 是面向个人投资者的 **Codex 本地公募基金研究插件**。你可以用中文描述资产和持仓，查看基金配置及分批买卖条件，将实际成交记入账本，再按期间复盘和检验策略。当前版本 **0.17.0**。
+
+- **作者与产品负责人** Eva（GitHub [whalefjw](https://github.com/whalefjw)）
+- **课程** AI Coding in Finance · Fall 2026 · 个人期末作业
+- **GitHub 仓库** [whalefjw/FundPilot-AI](https://github.com/whalefjw/FundPilot-AI)
+
+## 公司、客户与产品
+
+**基金领航（FundPilot AI）** 服务研究时间有限、希望用公募基金配置资产的个人投资者。客户需要把期限、应急预留、已有持仓和可承受亏损转成一份可以理解、核对和持续复查的方案。产品将公开基金披露、市场和行业数据、确定性计算及独立审核汇总到离线 HTML 报告中。客户可以先核对应急金、本轮首笔和等待条件，再查看逐只基金的选择依据，成交后用记账和复盘核对执行结果。
+
+**质量如何判断** 看资金和持仓能否对账、关键指标能否用冻结数据复算、配置信号是否遵守风险预算和已核实的申赎状态、审核是否对应当前报告版本，以及中断后的运行能否保留已验证成果。[公司设计与产品范围](docs/company-design.md)
+
+## 团队与工作流
+
+```mermaid
+flowchart TD
+    Client["客户提供期限、资产与风险约束"] --> Controller["Python Controller 校验输入和运行预算"]
+    Controller --> Evidence["数据准备与确定性计算，冻结快照、指标和候选配置"]
+    Evidence --> Research["Codex 研究会话负责市场、选基与配置解释"]
+    Research --> Gate["代码检查引用、约束和版本"]
+    Gate --> Critic["独立 Codex Critic 只读核对研究稿和证据"]
+    Critic --> Decision{"当前版本有阻断问题？"}
+    Decision -->|有，预算允许| Repair["Controller 冻结修订意见"]
+    Repair --> Research
+    Decision -->|有，预算耗尽| Stop["记录问题及终止状态"]
+    Decision -->|无且通过交付检查| Report["生成 HTML、Markdown 和计划 JSON，待人工验收"]
+    Report --> Owner{"产品负责人验收"}
+    Owner -->|确认采用| Followup["客户确认实际成交后记账，再复盘与检验策略"]
+```
+
+研究侧将数据、市场、选基与配置职责合并在一个 Codex 会话里，独立 Critic 在新的只读会话中重新核对。Python 负责按顺序交接输入、计算结果、草稿和审核意见，并保存运行状态、文件摘要和调用预算。暂停后可以从安全检查点恢复，恢复前会重验输入、产物和版本。
+
+| 角色 | 输入与知识来源 | 工具与 Skills | 输出、权限及交接 |
+| --- | --- | --- | --- |
+| 数据准备 | 公开基金披露、净值、行业指数与交易状态 | `data`、采集脚本、快照校验 | 生成可追溯的数据快照和缺口说明，交给计算与研究 |
+| 市场与行业 | 宽基、行业收益、趋势、估值及产品映射 | `rotation`、Python 行业排序和择时计算 | 提交观察名单与入场条件，供选基与配置使用 |
+| 基金研究 | 同类产品、经理任期、费率、持仓与风险指标 | `selection`、`research`、指标和穿透计算 | 在冻结证据上解释选择、备选与风险，交给配置 |
+| 配置 | 客户约束、持仓、候选基金与预算 | `allocation`、账户和执行规则计算 | 提交配置解释及分批方案，遵守产品池、风险和资金约束 |
+| 独立审核 | 冻结证据、研究稿与文件摘要 | `review`、独立 Critic 提示词与输出结构 | 在只读会话提出问题和严重程度，交 Controller 检查与分派 |
+| Controller 与产品负责人 | 客户需求、计算约束、审核意见和运行状态 | `start`、Python 状态与验收命令 | Controller 执行检查、暂停、恢复和交付。负责人保留金融假设、风险政策、策略启用和最终验收决定 |
+
+确定性计算由 [Python 核心](src/fundpilot/) 完成。入口包括 [账户和分配](src/fundpilot/account.py)、[组合与约束](src/fundpilot/portfolio.py)、[收益率和回撤](src/fundpilot/metrics.py)、[执行条件](src/fundpilot/execution.py)及[期间复盘](src/fundpilot/review_period.py)。模型负责解释证据、提出比较判断和审核问题。代码检查金额、权重、净值和证据版本，控制可交付状态。[完整角色合同](plugins/fundpilot/references/roles.md)
 
 ## 从哪一个 Skill 开始
 
@@ -28,9 +69,23 @@ codex plugin add fundpilot@fundpilot-local --json
 
 已添加市场的用户，拉取更新后重新 build，再刷新已安装插件。打开新 Codex 会话后选择技能。本项目使用本地仓库市场。[OpenAI 插件市场说明](https://developers.openai.com/plugins/build/plugins)
 
-- **阅读网页与本地计算**需要浏览器和 Python。Windows 和 Python 3.9.18 已在项目中验证，离线计算使用标准库。
+- **阅读已归档的 HTML**只需浏览器。**运行离线计算**需要 Python，已在 Windows 和 Python 3.9.18 验证，离线计算使用标准库。
 - **生成经独立审核的配置报告**需要配套封存数据、`pdftotext`、已登录的 Codex CLI 和网络。研究与 Critic 分别使用新的只读会话。
 - **更新行情**安装 `requirements-live.txt`。目前使用公开源，模型服务按自己的 Codex 账户使用。 [数据来源与更新方法](docs/data-sources.md)
+
+### 复现一次课程配置报告
+
+在已有完整项目目录的情况下，从项目根目录运行以下命令。每次启动使用新的运行目录名。课程输入是公开的示例账户。
+
+```powershell
+$tool = "plugins/fundpilot/scripts/fundpilot_tools.py"
+$run = "runs/aic-demo-01"
+python -X utf8 $tool profile --request examples/requests/account-verification.json
+python -X utf8 $tool report --project-root . --run-dir $run --request examples/requests/account-verification.json
+python -X utf8 $tool status --run-dir $run
+```
+
+新报告需要日期适用的封存数据。若本地行情快照已过期，按数据指南更新后再发起研究。完全离线评阅时，可以直接打开已归档的报告，并运行下面的测试。[已归档课程报告](examples/outputs/step14/report.html) · [数据更新指南](docs/data-sources.md)
 
 ## 功能与实际输入
 
@@ -77,18 +132,37 @@ codex plugin add fundpilot@fundpilot-local --json
 | 目录或文档 | 用途 |
 | --- | --- |
 | [插件源码](plugins/fundpilot/) | 清单、Skills、角色提示词、结构定义和随插件安装的运行代码 |
+| [本地插件市场](.agents/plugins/marketplace.json) / [基金池配置](config/fund-universe.json) | 插件发现入口与默认研究基金池 |
+| [角色提示词](plugins/fundpilot/prompts/) / [输出结构](plugins/fundpilot/schemas/) | 研究、独立审核及策略检验的交接格式 |
 | [计算核心](src/fundpilot/) / [测试](tests/) | 可复算的 Python 核心、封存校验、控制流程 |
+| [采集与构建脚本](scripts/) / [公开数据依赖](requirements-live.txt) | 更新真实数据、构建本地插件及复核报告 |
 | [封存市场数据](data/real/) / [数据口径](docs/data-sources.md) | 基金、行业、指数及其公开来源 |
+| [输入示例](examples/requests/account-verification.json) / [计划输出](examples/outputs/step14/plan.json) | 明确标记的模拟账户、首笔金额、触发条件和计划编号 |
 | [课程输出](examples/outputs/) / [验证证据](evidence/) | 示例报告、研究证据及测试记录 |
 | [计算方法](docs/calculation-methods.md) / [步骤计划](docs/development-plan.md) | 指标口径和每步验收条件 |
 | [课程要求对照](docs/assignment-map.md) / [公司设计](docs/company-design.md) | 课程交付及角色设计 |
 
 私人需求、交易账本、复盘和版本状态写入 Git 忽略的 `runs/`。已登录的 Codex 会话处理研究与审核所需的信息；直接打开 HTML 可离线阅读。GitHub 的账户和成交记录均为课程示例。策略研究与账本工具没有交易接口。
 
-### 重新验证
+## 验证、更新与恢复证据
+
+| 检查项 | 已保存的证据 |
+| --- | --- |
+| 配置、证据与审核可核对 | [配置流程记录](examples/outputs/step14/execution-record.json)保留两次模型交接及交付文件摘要。[资金复算](evidence/step14/execution-check.json)核对金额和交易状态。[页面验证](evidence/step14/browser-check.json)记录桌面和手机检查。 |
+| 数据更新保留已验证版本 | [更新保护记录](evidence/step4/update-guard.json)说明一次真实采集返回了重复行业、被校验拒绝的经过。此前封存快照保留，官方估值 PDF 可从缓存按原字节复现。 |
+| 中断后从检查点恢复 | [暂停与恢复记录](evidence/step4/recovery-record.json)记录暂停后从新进程恢复，复用同一份研究和证据，再完成独立审核。 |
+| 审核意见推动改进 | [诊断改进记录](evidence/step4/evolution-record.json)记录补充相关性、持仓重叠及申赎限制的背景与验证。[策略候选审核](examples/outputs/step17/audit.json)记录历史回顾后的前瞻样本缺口和阻断结论。 |
+
+### 运行测试
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-完整测试包含真实数据与 PDF 核对。数据刷新及课程提交规则见[数据指南](docs/data-sources.md)和[作业对照](docs/assignment-map.md)。正式打包时使用真实学号命名 `学号-aic.zip` 并保留完整 Git 历史。
+完整测试包含真实数据和 PDF 核对，需要 `pdftotext`。
+
+## 课程提交清单
+
+1. 在现有本地项目目录完成并提交最终改动，保留记录设计、实现、修复和验证的完整 Git 历史。用 `git rev-parse --is-shallow-repository` 检查，结果应为 `false`。
+2. 将现有本地项目的全部交付物与完整隐藏目录 `.git/` 放进同一个 ZIP。用实际学号替换文件名中的 `studentID`，提交 `studentID-aic.zip`。GitHub 的 **Download ZIP** 和 `git archive` 都不包含课程要求的完整 Git 历史。
+3. 从 ZIP 解压验证，在没有远端仓库访问权限的情况下仍能打开 README、代码、Skills、提示词、示例与证据，并查看完整提交历史。归档文件和 Git 历史都应排除凭据、私人客户数据及其他秘密。
