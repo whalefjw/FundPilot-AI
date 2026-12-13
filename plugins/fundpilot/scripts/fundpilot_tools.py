@@ -8,6 +8,9 @@ sys.path.insert(0, str(PLUGIN / "runtime"))
 from fundpilot.research import main
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["review-period"]:
+        from fundpilot.review_cli import main as review_period
+        raise SystemExit(review_period(sys.argv[2:]))
     if sys.argv[1:2] == ["ledger"]:
         from fundpilot.ledger_cli import main as ledger
         raise SystemExit(ledger(sys.argv[2:]))

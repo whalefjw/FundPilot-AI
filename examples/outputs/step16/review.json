@@ -1,0 +1,268 @@
+{
+  "schema": "fundpilot-review-1",
+  "demo": true,
+  "start": "2026-11-02",
+  "end": "2026-12-10",
+  "actual": {
+    "pnl": -24973,
+    "rate": -0.00264063780902688,
+    "gaps": [],
+    "start": {
+      "day": "2026-11-02",
+      "cash": 8000000,
+      "pending": 0,
+      "equity": 9194027,
+      "funds": {
+        "006409": {
+          "value": 394827,
+          "source": "公开单位净值",
+          "price": "1.0671"
+        },
+        "110020": {
+          "value": 799200,
+          "source": "公开单位净值",
+          "price": "1.665"
+        }
+      },
+      "gaps": []
+    },
+    "end": {
+      "day": "2026-12-10",
+      "cash": 7601000,
+      "pending": 0,
+      "equity": 9669054,
+      "funds": {
+        "002610": {
+          "value": 321000,
+          "source": "公开单位净值",
+          "price": "2.638"
+        },
+        "006409": {
+          "value": 1146862,
+          "source": "公开单位净值",
+          "price": "1.0702"
+        },
+        "110020": {
+          "value": 600192,
+          "source": "公开单位净值",
+          "price": "1.6672"
+        }
+      },
+      "gaps": []
+    }
+  },
+  "plan": {
+    "id": "FP-20261103-ec836b08a99cf43c",
+    "strategy": "FP-staged-1-943532a123",
+    "assumed_day": "2026-11-04",
+    "execution": [
+      {
+        "code": "006409",
+        "first": 800000,
+        "actual": 750000,
+        "other": 0,
+        "dates": [
+          "2026-11-04",
+          "2026-11-05"
+        ]
+      }
+    ],
+    "pnl": 3551,
+    "rate": 0.0003754817146459957,
+    "gaps": [],
+    "start": {
+      "day": "2026-11-02",
+      "cash": 8000000,
+      "pending": 0,
+      "equity": 9194027,
+      "funds": {
+        "006409": {
+          "value": 394827,
+          "source": "公开单位净值",
+          "price": "1.0671"
+        },
+        "110020": {
+          "value": 799200,
+          "source": "公开单位净值",
+          "price": "1.665"
+        }
+      },
+      "gaps": []
+    },
+    "end": {
+      "day": "2026-12-10",
+      "cash": 7700000,
+      "pending": 0,
+      "equity": 9697578,
+      "funds": {
+        "006409": {
+          "value": 1197322,
+          "source": "公开单位净值",
+          "price": "1.0702"
+        },
+        "110020": {
+          "value": 800256,
+          "source": "公开单位净值",
+          "price": "1.6672"
+        }
+      },
+      "gaps": []
+    }
+  },
+  "benchmark": {
+    "name": "沪深300价格指数",
+    "rate": 7.468412349965819e-06
+  },
+  "contribution": [
+    {
+      "code": "002610",
+      "start": 0,
+      "end": 321000,
+      "trade_cash": -350000,
+      "pnl": -29000,
+      "realized": 0,
+      "actions": [],
+      "plan_pnl": 0
+    },
+    {
+      "code": "006409",
+      "start": 394827,
+      "end": 1146862,
+      "trade_cash": -750000,
+      "pnl": 2035,
+      "realized": 0,
+      "actions": [],
+      "plan_pnl": 2495
+    },
+    {
+      "code": "110020",
+      "start": 799200,
+      "end": 600192,
+      "trade_cash": 201000,
+      "pnl": 1992,
+      "realized": 2250,
+      "actions": [],
+      "plan_pnl": 1056
+    }
+  ],
+  "deposits": 500000,
+  "withdrawals": 0,
+  "trade_fees": 753,
+  "separate_fees": 0,
+  "missing_fees": 0,
+  "events": [
+    {
+      "kind": "buy",
+      "day": "2026-11-04",
+      "reason": "课程模拟。先配置一部分国开债。",
+      "cash": 300000,
+      "code": "006409",
+      "fee": 150,
+      "shares": 280653313365,
+      "settled": false,
+      "plan": {
+        "id": "FP-20261103-ec836b08a99cf43c",
+        "strategy": "FP-staged-1-943532a123",
+        "first": 800000,
+        "limit": 1600000,
+        "sale_review": 0
+      },
+      "stage": "first",
+      "record_id": "review-buy-a",
+      "revision_id": "review-buy-a",
+      "sequence": 1,
+      "movement": -300000,
+      "balance": 7700000,
+      "realized": null,
+      "difference": "距首笔上限还有 5,000.00 元"
+    },
+    {
+      "kind": "buy",
+      "day": "2026-11-05",
+      "reason": "课程模拟。第二次成交后，仍留部分首笔预算。",
+      "cash": 450000,
+      "code": "006409",
+      "fee": 225,
+      "shares": 420979970048,
+      "settled": false,
+      "plan": {
+        "id": "FP-20261103-ec836b08a99cf43c",
+        "strategy": "FP-staged-1-943532a123",
+        "first": 800000,
+        "limit": 1600000,
+        "sale_review": 0
+      },
+      "stage": "first",
+      "record_id": "review-buy-b",
+      "revision_id": "review-buy-b",
+      "sequence": 2,
+      "movement": -450000,
+      "balance": 7250000,
+      "realized": null,
+      "difference": "距首笔上限还有 500.00 元"
+    },
+    {
+      "kind": "buy",
+      "day": "2026-11-05",
+      "reason": "课程模拟。加持黄金，作为原计划之外的配置。",
+      "cash": 350000,
+      "code": "002610",
+      "fee": 210,
+      "shares": 121683016767,
+      "settled": false,
+      "record_id": "review-other-buy",
+      "revision_id": "review-other-buy",
+      "sequence": 3,
+      "movement": -350000,
+      "balance": 6900000,
+      "realized": null,
+      "difference": null
+    },
+    {
+      "kind": "sell",
+      "day": "2026-11-12",
+      "reason": "课程模拟。降低境内股票暴露。",
+      "cash": 201000,
+      "code": "110020",
+      "fee": 168,
+      "shares": 120000000000,
+      "settled": false,
+      "record_id": "review-sell",
+      "revision_id": "review-sell",
+      "sequence": 4,
+      "movement": null,
+      "balance": 6900000,
+      "realized": 2250,
+      "difference": null
+    },
+    {
+      "kind": "settle",
+      "day": "2026-11-16",
+      "reason": "课程模拟。赎回款到账。",
+      "target": "review-sell",
+      "received": 201000,
+      "record_id": "review-settle",
+      "revision_id": "review-settle",
+      "sequence": 5,
+      "movement": 201000,
+      "balance": 7101000,
+      "realized": null,
+      "difference": null
+    },
+    {
+      "kind": "deposit",
+      "day": "2026-11-20",
+      "reason": "课程模拟。账户外转入资金。",
+      "cash": 500000,
+      "record_id": "review-deposit",
+      "revision_id": "review-deposit",
+      "sequence": 6,
+      "movement": 500000,
+      "balance": 7601000,
+      "realized": null,
+      "difference": null
+    }
+  ],
+  "snapshot_sha256": "5bcd1772fc5432df00ed61c0295193d2b98fc8036250df83874099b5fb2b4866",
+  "ledger_fingerprint": "0dfbfff513a8d000c0ba305dce1d7cbc2dbe9ee2569dca86fd201d6cef65d3a6"
+}

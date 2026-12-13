@@ -1,0 +1,48 @@
+{
+  "schema": "fundpilot-plan-1",
+  "strategy": {
+    "version": "staged-1",
+    "policy": "no sales; class shortfalls then pro rata cash; closed or unknown subscriptions stay in cash",
+    "risk": "moderate",
+    "targets": {
+      "domestic_equity": 0.3,
+      "bond": 0.4,
+      "overseas_equity": 0.15,
+      "gold": 0.1,
+      "cash": 0.05
+    },
+    "constraints": {
+      "public_mutual_funds_only": true,
+      "allow_leverage": false,
+      "allow_short_selling": false,
+      "max_single_fund_weight": 0.3
+    },
+    "etf_access": true,
+    "sector_budget": 0.05,
+    "sector_loss_budget": 0.01
+  },
+  "strategy_id": "FP-staged-1-943532a123",
+  "is_fictional": true,
+  "reviewed_on": "2026-11-03",
+  "check_date": "2026-11-04",
+  "status": "proposal_only",
+  "funds": {
+    "006409": {
+      "name": "富国中债-1-3年国开行债券指数A",
+      "asset": "bond",
+      "current": 394827,
+      "quota": 1600000,
+      "available": 1600000,
+      "first": 800000,
+      "steps": [
+        800000,
+        800000
+      ],
+      "waits": [],
+      "signal": "hold",
+      "sale_review": 0,
+      "target": 2000000
+    }
+  },
+  "plan_id": "FP-20261103-ec836b08a99cf43c"
+}

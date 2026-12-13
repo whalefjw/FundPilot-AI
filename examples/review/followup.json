@@ -1,0 +1,40 @@
+{
+  "events": [
+    {
+      "id": "review-other-buy",
+      "kind": "buy",
+      "date": "2026-11-05",
+      "code": "002610",
+      "cash": "3500.00",
+      "fee": "2.10",
+      "shares": "1216.83016767",
+      "reason": "课程模拟。加持黄金，作为原计划之外的配置。"
+    },
+    {
+      "id": "review-sell",
+      "kind": "sell",
+      "date": "2026-11-12",
+      "code": "110020",
+      "cash": "2010.00",
+      "fee": "1.68",
+      "shares": "1200",
+      "settled": false,
+      "reason": "课程模拟。降低境内股票暴露。"
+    },
+    {
+      "id": "review-settle",
+      "kind": "settle",
+      "date": "2026-11-16",
+      "target": "review-sell",
+      "cash": "2010.00",
+      "reason": "课程模拟。赎回款到账。"
+    },
+    {
+      "id": "review-deposit",
+      "kind": "deposit",
+      "date": "2026-11-20",
+      "cash": "5000.00",
+      "reason": "课程模拟。账户外转入资金。"
+    }
+  ]
+}
