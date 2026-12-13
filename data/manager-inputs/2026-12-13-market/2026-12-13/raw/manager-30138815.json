@@ -1,0 +1,13 @@
+{
+  "key": "manager-30138815",
+  "url": "https://fund.eastmoney.com/manager/30138815.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T05:30:54.577743+00:00",
+  "tls_verified": true,
+  "final_url": "https://fund.eastmoney.com/manager/30138815.html",
+  "content_type": "text/html",
+  "sha256": "84916bede4fed7590f9a28917aeb1ce1843a2843f8497d257e7bf4fbcfb82be5",
+  "bytes": 99134,
+  "elapsed_seconds": 0.219
+}

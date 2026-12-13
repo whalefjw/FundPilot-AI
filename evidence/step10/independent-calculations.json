@@ -1,0 +1,314 @@
+{
+  "timing_check": {
+    "market": {
+      "end": "2026-12-11",
+      "total": 90,
+      "above20": 75,
+      "above126": 11,
+      "sh": 3629.098,
+      "sh_ma": 3704.9315833333335,
+      "sh_rank": 0.05952380952380952,
+      "csi": 3989.751,
+      "csi_ma": 4152.0086,
+      "pe": 34.36973714,
+      "pe_rank": 0.25,
+      "pe_count": 3857,
+      "universe": 5583,
+      "quarters": 12,
+      "wait": [
+        "\u4e0a\u8bc1\u6536\u590d60\u65e5\u7ebf\uff08\u672c\u671f 3,704.93 \u70b9\uff09",
+        "\u6caa\u6df1300\u6536\u590d60\u65e5\u7ebf\uff08\u672c\u671f 4,152.01 \u70b9\uff09",
+        "\u7ad9\u4e0a126\u65e5\u7ebf\u7684\u884c\u4e1a\u81f3\u5c11 27 \u4e2a"
+      ]
+    },
+    "verified": [
+      {
+        "name": "\u767d\u9152",
+        "growth": -0.4294,
+        "multiple": 30.91434871,
+        "percentile": 1.0,
+        "ready": false,
+        "wait": [
+          "\u8ddd20\u65e5\u7ebf\u7684\u6da8\u5e45\u56de\u52305%\u4ee5\u5185\uff08\u672c\u671f\u4e0a\u9650 2,168.01 \u70b9\uff09",
+          "14\u65e5\u76f8\u5bf9\u5f3a\u5f31\u6307\u6807\u53ef\u6838\u4e14\u4e0d\u8d85\u8fc770",
+          "\u6210\u4ea4\u3001\u4e0a\u6da8\u5bb6\u6570\u548c\u51c0\u6d41\u5165\u81f3\u5c11\u4e24\u9879\u786e\u8ba4",
+          "PE\u5386\u53f2\u5206\u4f4d\u4e0d\u9ad8\u4e8e75%",
+          "\u4ee5\u65b0\u8d22\u62a5\u786e\u8ba4\u51c0\u5229\u540c\u6bd4\u4e2d\u4f4d\u6570\u975e\u8d1f\uff0c\u81f3\u5c11\u534a\u6570\u4f01\u4e1a\u76c8\u5229\u4e14\u81f3\u5c11\u534a\u6570\u51c0\u5229\u589e\u957f"
+        ]
+      },
+      {
+        "name": "\u5c0f\u5bb6\u7535",
+        "growth": -0.40190000000000003,
+        "multiple": 34.05660311,
+        "percentile": 0.75,
+        "ready": false,
+        "wait": [
+          "\u8ddd20\u65e5\u7ebf\u7684\u6da8\u5e45\u56de\u52305%\u4ee5\u5185\uff08\u672c\u671f\u4e0a\u9650 4,287.02 \u70b9\uff09",
+          "20\u65e5\u5e74\u5316\u6ce2\u52a8\u964d\u523040%\u4ee5\u5185",
+          "\u4ee5\u65b0\u8d22\u62a5\u786e\u8ba4\u51c0\u5229\u540c\u6bd4\u4e2d\u4f4d\u6570\u975e\u8d1f\uff0c\u81f3\u5c11\u534a\u6570\u4f01\u4e1a\u76c8\u5229\u4e14\u81f3\u5c11\u534a\u6570\u51c0\u5229\u589e\u957f"
+        ]
+      },
+      {
+        "name": "\u94f6\u884c",
+        "growth": 0.045,
+        "multiple": 0.55580112,
+        "percentile": 0.4166666666666667,
+        "ready": false,
+        "wait": [
+          "\u8fde\u7eed\u4e24\u65e5\u7ad9\u4e0a20\u65e5\u7ebf\uff08\u672c\u671f 1,460.90 \u70b9\uff09",
+          "\u6210\u4ea4\u3001\u4e0a\u6da8\u5bb6\u6570\u548c\u51c0\u6d41\u5165\u81f3\u5c11\u4e24\u9879\u786e\u8ba4"
+        ]
+      },
+      {
+        "name": "\u9ed1\u8272\u5bb6\u7535",
+        "growth": -0.05185000000000001,
+        "multiple": 46.08414795,
+        "percentile": 0.6666666666666666,
+        "ready": false,
+        "wait": [
+          "\u8ddd20\u65e5\u7ebf\u7684\u6da8\u5e45\u56de\u52305%\u4ee5\u5185\uff08\u672c\u671f\u4e0a\u9650 4,317.66 \u70b9\uff09",
+          "14\u65e5\u76f8\u5bf9\u5f3a\u5f31\u6307\u6807\u53ef\u6838\u4e14\u4e0d\u8d85\u8fc770",
+          "20\u65e5\u5e74\u5316\u6ce2\u52a8\u964d\u523040%\u4ee5\u5185",
+          "\u4ee5\u65b0\u8d22\u62a5\u786e\u8ba4\u51c0\u5229\u540c\u6bd4\u4e2d\u4f4d\u6570\u975e\u8d1f\uff0c\u81f3\u5c11\u534a\u6570\u4f01\u4e1a\u76c8\u5229\u4e14\u81f3\u5c11\u534a\u6570\u51c0\u5229\u589e\u957f"
+        ]
+      },
+      {
+        "name": "\u4fdd\u9669",
+        "growth": -0.32,
+        "multiple": 0.96335709,
+        "percentile": 0.25,
+        "ready": false,
+        "wait": [
+          "\u8fd163\u65e5\u6da8\u5e45\u8f6c\u6b63",
+          "\u8fde\u7eed\u4e24\u65e5\u7ad9\u4e0a20\u65e5\u7ebf\uff08\u672c\u671f 1,998.29 \u70b9\uff09",
+          "\u6210\u4ea4\u3001\u4e0a\u6da8\u5bb6\u6570\u548c\u51c0\u6d41\u5165\u81f3\u5c11\u4e24\u9879\u786e\u8ba4",
+          "\u4ee5\u65b0\u8d22\u62a5\u786e\u8ba4\u51c0\u5229\u540c\u6bd4\u4e2d\u4f4d\u6570\u975e\u8d1f\uff0c\u81f3\u5c11\u534a\u6570\u4f01\u4e1a\u76c8\u5229\u4e14\u81f3\u5c11\u534a\u6570\u51c0\u5229\u589e\u957f"
+        ]
+      },
+      {
+        "name": "\u996e\u6599\u5236\u9020",
+        "growth": 0.05695000000000001,
+        "multiple": 26.44052441,
+        "percentile": 0.3333333333333333,
+        "ready": false,
+        "wait": [
+          "\u8fd163\u65e5\u6da8\u5e45\u8f6c\u6b63",
+          "\u8ddd20\u65e5\u7ebf\u7684\u6da8\u5e45\u56de\u52305%\u4ee5\u5185\uff08\u672c\u671f\u4e0a\u9650 4,758.54 \u70b9\uff09",
+          "14\u65e5\u76f8\u5bf9\u5f3a\u5f31\u6307\u6807\u53ef\u6838\u4e14\u4e0d\u8d85\u8fc770"
+        ]
+      },
+      {
+        "name": "\u98df\u54c1\u52a0\u5de5\u5236\u9020",
+        "growth": -0.09004999999999999,
+        "multiple": 26.89199098,
+        "percentile": 0.4166666666666667,
+        "ready": false,
+        "wait": [
+          "\u8fd163\u65e5\u6da8\u5e45\u8f6c\u6b63",
+          "\u8ddd20\u65e5\u7ebf\u7684\u6da8\u5e45\u56de\u52305%\u4ee5\u5185\uff08\u672c\u671f\u4e0a\u9650 4,624.06 \u70b9\uff09",
+          "\u4ee5\u65b0\u8d22\u62a5\u786e\u8ba4\u51c0\u5229\u540c\u6bd4\u4e2d\u4f4d\u6570\u975e\u8d1f\uff0c\u81f3\u5c11\u534a\u6570\u4f01\u4e1a\u76c8\u5229\u4e14\u81f3\u5c11\u534a\u6570\u51c0\u5229\u589e\u957f"
+        ]
+      },
+      {
+        "name": "\u516c\u8def\u94c1\u8def\u8fd0\u8f93",
+        "growth": -0.05635,
+        "multiple": 16.50497997,
+        "percentile": 0.75,
+        "ready": false,
+        "wait": [
+          "\u8fd163\u65e5\u6da8\u5e45\u8f6c\u6b63",
+          "\u8fde\u7eed\u4e24\u65e5\u7ad9\u4e0a20\u65e5\u7ebf\uff08\u672c\u671f 1,306.72 \u70b9\uff09",
+          "\u4ee5\u65b0\u8d22\u62a5\u786e\u8ba4\u51c0\u5229\u540c\u6bd4\u4e2d\u4f4d\u6570\u975e\u8d1f\uff0c\u81f3\u5c11\u534a\u6570\u4f01\u4e1a\u76c8\u5229\u4e14\u81f3\u5c11\u534a\u6570\u51c0\u5229\u589e\u957f"
+        ]
+      },
+      {
+        "name": "\u65c5\u6e38\u53ca\u9152\u5e97",
+        "growth": -0.026299999999999997,
+        "multiple": 43.40496793,
+        "percentile": 0.25,
+        "ready": false,
+        "wait": [
+          "\u8fd163\u65e5\u6da8\u5e45\u8f6c\u6b63",
+          "\u8ddd20\u65e5\u7ebf\u7684\u6da8\u5e45\u56de\u52305%\u4ee5\u5185\uff08\u672c\u671f\u4e0a\u9650 2,563.45 \u70b9\uff09",
+          "14\u65e5\u76f8\u5bf9\u5f3a\u5f31\u6307\u6807\u53ef\u6838\u4e14\u4e0d\u8d85\u8fc770",
+          "20\u65e5\u5e74\u5316\u6ce2\u52a8\u964d\u523040%\u4ee5\u5185",
+          "\u4ee5\u65b0\u8d22\u62a5\u786e\u8ba4\u51c0\u5229\u540c\u6bd4\u4e2d\u4f4d\u6570\u975e\u8d1f\uff0c\u81f3\u5c11\u534a\u6570\u4f01\u4e1a\u76c8\u5229\u4e14\u81f3\u5c11\u534a\u6570\u51c0\u5229\u589e\u957f"
+        ]
+      },
+      {
+        "name": "\u517b\u6b96\u4e1a",
+        "growth": -1.6305,
+        "multiple": 28.5070564,
+        "percentile": null,
+        "ready": false,
+        "wait": [
+          "\u8fd163\u65e5\u6da8\u5e45\u8f6c\u6b63",
+          "\u8ddd20\u65e5\u7ebf\u7684\u6da8\u5e45\u56de\u52305%\u4ee5\u5185\uff08\u672c\u671f\u4e0a\u9650 2,770.25 \u70b9\uff09",
+          "\u6b63\u4f30\u503c\u6837\u672c\u81f3\u5c113\u5bb6\u4e14\u8986\u76d6\u4e00\u534a\uff0c\u53d6\u5f97\u81f3\u5c118\u4e2a\u6709\u6548\u5b63\u672b\u540e\u518d\u8bc4\u4f30\u5206\u4f4d",
+          "PE\u5386\u53f2\u5206\u4f4d\u4e0d\u9ad8\u4e8e75%",
+          "\u4ee5\u65b0\u8d22\u62a5\u786e\u8ba4\u51c0\u5229\u540c\u6bd4\u4e2d\u4f4d\u6570\u975e\u8d1f\uff0c\u81f3\u5c11\u534a\u6570\u4f01\u4e1a\u76c8\u5229\u4e14\u81f3\u5c11\u534a\u6570\u51c0\u5229\u589e\u957f"
+        ]
+      },
+      {
+        "name": "\u5f71\u89c6\u9662\u7ebf",
+        "growth": -0.7224114259415,
+        "multiple": 97.28185862000001,
+        "percentile": null,
+        "ready": false,
+        "wait": [
+          "\u8fde\u7eed\u4e24\u65e5\u7ad9\u4e0a20\u65e5\u7ebf\uff08\u672c\u671f 1,448.13 \u70b9\uff09",
+          "20\u65e5\u5e74\u5316\u6ce2\u52a8\u964d\u523040%\u4ee5\u5185",
+          "\u6b63\u4f30\u503c\u6837\u672c\u81f3\u5c113\u5bb6\u4e14\u8986\u76d6\u4e00\u534a\uff0c\u53d6\u5f97\u81f3\u5c118\u4e2a\u6709\u6548\u5b63\u672b\u540e\u518d\u8bc4\u4f30\u5206\u4f4d",
+          "PE\u5386\u53f2\u5206\u4f4d\u4e0d\u9ad8\u4e8e75%",
+          "\u4ee5\u65b0\u8d22\u62a5\u786e\u8ba4\u51c0\u5229\u540c\u6bd4\u4e2d\u4f4d\u6570\u975e\u8d1f\uff0c\u81f3\u5c11\u534a\u6570\u4f01\u4e1a\u76c8\u5229\u4e14\u81f3\u5c11\u534a\u6570\u51c0\u5229\u589e\u957f"
+        ]
+      }
+    ],
+    "report_rows": 5854,
+    "valuation_observations": 70338
+  },
+  "discovery_check": {
+    "watchlist": [
+      "THS_881102",
+      "THS_881132",
+      "THS_881133",
+      "THS_881134",
+      "THS_881149",
+      "THS_881155",
+      "THS_881156",
+      "THS_881160",
+      "THS_881173",
+      "THS_881273",
+      "THS_881274"
+    ],
+    "verified_codes": 269,
+    "identified_insurer_weights": {
+      "001552": 0.23130000000000003,
+      "012605": 0.2851,
+      "160625": 0.23120000000000002,
+      "167301": 0.7585,
+      "512070": 0.3674,
+      "515630": 0.24169999999999997
+    },
+    "rank_dates": [
+      "2026-11-12",
+      "2026-12-11"
+    ],
+    "watchlist_ranks": [
+      {
+        "sector_id": "THS_881273",
+        "name": "\u767d\u9152",
+        "prior_rank": 5,
+        "rank": 1
+      },
+      {
+        "sector_id": "THS_881173",
+        "name": "\u5c0f\u5bb6\u7535",
+        "prior_rank": 10,
+        "rank": 2
+      },
+      {
+        "sector_id": "THS_881155",
+        "name": "\u94f6\u884c",
+        "prior_rank": 2,
+        "rank": 3
+      },
+      {
+        "sector_id": "THS_881132",
+        "name": "\u9ed1\u8272\u5bb6\u7535",
+        "prior_rank": 13,
+        "rank": 4
+      },
+      {
+        "sector_id": "THS_881156",
+        "name": "\u4fdd\u9669",
+        "prior_rank": 21,
+        "rank": 5
+      },
+      {
+        "sector_id": "THS_881133",
+        "name": "\u996e\u6599\u5236\u9020",
+        "prior_rank": 18,
+        "rank": 6
+      },
+      {
+        "sector_id": "THS_881134",
+        "name": "\u98df\u54c1\u52a0\u5de5\u5236\u9020",
+        "prior_rank": 12,
+        "rank": 7
+      },
+      {
+        "sector_id": "THS_881149",
+        "name": "\u516c\u8def\u94c1\u8def\u8fd0\u8f93",
+        "prior_rank": 4,
+        "rank": 10
+      },
+      {
+        "sector_id": "THS_881160",
+        "name": "\u65c5\u6e38\u53ca\u9152\u5e97",
+        "prior_rank": 25,
+        "rank": 11
+      },
+      {
+        "sector_id": "THS_881102",
+        "name": "\u517b\u6b96\u4e1a",
+        "prior_rank": 15,
+        "rank": 12
+      },
+      {
+        "sector_id": "THS_881274",
+        "name": "\u5f71\u89c6\u9662\u7ebf",
+        "prior_rank": 1,
+        "rank": 15
+      }
+    ]
+  },
+  "observations": 956,
+  "calendar_days": 1437,
+  "start": "2023-01-03",
+  "end": "2026-12-10",
+  "verified_etfs": [
+    "159736",
+    "159766",
+    "159805",
+    "159855",
+    "159862",
+    "159865",
+    "159867",
+    "159996",
+    "512070",
+    "512690",
+    "512700",
+    "512730",
+    "512800",
+    "512820",
+    "512980",
+    "515020",
+    "515170",
+    "515290",
+    "515630",
+    "515710",
+    "516210",
+    "516310",
+    "516620",
+    "516670",
+    "516760",
+    "560880",
+    "561120",
+    "562510"
+  ],
+  "verified_source_files": 970,
+  "period_results": {
+    "strategy": {
+      "cumulative_return": 0.28174417825518705,
+      "annualized_return": 0.06507868604403155,
+      "max_drawdown": 0.11531515430942696
+    },
+    "temporary": {
+      "cumulative_return": 0.17513642569443233,
+      "annualized_return": 0.04184358694074919,
+      "max_drawdown": 0.12228159653202808
+    }
+  },
+  "evidence_sha256": "97fd58bf4e6d4147551b0d8fa056d9b7d7cf0500b42ac2566ba5dc651e6db40c"
+}

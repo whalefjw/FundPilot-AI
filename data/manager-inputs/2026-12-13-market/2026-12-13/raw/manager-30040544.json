@@ -1,0 +1,13 @@
+{
+  "key": "manager-30040544",
+  "url": "https://fund.eastmoney.com/manager/30040544.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T05:31:27.001410+00:00",
+  "tls_verified": true,
+  "final_url": "https://fund.eastmoney.com/manager/30040544.html",
+  "content_type": "text/html",
+  "sha256": "26baa953aae2498e5224037cdcb2b34f39bb8da45f88aebaa782acbdadc6257d",
+  "bytes": 42110,
+  "elapsed_seconds": 0.25
+}

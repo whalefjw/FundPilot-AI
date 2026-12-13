@@ -68,8 +68,10 @@ def fingerprint(snapshot, intake, plugin):
     core = Path(__file__).parent
     snapshot = Path(snapshot)
     supplements = snapshot.parent.parent / "decision-inputs" / snapshot.name
+    managers = snapshot.parent.parent / "manager-inputs" / snapshot.name
     return canonical_hash({"snapshot": sha256(snapshot / "sealed.json"), "intake": intake,
                            "sector_inputs":{p.parent.name:sha256(p) for p in sorted(supplements.glob("*/sealed.json"))},
+                           "manager_inputs":{p.parent.name:sha256(p) for p in sorted(managers.glob("*/sealed.json"))},
                            "core": {path.name: sha256(path) for path in sorted(core.glob("*.py"))},
                            "plugin": {str(path.relative_to(plugin)): sha256(path)
                                       for directory in ("prompts", "schemas")

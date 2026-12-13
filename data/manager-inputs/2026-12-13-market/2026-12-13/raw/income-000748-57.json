@@ -1,0 +1,19 @@
+{
+  "key": "income-000748-57",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "000748",
+    "pageIndex": 57,
+    "pageSize": 200,
+    "startDate": "2023-01-01",
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T05:34:07.890140+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=000748&pageIndex=57&pageSize=200&startDate=2023-01-01&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "a8c7a86814f2f5d1367c37b9f1da28db37d276b944a65e635850784f5d0e91fd",
+  "bytes": 4590,
+  "elapsed_seconds": 0.094
+}

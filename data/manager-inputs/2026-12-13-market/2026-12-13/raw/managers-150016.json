@@ -1,0 +1,13 @@
+{
+  "key": "managers-150016",
+  "url": "https://fundf10.eastmoney.com/jjjl_150016.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T05:35:20.543460+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jjjl_150016.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "d9ab4776d9e026e322251ec4147ff7d3b3db1b700ef43a5e9845e3ec779ddd99",
+  "bytes": 46724,
+  "elapsed_seconds": 0.141
+}

@@ -16,6 +16,8 @@ python "P/scripts/fundpilot_tools.py" start --project-root "W" --run-dir "W/runs
 
 行业研究使用与 D 的 sealed.json 哈希一致且含 discovery 和 factors 的行业快照。先核对最新完整收盘日、共同净值日期和财报公告日。行情过期时先按 W/docs/step9-guide.md 更新真实快照，使用新目录，不覆盖封存文件。若缺配套数据，选新输出目录 S 为 W/data/decision-inputs/快照目录名/YYYY-MM-DD。季末取截至行情日已公开的最近完整披露期。先运行 python "W/scripts/collect_factor_inputs.py" --benchmark "D/benchmark.json" --output "S" --period "实际季末日期"，再运行 python "W/scripts/collect_investor_inputs.py" --snapshot "D" --output "S"。列明未取得的来源，不能把资料不齐当作允许买入。向客户先说明 market.timing 的共同前提和每个行业尚未满足的条件，再说明对应基金与额度。
 
+经理研究还需检查 W/data/manager-inputs 下与 D 和 S 两个封存摘要匹配的资料。缺失时参照 W/docs/step10-guide.md 先按基金经理编号采集任职表、核对其他产品净值及同类对照，然后封存。读取“经理历任业绩”和“为什么选这只”两部分，区分在管、卸任与共管。没有核实的履历不补造，不得把新增对照直接列为客户持仓。
+
 5. Controller 拥有状态与预算，模型使用全新只读上下文研究和审核。观察 status 和 events，按需解释进度。遇到源缺失、过期、预算耗尽或 NEEDS_RECONCILIATION 时说明具体问题，不替换模拟数据，不清零预算，不手工编辑状态使其通过。
 6. 只有AWAITING_HUMAN才展示冻结的report.html作为主要交付，附Markdown与JSON供复查。解释网页中的战略/当前资金安排、历史风险、底层穿透和基金筛选。该状态不等于用户已接受或资金可自动执行。未经用户明确要求接受本次准确版本，不调用accept。
 

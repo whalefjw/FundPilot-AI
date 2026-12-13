@@ -1,4 +1,5 @@
 """Embedded offline report assets; included in source and delivery fingerprints."""
+from . import career_assets
 
 CSS = r"""
 :root{--ink:#18324b;--blue:#163f6b;--teal:#167d9a;--gold:#ad781c;--red:#a4314b;--line:#d8e1eb;--muted:#53687d;--paper:#fff;--soft:#f2f6fa;--unknown:#e8edf3;--domestic_equity:#167d9a;--bond:#163f6b;--overseas_equity:#7364a5;--gold-asset:#ad781c;--cash:#5b8c82;--uninvested_cash:#aab8c7}
@@ -113,6 +114,9 @@ function disclosure(title,child){const node=el('details');node.append(el('summar
 function showFile(entry){
  const panel=$('fund-file'),code=entry.fund_id,f=files.get(code);
  panel.replaceChildren(el('h3',entry.name+'　'+code),sourceMenu(code));
+ if(P.careers?.by_fund[code]){
+  const a=el('a','查看现任经理的其他基金、回撤与任职记录 →');a.href='#career-'+code;panel.append(a);
+ }
  for(const group of P.discovery||[]){
   const product=group.products.find(p=>p.classes.some(s=>s.code===code));
   if(!product)continue;
@@ -175,6 +179,8 @@ function catalogue(){
  }
 }
 function openFromHash(){
+ const person=/^#career-(\d{6})$/.exec(location.hash);
+ if(person&&window.showCareer){window.showCareer(person[1]);return}
  if(/^#(sector-|etf-|timing-)/.test(location.hash)){
   const target=$(location.hash.slice(1));
   if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
@@ -190,6 +196,8 @@ function rotation(){const score=$('rotation-mode').value==='score',rows=[...P.ro
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;allocation()}));document.querySelectorAll('[data-metric]').forEach(b=>b.addEventListener('click',()=>{metric=b.dataset.metric;chart()}));
 document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{sortAsc=sortKey===b.dataset.sort?!sortAsc:true;sortKey=b.dataset.sort;fundTable()}));
 $('fund-search').addEventListener('input',fundTable);$('fund-type').addEventListener('change',fundTable);$('exposure-fund').addEventListener('change',assets);$('catalogue-search').addEventListener('input',catalogue);$('rotation-mode').addEventListener('change',rotation);$('print-report').addEventListener('click',()=>window.print());
-allocation();assets();fundTable();catalogue();rotation();openFromHash();
+allocation();assets();fundTable();catalogue();rotation();careerInit();openFromHash();
 })();
 """
+CSS += career_assets.CSS
+JS = JS.replace("function openFromHash(){",career_assets.JS+"\nfunction openFromHash(){")

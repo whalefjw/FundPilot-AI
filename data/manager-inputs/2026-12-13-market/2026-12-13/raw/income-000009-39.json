@@ -1,0 +1,19 @@
+{
+  "key": "income-000009-39",
+  "url": "https://api.fund.eastmoney.com/f10/lsjz",
+  "parameters": {
+    "fundCode": "000009",
+    "pageIndex": 39,
+    "pageSize": 200,
+    "startDate": "2023-01-01",
+    "endDate": "2026-12-11"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T05:32:08.523640+00:00",
+  "tls_verified": true,
+  "final_url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=000009&pageIndex=39&pageSize=200&startDate=2023-01-01&endDate=2026-12-11",
+  "content_type": "application/json; charset=utf-8",
+  "sha256": "78757aaf1f9bc4811dcd7ac9e51f4908f6bc512e67906887ab82b48d9d7a8359",
+  "bytes": 4470,
+  "elapsed_seconds": 0.031
+}

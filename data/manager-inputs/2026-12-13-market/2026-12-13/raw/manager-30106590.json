@@ -1,0 +1,13 @@
+{
+  "key": "manager-30106590",
+  "url": "https://fund.eastmoney.com/manager/30106590.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T05:30:36.232577+00:00",
+  "tls_verified": true,
+  "final_url": "https://fund.eastmoney.com/manager/30106590.html",
+  "content_type": "text/html",
+  "sha256": "1baf01c550479ec237d5151aac883e6e9064828532f4fa92e4076918e524f2cd",
+  "bytes": 102980,
+  "elapsed_seconds": 0.297
+}

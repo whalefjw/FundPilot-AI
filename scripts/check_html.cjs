@@ -5,6 +5,7 @@ const {pathToFileURL}=require('url');
 const {chromium}=require(path.resolve(process.argv[2]));
 const report=path.resolve(process.argv[3]),output=path.resolve(process.argv[4]);
 const timing=process.argv.includes('--timing');
+const career=process.argv.includes('--career');
 const discovery=timing||process.argv.includes('--discovery');
 const industry=discovery||process.argv.includes('--industry');
 (async()=>{
@@ -19,6 +20,29 @@ const industry=discovery||process.argv.includes('--industry');
  if(await page.locator('#fund-body tr,#catalogue-body a').count())throw Error('Unrequested directory listing on load');
  const decisions=await page.locator('#decisions article').count();
  if(decisions!==await page.locator('#allocation-body tr').count())throw Error('Missing decision note');
+ if(career){
+  const content=page.locator('#career-content'),query=page.locator('#career-query');
+  await page.locator('#peer-110020 summary').click();
+  if(!(await page.locator('#peer-110020').innerText()).includes('20 / 34'))throw Error('Peer window mismatch');
+  await page.locator('#peer-110020 a[href="#career-110020"]').click();
+  await page.waitForFunction(()=>document.querySelector('#career-query').value==='110020');
+  if(await page.locator('#career-person option').count()!==2)throw Error('Team missing');
+  await page.locator('#career-person').selectOption('30066753');
+  if(!(await content.innerText()).includes('502048'))throw Error('Other portfolio not available');
+  await query.fill('张坤');
+  await page.locator('#career-mode').selectOption('past');
+  if(!(await content.innerText()).includes('009342')||(await content.innerText()).includes('110011'))throw Error('Former tenure filter mismatch');
+  await page.locator('#career-mode').selectOption('all');
+  await page.locator('#career').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
+  await page.screenshot({path:path.join(output,'manager.png')});
+  await query.fill('不存在经理000zz');
+  if(!(await content.innerText()).includes('没有匹配'))throw Error('No empty state');
+  await page.locator('#catalogue-search').fill('516310');
+  await page.locator('#fund-file a[href="#career-516310"]').click();
+  await page.waitForFunction(()=>document.querySelector('#career-query').value==='516310');
+  if(!(await content.innerText()).includes('刘树荣'))throw Error('ETF manager jump failed');
+  await page.locator('#catalogue-search').fill('');
+ }
  if(process.argv.includes('--course-reviewed')){
   const gold=await page.locator('#decision-002610').innerText(),sectors=await page.locator('#rotation').innerText();
   if(!gold.includes('19.1956%')||!gold.includes('19.1968%'))throw Error('Fee versus volatility counterexample absent');
@@ -116,6 +140,12 @@ const industry=discovery||process.argv.includes('--industry');
  const sectorScores=await page.locator('#sector-bars .numeric').allTextContents();
  if(sectorScores.some(s=>Number(s)>100||Number(s)<0))throw Error('Sector score displayed outside 0-100');
  await page.setViewportSize({width:390,height:844});
+ if(career){
+  await page.locator('#career-query').fill('张坤');
+  await page.locator('#career').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
+  await page.screenshot({path:path.join(output,'manager-mobile.png')});
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Manager mobile overflow');
+ }
  if(timing){
   await page.locator('#timing-THS_881156 summary').click();
   await page.locator('#timing-THS_881156').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
@@ -136,7 +166,7 @@ const industry=discovery||process.argv.includes('--industry');
  await page.screenshot({path:path.join(output,'mobile.png')});
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
  const result={report:path.basename(report),decisionNotes:decisions,linkedPathRows:paths,downloadedNAVRows:csv.length-1,
-  timing,quietInitialDirectory:true,deepLink:true,directoryOnlyCode:true,unknownCode:true,
+  timing,career,quietInitialDirectory:true,deepLink:true,directoryOnlyCode:true,unknownCode:true,
   desktopViewport:[1440,1000],mobileViewport:[390,844],mobileOverflow:overflow,consoleErrors:errors,externalRequests:requests,
   allocationToggle:true,drawdownToggle:true,fundSearch:true,twoFundComparison:true,industryMetricToggle:true,
   sectorDiscovery:discovery,sectorETFProfiles:industry,sideBySideReturns:industry,reportSHA256:require('crypto').createHash('sha256').update(fs.readFileSync(report)).digest('hex')};

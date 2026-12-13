@@ -1,0 +1,13 @@
+{
+  "key": "manager-30570996",
+  "url": "https://fund.eastmoney.com/manager/30570996.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T05:30:16.502163+00:00",
+  "tls_verified": true,
+  "final_url": "https://fund.eastmoney.com/manager/30570996.html",
+  "content_type": "text/html",
+  "sha256": "da36cde70fac5ad22e711c05bf13d4454e3a4e6497a171948bf0a07521a012bd",
+  "bytes": 56154,
+  "elapsed_seconds": 0.141
+}

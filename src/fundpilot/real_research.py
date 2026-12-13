@@ -15,6 +15,7 @@ from .diagnostics import correlation_matrix, holding_overlap, trading_disclosure
 from .lookthrough import portfolio_exposure, expand_fund
 from .metrics import summarize
 from .investor_decision import investor_evidence
+from .career import attach_careers
 from .portfolio import validate_request, validate_weights
 from .real_data import verify_snapshot
 from .research import canonical_hash
@@ -285,11 +286,12 @@ def prepare_real(snapshot, run_dir, intake):
         facts["scope.disclosures"] = {"statement_basis":"Eastmoney PUBLISHNAME peers, not THS constituent lists",
             "source_refresh":load_json(snapshot/"snapshot-request.json").get("inherited_fields","none")
                 if (snapshot/"snapshot-request.json").exists() else "unknown"}
+    attach_careers(snapshot,research_day.isoformat(),dataset,presentation,candidate["weights"],facts)
     facts["scope.delivery"] = "REAL_DATA_RESEARCH_DRAFT; final suitability and human acceptance pending"
     facts["scope.sampling"] = {"alignment": dataset.manifest["alignment"],
                                 "native_observation_counts": dataset.manifest["original_observation_counts"],
                                 "warning": "QDII observation dates do not imply synchronous economic exposures"}
-    evidence = {"schema_version": "1.0", "data_kind": "real", "as_of_date": max(seal["collected_at_utc"][:10], decision.get("retrieved","")),
+    evidence = {"schema_version": "1.0", "data_kind": "real", "as_of_date": max(seal["collected_at_utc"][:10], decision.get("retrieved",""),facts.get("career.scope",{}).get("as_of","")),
                 "request": request, "calculations": calculations, "rotation": rotation, "facts": facts,
                 "snapshot_sha256": sha256(snapshot / "sealed.json"),
                 "presentation": presentation,
