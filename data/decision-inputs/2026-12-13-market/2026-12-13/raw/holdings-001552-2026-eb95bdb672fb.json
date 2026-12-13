@@ -1,0 +1,20 @@
+{
+  "key": "holdings-001552-2026-eb95bdb672fb",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "jjcc",
+    "code": "001552",
+    "rt": "0.2081251294618622",
+    "topline": "100",
+    "year": "2026",
+    "month": ""
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:07:24.371872+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=001552&rt=0.2081251294618622&topline=100&year=2026&month=",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "1b44372b06d89e035af860351a2edec875af69f2435e70b02eaf536d2736e8ab",
+  "bytes": 50060,
+  "elapsed_seconds": 0.282
+}

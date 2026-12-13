@@ -1,0 +1,13 @@
+{
+  "key": "profile-560880",
+  "url": "https://fundf10.eastmoney.com/jbgk_560880.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T03:41:28.015311+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jbgk_560880.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "1a4c780935d21e6758280a6be3e04f26a6d7fc77589c49510adb955b0e193205",
+  "bytes": 50792,
+  "elapsed_seconds": 0.141
+}

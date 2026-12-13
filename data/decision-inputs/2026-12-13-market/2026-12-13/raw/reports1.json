@@ -1,0 +1,23 @@
+{
+  "key": "reports1",
+  "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "parameters": {
+    "reportName": "RPT_LICO_FN_CPD",
+    "columns": "SECURITY_CODE,SECURITY_NAME_ABBR,PARENT_NETPROFIT,YSTZ,SJLTZ,NOTICE_DATE,REPORTDATE,PUBLISHNAME,WEIGHTAVG_ROE",
+    "filter": "(REPORTDATE='2026-09-30')",
+    "pageNumber": "1",
+    "pageSize": "500",
+    "source": "WEB",
+    "client": "WEB",
+    "sortColumns": "SECURITY_CODE",
+    "sortTypes": "1"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:03:42.198298+00:00",
+  "tls_verified": true,
+  "final_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_LICO_FN_CPD&columns=SECURITY_CODE%2CSECURITY_NAME_ABBR%2CPARENT_NETPROFIT%2CYSTZ%2CSJLTZ%2CNOTICE_DATE%2CREPORTDATE%2CPUBLISHNAME%2CWEIGHTAVG_ROE&filter=%28REPORTDATE%3D%272026-09-30%27%29&pageNumber=1&pageSize=500&source=WEB&client=WEB&sortColumns=SECURITY_CODE&sortTypes=1",
+  "content_type": "text/plain;charset=UTF-8",
+  "sha256": "3a3a2625556ccd150b2d266d9d6adcfd6f3697488e647075699c09f0fa60b397",
+  "bytes": 125486,
+  "elapsed_seconds": 0.329
+}

@@ -1,0 +1,23 @@
+{
+  "key": "values-2024-06-28-2",
+  "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "parameters": {
+    "reportName": "RPT_VALUEANALYSIS_DET",
+    "pageSize": "5000",
+    "columns": "SECURITY_CODE,TRADE_DATE,PE_TTM,PB_MRQ",
+    "filter": "(TRADE_DATE='2024-06-28')",
+    "source": "WEB",
+    "client": "WEB",
+    "pageNumber": "2",
+    "sortColumns": "SECURITY_CODE",
+    "sortTypes": "1"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:05:20.056086+00:00",
+  "tls_verified": true,
+  "final_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET&pageSize=5000&columns=SECURITY_CODE%2CTRADE_DATE%2CPE_TTM%2CPB_MRQ&filter=%28TRADE_DATE%3D%272024-06-28%27%29&source=WEB&client=WEB&pageNumber=2&sortColumns=SECURITY_CODE&sortTypes=1",
+  "content_type": "text/plain;charset=UTF-8",
+  "sha256": "48741cc92066684d5ba01a4070f69e48117ff0f5dd650f885f8be7f6064d2a52",
+  "bytes": 30618,
+  "elapsed_seconds": 0.14
+}

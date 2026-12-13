@@ -1,0 +1,15 @@
+{
+  "key": "sh000300-ffae23b2ed76",
+  "url": "https://finance.sina.com.cn/realstock/company/sh000300/hisdata/klc_kl.js",
+  "parameters": {
+    "d": "2020_2_4"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:00:11.739520+00:00",
+  "tls_verified": true,
+  "final_url": "https://finance.sina.com.cn/realstock/company/sh000300/hisdata/klc_kl.js?d=2020_2_4",
+  "content_type": "application/x-javascript",
+  "sha256": "906cb629b5dcbb87a835866518ecc61a07b1905ce98047a520672354b332858e",
+  "bytes": 101585,
+  "elapsed_seconds": 0.312
+}

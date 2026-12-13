@@ -31,4 +31,6 @@
 
 每条量化或配置判断通过 claims.evidence_ids 引用 facts 中的准确 ID；fund_selection 的每一项也要引用对应证据。不自行新增指标或基金。引用存在不代表推断必然正确，说明不确定性和反证。
 
+第九步有 market.timing 时以其为准。市场、行业、对应产品三项都要通过，才进入预算试算。按 market.rank_comparison.all_shortlisted 及 market.timing 逐个用中文写出所有观察行业的核心反证和再评估条件，完整清单由网页直接渲染。将先过产品条件的 products 与择时后可配置的行业区分。财务是东方财富相近行业样本，PB或PE按有效季末比较，不等于指数自身估值。区分摄取日、行情日、季报日、净值共同日和月报。汇总判断同时引用 market.timing、market.rank_comparison、investor.discovery、investor.sector_etfs、investor.industry_scenario 以及所用其他事实键，尤其核对持仓和产品类型证据。若择时暂停，行业增量为零。不要给没有证据的价格预测。
+
 missing_data 必须包括 scope.missing_data 的全部标识，可增加不足。limits 按实际 provenance 说明数据来源、观察期、披露滞后、覆盖范围、轮动规则未验证及待人工决策；真实数据不能称为模拟数据，未知数据也不能称为已获得。JSON 中中文说明简洁易懂，不以一句免责声明替代分析。

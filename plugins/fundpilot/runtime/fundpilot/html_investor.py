@@ -97,8 +97,10 @@ def investor_sections(evidence):
                 section += (f'<p class="small">复权净值指数收于{timing["close"]:.4f}，60期均值{timing["ma60"]:.4f}。'
                             f'{timing["observations"]}个观察日中有{timing["count_at_or_below"]}日低于或等于期末。基金拆分和分红已计入。</p>')
         if v:
-            section += (f'<p><strong>估值与价格。</strong>{v["date"]}的标的指数滚动市盈率{escape(v["pe"])}倍，'
-                        f'市净率{escape(v["pb"])}倍，股息率{pct(v["dividend_yield"])}。'
+            pe = "未披露" if v["pe"] is None else escape(v["pe"])+"倍"
+            pb = "未披露" if v["pb"] is None else escape(v["pb"])+"倍"
+            section += (f'<p><strong>估值与价格。</strong>{v["date"]}的标的指数滚动市盈率{pe}，'
+                        f'市净率{pb}，股息率{pct(v["dividend_yield"])}。'
                         f'另有{v["pe_samples"]}个同口径日度市盈率观测。'
                         +('样本不足一年，长期估值分位未知。' if v["pe_percentile"] is None else f'历史估值分位为{pct(v["pe_percentile"])}。')
                         +'行业盈利周期、资本结构不同，市盈率较小也可能反映市场对未来盈利的担忧。 '+source_link(v["url"],"中证指数估值月报")+'</p>')

@@ -1,0 +1,13 @@
+{
+  "key": "profile-000478",
+  "url": "https://fundf10.eastmoney.com/jbgk_000478.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:03:51.321644+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jbgk_000478.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "5924ef0ee10cbd0e1e1439d9e5ff181f73c7bd90aa370c6c4c3c3d38bba6270a",
+  "bytes": 60013,
+  "elapsed_seconds": 0.172
+}

@@ -1,0 +1,17 @@
+{
+  "key": "indexlevel-000815-c2be752d1034",
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+  "parameters": {
+    "indexCode": "000815",
+    "startDate": "20230103",
+    "endDate": "20261211"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:09:01.796755+00:00",
+  "tls_verified": true,
+  "final_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000815&startDate=20230103&endDate=20261211",
+  "content_type": "application/json;charset=UTF-8",
+  "sha256": "7635b8371d62e676711b4e1b5ca0cdc2e2786b56a7818034d35a73595db995ca",
+  "bytes": 396256,
+  "elapsed_seconds": 0.219
+}

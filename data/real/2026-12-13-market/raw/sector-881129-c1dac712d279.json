@@ -1,0 +1,13 @@
+{
+  "key": "sector-881129-c1dac712d279",
+  "url": "https://d.10jqka.com.cn/v4/line/bk_881129/01/2026.js",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:01:31.682385+00:00",
+  "tls_verified": true,
+  "final_url": "https://d.10jqka.com.cn/v4/line/bk_881129/01/2026.js",
+  "content_type": "application/javascript",
+  "sha256": "2295a9f20fbff46eaeaabd0dc2cb7b37e75ce98a86766123d7e3d3e15b78ba28",
+  "bytes": 17977,
+  "elapsed_seconds": 0.062
+}

@@ -29,3 +29,5 @@ findings.evidence_ids 必须仅从冻结证据 facts 的准确键中选择，不
 若研究稿在冻结证据支持的范围内没有必修错误，可以 no_blocking_findings，但不能批准最终交付。data_kind=real 时 delivery_status=REAL_DATA_RESEARCH_DRAFT；synthetic 时使用 DEMO_ONLY_NOT_FOR_REAL_INVESTMENT。重点检查是否把真实数据称为模拟、把示例客户当真人、把不同久期/指数当完全同类、将横线费率当零、将历史静态路径当回测、将部分持仓当完整穿透。不可代替用户验收或声称获准交易。
 
 核查 investor.discovery 的所有入围行业。核实代码、份额、产品、指数的计数口径，不可叠加重合行业。区分保险持仓披露下限与完整行业暴露。核对扩大筛选后的真实同指数备选、费用排序和所有交易限制。
+
+如有 market.timing，逐项核对大盘与行业触发条件、正倍数样本、财报日期、行业对应关系和行业增量。products 是择时前筛查，ready 须三个条件同时满足。不能把产品合格解释为交易许可，或把财务参考组当成同花顺成分。区分短期修复与中期趋势，核查每个行业都有可验证的复核条件。

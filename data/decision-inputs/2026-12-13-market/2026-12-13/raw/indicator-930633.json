@@ -1,0 +1,13 @@
+{
+  "key": "indicator-930633",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/930633indicator.xls",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:08:01.318929+00:00",
+  "tls_verified": true,
+  "final_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/930633indicator.xls",
+  "content_type": "application/vnd.ms-excel",
+  "sha256": "7612e51f616497e8e1e9a652fba7c4ac947b1e4436448762b3a3d420fe66a915",
+  "bytes": 8192,
+  "elapsed_seconds": 1.25
+}

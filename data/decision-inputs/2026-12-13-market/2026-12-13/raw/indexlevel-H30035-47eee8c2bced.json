@@ -1,0 +1,17 @@
+{
+  "key": "indexlevel-H30035-47eee8c2bced",
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+  "parameters": {
+    "indexCode": "H30035",
+    "startDate": "20230103",
+    "endDate": "20261211"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:10:14.253674+00:00",
+  "tls_verified": true,
+  "final_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H30035&startDate=20230103&endDate=20261211",
+  "content_type": "application/json;charset=UTF-8",
+  "sha256": "6ac0c824d5a0da7e0efe5b7929e0dd808baba94b89ebae8d0587e14495432f38",
+  "bytes": 373388,
+  "elapsed_seconds": 0.235
+}

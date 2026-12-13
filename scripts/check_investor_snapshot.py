@@ -8,7 +8,7 @@ import math
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 
 def json_file(path):
@@ -90,6 +90,57 @@ def check_discovery(snapshot, supplement, evidence):
             "rank_dates":[market["dates"][-22],market["as_of_date"]],"watchlist_ranks":ranks}
 
 
+def check_timing(snapshot, supplement, facts):
+    audit = facts["market.timing"]
+    market = json_file(snapshot / "market.json")
+    end = market["as_of_date"]
+    context = audit["market"]
+    if context["end"] != end or end != audit["valuation_dates"][-1]:
+        raise ValueError("Timing calendar mismatch")
+    for n in (20,126):
+        count = sum(s["values"][-1]*n > sum(s["values"][-n:]) for s in market["sectors"])
+        compare(count,context[f"above{n}"],"market breadth")
+    compare(mean(market["benchmark"]["values"][-60:]),context["csi_ma"],"CSI 300 MA60")
+    def records(pattern):
+        return {r["SECURITY_CODE"]:r for p in (supplement/"raw").glob(pattern)
+                for r in json_file(p)["result"]["data"]}
+    financial = records("reports*.raw")
+    prices = {d:records("values-"+d+"-*.raw") for d in audit["valuation_dates"]}
+    compare(median(r["PE_TTM"] for r in prices[end].values() if (r["PE_TTM"] or 0)>0),
+            context["pe"],"market median PE")
+    verified = []
+    for sector in audit["industries"]:
+        codes = [k for k,v in financial.items() if v["PUBLISHNAME"] in sector["peers"]
+                 and v["NOTICE_DATE"] and v["NOTICE_DATE"][:10]<=end and v["REPORTDATE"][:10]==audit["period"]]
+        compare(len(codes),sector["companies"],"issuer count")
+        if codes:
+            growth = [financial[k]["SJLTZ"] for k in codes if financial[k]["SJLTZ"] is not None]
+            if growth:
+                compare(median(growth)/100,sector["growth"],"earnings change")
+        field = "PB_MRQ" if sector["name"] in ("银行","保险") else "PE_TTM"
+        observations = []
+        for day,rows in prices.items():
+            valid = [rows[k][field] for k in codes if k in rows and (rows[k][field] or 0)>0]
+            if day==end:
+                compare(len(valid),sector["valid"],"positive values")
+                if valid:
+                    compare(median(valid),sector["multiple"],field)
+            if len(valid)>=3 and len(valid)*2>=len(codes):
+                observations.append((day,median(valid)))
+        if observations and observations[-1][0]==end and len(observations)>=9:
+            compare(sum(v<=observations[-1][1] for _,v in observations[:-1])/(len(observations)-1),
+                    sector["percentile"],"historical rank")
+        elif sector["percentile"] is not None:
+            raise ValueError("Insufficient sample should not have a rank")
+        if sector["ready"]!=bool(sector["products"] and not sector["wait"] and not context["wait"]):
+            raise ValueError("Invalid entry status")
+        verified.append({k:sector[k] for k in ("name","growth","multiple","percentile","ready","wait")})
+    if context["wait"] and facts["investor.industry_scenario"]["weight"]:
+        raise ValueError("Market veto ignored")
+    return {"market":context,"verified":verified,"report_rows":len(financial),
+            "valuation_observations":sum(map(len,prices.values()))}
+
+
 def check(snapshot, supplement, evidence):
     facts = evidence["facts"]
     index = json_file(supplement / "inputs.json")
@@ -143,6 +194,8 @@ def check(snapshot, supplement, evidence):
             compare(value,published[field],name+" "+field)
         results[name] = observed
     discovery = {}
+    if "market.timing" in facts:
+        discovery["timing_check"] = check_timing(snapshot,supplement,facts)
     if "discovery" in index:
         discovery["discovery_check"] = check_discovery(snapshot,supplement,evidence)
     return {**discovery,"observations":len(dates),"calendar_days":elapsed,"start":dates[0],"end":dates[-1],

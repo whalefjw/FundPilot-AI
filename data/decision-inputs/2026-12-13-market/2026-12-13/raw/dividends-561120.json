@@ -1,0 +1,13 @@
+{
+  "key": "dividends-561120",
+  "url": "https://fundf10.eastmoney.com/fhsp_561120.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:09:52.745780+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/fhsp_561120.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "1e93cc817dea0441bc6ee00eba19fa0fef20f2187e0bf5ff86f3daaa2f418a87",
+  "bytes": 43937,
+  "elapsed_seconds": 0.157
+}

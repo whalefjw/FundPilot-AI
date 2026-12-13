@@ -1,0 +1,20 @@
+{
+  "key": "holdings-167301-2026-de40ec14b4d9",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "jjcc",
+    "code": "167301",
+    "rt": "0.1192754729944232",
+    "topline": "100",
+    "year": "2026",
+    "month": ""
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:07:27.494599+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=167301&rt=0.1192754729944232&topline=100&year=2026&month=",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "68c41df8718fdbd4bda6fd4d188838ea3183df0866c1a0eb433f9d5a259808b5",
+  "bytes": 28941,
+  "elapsed_seconds": 0.157
+}

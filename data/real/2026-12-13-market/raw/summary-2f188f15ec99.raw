@@ -1,0 +1,725 @@
+        
+        <table class="m-table m-pager-table">
+            <thead>
+            <tr>
+                <th width="5%">序号</th>
+                <th width="8%">板块</th>
+                <th width="10%" class='cur'><a href="javascript:void(0)" field="199112" order="desc"  class="desc">涨跌幅(%)<i></i></a></th>
+                <th width="10%" ><a href="javascript:void(0)" field="13" >总成交量（万手）<i></i></a></th>
+                <th width="10%" ><a href="javascript:void(0)" field="19" >总成交额（亿元）<i></i></a></th>
+                <th width="10%" ><a href="javascript:void(0)" field="zjjlr" >净流入（亿元）<i></i></a></th>
+                <th width="5%">上涨家数</th>
+                <th width="5%">下跌家数</th>   
+                <th width="8%" ><a href="javascript:void(0)" field="330184" >均价<i></i></a></th>             
+                <th width="10%">领涨股</th>
+                <th width="8%">最新价</th>
+                <th width="10%">涨跌幅(%)</th>
+            </tr>
+            </thead>
+            <tbody>
+                         <tr>
+                <td>1</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881173/" target="_blank">小家电</a></td>
+                <td class="c-rise">4.00</td>
+                <td>377.41</td>
+                <td>112.56</td>
+                <td>0.98</td>
+                <td class="c-rise">25</td>
+                <td class="c-fall">1</td> 
+                <td>29.82</td>
+                <td><a href="http://stockpage.10jqka.com.cn/301187/" target="_blank">欧圣电气</a></td>     
+                <td class="c-rise">16.79</td>  
+                <td class="c-rise">11.86</td>                     
+            </tr>
+                        <tr>
+                <td>2</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881178/" target="_blank">教育</a></td>
+                <td class="c-rise">3.69</td>
+                <td>380.13</td>
+                <td>18.90</td>
+                <td>-0.44</td>
+                <td class="c-rise">13</td>
+                <td class="c-fall">2</td> 
+                <td>4.97</td>
+                <td><a href="http://stockpage.10jqka.com.cn/300338/" target="_blank">*ST开元</a></td>     
+                <td class="c-rise">1.44</td>  
+                <td class="c-rise">20.00</td>                     
+            </tr>
+                        <tr>
+                <td>3</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881174/" target="_blank">厨卫电器</a></td>
+                <td class="c-rise">3.44</td>
+                <td>163.94</td>
+                <td>15.50</td>
+                <td>1.06</td>
+                <td class="c-rise">9</td>
+                <td class="c-fall">0</td> 
+                <td>9.45</td>
+                <td><a href="http://stockpage.10jqka.com.cn/002508/" target="_blank">老板电器</a></td>     
+                <td class="c-rise">16.14</td>  
+                <td class="c-rise">7.60</td>                     
+            </tr>
+                        <tr>
+                <td>4</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881160/" target="_blank">旅游及酒店</a></td>
+                <td class="c-rise">2.76</td>
+                <td>1333.83</td>
+                <td>107.07</td>
+                <td>-7.75</td>
+                <td class="c-rise">30</td>
+                <td class="c-fall">5</td> 
+                <td>8.03</td>
+                <td><a href="http://stockpage.10jqka.com.cn/600706/" target="_blank">曲江文旅</a></td>     
+                <td class="c-rise">7.56</td>  
+                <td class="c-rise">10.04</td>                     
+            </tr>
+                        <tr>
+                <td>5</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881137/" target="_blank">造纸</a></td>
+                <td class="c-rise">2.21</td>
+                <td>723.22</td>
+                <td>32.08</td>
+                <td>2.54</td>
+                <td class="c-rise">21</td>
+                <td class="c-fall">3</td> 
+                <td>4.43</td>
+                <td><a href="http://stockpage.10jqka.com.cn/600356/" target="_blank">恒丰纸业</a></td>     
+                <td class="c-rise">12.22</td>  
+                <td class="c-rise">9.99</td>                     
+            </tr>
+                        <tr>
+                <td>6</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881274/" target="_blank">影视院线</a></td>
+                <td class="c-rise">2.16</td>
+                <td>1247.11</td>
+                <td>82.32</td>
+                <td>4.68</td>
+                <td class="c-rise">18</td>
+                <td class="c-fall">1</td> 
+                <td>6.60</td>
+                <td><a href="http://stockpage.10jqka.com.cn/603103/" target="_blank">横店影视</a></td>     
+                <td class="c-rise">18.55</td>  
+                <td class="c-rise">10.02</td>                     
+            </tr>
+                        <tr>
+                <td>7</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881158/" target="_blank">零售</a></td>
+                <td class="c-rise">2.13</td>
+                <td>3414.77</td>
+                <td>190.60</td>
+                <td>6.39</td>
+                <td class="c-rise">56</td>
+                <td class="c-fall">13</td> 
+                <td>5.58</td>
+                <td><a href="http://stockpage.10jqka.com.cn/600712/" target="_blank">南宁百货</a></td>     
+                <td class="c-rise">5.12</td>  
+                <td class="c-rise">10.11</td>                     
+            </tr>
+                        <tr>
+                <td>8</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881128/" target="_blank">汽车服务及其他</a></td>
+                <td class="c-rise">2.06</td>
+                <td>286.36</td>
+                <td>50.93</td>
+                <td>1.59</td>
+                <td class="c-rise">20</td>
+                <td class="c-fall">4</td> 
+                <td>17.79</td>
+                <td><a href="http://stockpage.10jqka.com.cn/600818/" target="_blank">ST中路</a></td>     
+                <td class="c-rise">6.89</td>  
+                <td class="c-rise">10.06</td>                     
+            </tr>
+                        <tr>
+                <td>9</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881134/" target="_blank">食品加工制造</a></td>
+                <td class="c-rise">1.91</td>
+                <td>1383.25</td>
+                <td>153.59</td>
+                <td>6.78</td>
+                <td class="c-rise">52</td>
+                <td class="c-fall">12</td> 
+                <td>11.10</td>
+                <td><a href="http://stockpage.10jqka.com.cn/001219/" target="_blank">青岛食品</a></td>     
+                <td class="c-rise">17.11</td>  
+                <td class="c-rise">10.03</td>                     
+            </tr>
+                        <tr>
+                <td>10</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881102/" target="_blank">养殖业</a></td>
+                <td class="c-rise">1.72</td>
+                <td>1530.50</td>
+                <td>103.62</td>
+                <td>6.23</td>
+                <td class="c-rise">27</td>
+                <td class="c-fall">9</td> 
+                <td>6.77</td>
+                <td><a href="http://stockpage.10jqka.com.cn/300313/" target="_blank">天山生物</a></td>     
+                <td class="c-rise">11.4</td>  
+                <td class="c-rise">20.00</td>                     
+            </tr>
+                        <tr>
+                <td>11</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881101/" target="_blank">种植业与林业</a></td>
+                <td class="c-rise">1.72</td>
+                <td>1208.10</td>
+                <td>79.23</td>
+                <td>4.68</td>
+                <td class="c-rise">27</td>
+                <td class="c-fall">2</td> 
+                <td>6.56</td>
+                <td><a href="http://stockpage.10jqka.com.cn/300021/" target="_blank">大禹节水</a></td>     
+                <td class="c-rise">3.23</td>  
+                <td class="c-rise">5.56</td>                     
+            </tr>
+                        <tr>
+                <td>12</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881103/" target="_blank">农产品加工</a></td>
+                <td class="c-rise">1.71</td>
+                <td>1573.00</td>
+                <td>117.28</td>
+                <td>-3.69</td>
+                <td class="c-rise">36</td>
+                <td class="c-fall">6</td> 
+                <td>7.46</td>
+                <td><a href="http://stockpage.10jqka.com.cn/002696/" target="_blank">百洋股份</a></td>     
+                <td class="c-rise">7.77</td>  
+                <td class="c-rise">10.06</td>                     
+            </tr>
+                        <tr>
+                <td>13</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881151/" target="_blank">机场航运</a></td>
+                <td class="c-rise">1.70</td>
+                <td>1069.18</td>
+                <td>49.41</td>
+                <td>5.11</td>
+                <td class="c-rise">11</td>
+                <td class="c-fall">2</td> 
+                <td>4.62</td>
+                <td><a href="http://stockpage.10jqka.com.cn/603885/" target="_blank">吉祥航空</a></td>     
+                <td class="c-rise">10.73</td>  
+                <td class="c-rise">4.58</td>                     
+            </tr>
+                        <tr>
+                <td>14</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881146/" target="_blank">燃气</a></td>
+                <td class="c-rise">1.58</td>
+                <td>472.74</td>
+                <td>40.15</td>
+                <td>1.52</td>
+                <td class="c-rise">24</td>
+                <td class="c-fall">2</td> 
+                <td>8.49</td>
+                <td><a href="http://stockpage.10jqka.com.cn/001299/" target="_blank">美能能源</a></td>     
+                <td class="c-rise">8.44</td>  
+                <td class="c-rise">5.11</td>                     
+            </tr>
+                        <tr>
+                <td>15</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881145/" target="_blank">电力</a></td>
+                <td class="c-rise">1.58</td>
+                <td>5754.77</td>
+                <td>357.41</td>
+                <td>26.23</td>
+                <td class="c-rise">91</td>
+                <td class="c-fall">15</td> 
+                <td>6.21</td>
+                <td><a href="http://stockpage.10jqka.com.cn/600396/" target="_blank">华电辽能</a></td>     
+                <td class="c-rise">9.21</td>  
+                <td class="c-rise">10.04</td>                     
+            </tr>
+                        <tr>
+                <td>16</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881136/" target="_blank">服装家纺</a></td>
+                <td class="c-rise">1.55</td>
+                <td>1207.41</td>
+                <td>100.20</td>
+                <td>12.36</td>
+                <td class="c-rise">58</td>
+                <td class="c-fall">16</td> 
+                <td>8.30</td>
+                <td><a href="http://stockpage.10jqka.com.cn/300577/" target="_blank">开润股份</a></td>     
+                <td class="c-rise">23.66</td>  
+                <td class="c-rise">15.53</td>                     
+            </tr>
+                        <tr>
+                <td>17</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881138/" target="_blank">包装印刷</a></td>
+                <td class="c-rise">1.54</td>
+                <td>687.38</td>
+                <td>48.87</td>
+                <td>1.41</td>
+                <td class="c-rise">33</td>
+                <td class="c-fall">12</td> 
+                <td>7.11</td>
+                <td><a href="http://stockpage.10jqka.com.cn/002191/" target="_blank">劲嘉股份</a></td>     
+                <td class="c-rise">3.39</td>  
+                <td class="c-rise">10.06</td>                     
+            </tr>
+                        <tr>
+                <td>18</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881139/" target="_blank">家居用品</a></td>
+                <td class="c-rise">1.51</td>
+                <td>754.01</td>
+                <td>89.56</td>
+                <td>1.80</td>
+                <td class="c-rise">77</td>
+                <td class="c-fall">20</td> 
+                <td>11.88</td>
+                <td><a href="http://stockpage.10jqka.com.cn/920113/" target="_blank">邦泽创科</a></td>     
+                <td class="c-rise">44.07</td>  
+                <td class="c-rise">35.52</td>                     
+            </tr>
+                        <tr>
+                <td>19</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881131/" target="_blank">白色家电</a></td>
+                <td class="c-rise">1.48</td>
+                <td>970.89</td>
+                <td>172.40</td>
+                <td>12.56</td>
+                <td class="c-rise">31</td>
+                <td class="c-fall">11</td> 
+                <td>17.76</td>
+                <td><a href="http://stockpage.10jqka.com.cn/000521/" target="_blank">长虹美菱</a></td>     
+                <td class="c-rise">7</td>  
+                <td class="c-rise">10.06</td>                     
+            </tr>
+                        <tr>
+                <td>20</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881135/" target="_blank">纺织制造</a></td>
+                <td class="c-rise">1.43</td>
+                <td>504.69</td>
+                <td>36.61</td>
+                <td>3.65</td>
+                <td class="c-rise">26</td>
+                <td class="c-fall">7</td> 
+                <td>7.25</td>
+                <td><a href="http://stockpage.10jqka.com.cn/601339/" target="_blank">百隆东方</a></td>     
+                <td class="c-rise">7.81</td>  
+                <td class="c-rise">7.87</td>                     
+            </tr>
+                        <tr>
+                <td>21</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881165/" target="_blank">综合</a></td>
+                <td class="c-rise">1.39</td>
+                <td>315.58</td>
+                <td>26.01</td>
+                <td>-0.19</td>
+                <td class="c-rise">12</td>
+                <td class="c-fall">4</td> 
+                <td>8.24</td>
+                <td><a href="http://stockpage.10jqka.com.cn/600682/" target="_blank">南京新百</a></td>     
+                <td class="c-rise">5.25</td>  
+                <td class="c-rise">10.06</td>                     
+            </tr>
+                        <tr>
+                <td>22</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881133/" target="_blank">饮料制造</a></td>
+                <td class="c-rise">1.37</td>
+                <td>1192.58</td>
+                <td>166.99</td>
+                <td>-1.17</td>
+                <td class="c-rise">42</td>
+                <td class="c-fall">6</td> 
+                <td>14.00</td>
+                <td><a href="http://stockpage.10jqka.com.cn/605179/" target="_blank">一鸣食品</a></td>     
+                <td class="c-rise">23.71</td>  
+                <td class="c-rise">10.02</td>                     
+            </tr>
+                        <tr>
+                <td>23</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881264/" target="_blank">化学纤维</a></td>
+                <td class="c-rise">1.21</td>
+                <td>347.63</td>
+                <td>27.05</td>
+                <td>2.63</td>
+                <td class="c-rise">23</td>
+                <td class="c-fall">5</td> 
+                <td>7.78</td>
+                <td><a href="http://stockpage.10jqka.com.cn/301057/" target="_blank">汇隆新材</a></td>     
+                <td class="c-rise">18</td>  
+                <td class="c-rise">7.85</td>                     
+            </tr>
+                        <tr>
+                <td>24</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881275/" target="_blank">游戏</a></td>
+                <td class="c-rise">1.08</td>
+                <td>806.77</td>
+                <td>75.58</td>
+                <td>-2.33</td>
+                <td class="c-rise">17</td>
+                <td class="c-fall">6</td> 
+                <td>9.37</td>
+                <td><a href="http://stockpage.10jqka.com.cn/300533/" target="_blank">冰川网络</a></td>     
+                <td class="c-rise">12.9</td>  
+                <td class="c-rise">3.45</td>                     
+            </tr>
+                        <tr>
+                <td>25</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881263/" target="_blank">农化制品</a></td>
+                <td class="c-rise">1.08</td>
+                <td>1067.06</td>
+                <td>112.38</td>
+                <td>-4.26</td>
+                <td class="c-rise">39</td>
+                <td class="c-fall">19</td> 
+                <td>10.53</td>
+                <td><a href="http://stockpage.10jqka.com.cn/000525/" target="_blank">红太阳</a></td>     
+                <td class="c-rise">6.15</td>  
+                <td class="c-rise">10.02</td>                     
+            </tr>
+                        <tr>
+                <td>26</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881159/" target="_blank">贸易</a></td>
+                <td class="c-rise">1.05</td>
+                <td>160.27</td>
+                <td>8.43</td>
+                <td>0.55</td>
+                <td class="c-rise">11</td>
+                <td class="c-fall">3</td> 
+                <td>5.26</td>
+                <td><a href="http://stockpage.10jqka.com.cn/000626/" target="_blank">远大控股</a></td>     
+                <td class="c-rise">6.68</td>  
+                <td class="c-rise">3.09</td>                     
+            </tr>
+                        <tr>
+                <td>27</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881177/" target="_blank">互联网电商</a></td>
+                <td class="c-rise">0.98</td>
+                <td>342.15</td>
+                <td>37.52</td>
+                <td>-3.33</td>
+                <td class="c-rise">15</td>
+                <td class="c-fall">4</td> 
+                <td>10.97</td>
+                <td><a href="http://stockpage.10jqka.com.cn/003010/" target="_blank">若羽臣</a></td>     
+                <td class="c-rise">34.38</td>  
+                <td class="c-rise">4.66</td>                     
+            </tr>
+                        <tr>
+                <td>28</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881164/" target="_blank">文化传媒</a></td>
+                <td class="c-rise">0.97</td>
+                <td>2368.58</td>
+                <td>250.52</td>
+                <td>0.53</td>
+                <td class="c-rise">60</td>
+                <td class="c-fall">21</td> 
+                <td>10.58</td>
+                <td><a href="http://stockpage.10jqka.com.cn/603825/" target="_blank">ST华扬</a></td>     
+                <td class="c-rise">6.6</td>  
+                <td class="c-rise">10.00</td>                     
+            </tr>
+                        <tr>
+                <td>29</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881182/" target="_blank">美容护理</a></td>
+                <td class="c-rise">0.93</td>
+                <td>299.60</td>
+                <td>59.32</td>
+                <td>-3.01</td>
+                <td class="c-rise">24</td>
+                <td class="c-fall">8</td> 
+                <td>19.80</td>
+                <td><a href="http://stockpage.10jqka.com.cn/301009/" target="_blank">可靠股份</a></td>     
+                <td class="c-rise">8.08</td>  
+                <td class="c-rise">4.53</td>                     
+            </tr>
+                        <tr>
+                <td>30</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881143/" target="_blank">医药商业</a></td>
+                <td class="c-rise">0.91</td>
+                <td>447.12</td>
+                <td>51.72</td>
+                <td>1.73</td>
+                <td class="c-rise">22</td>
+                <td class="c-fall">9</td> 
+                <td>11.57</td>
+                <td><a href="http://stockpage.10jqka.com.cn/600272/" target="_blank">开开实业</a></td>     
+                <td class="c-rise">12.47</td>  
+                <td class="c-rise">6.22</td>                     
+            </tr>
+                        <tr>
+                <td>31</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881108/" target="_blank">化学原料</a></td>
+                <td class="c-rise">0.85</td>
+                <td>1122.05</td>
+                <td>87.39</td>
+                <td>1.59</td>
+                <td class="c-rise">40</td>
+                <td class="c-fall">16</td> 
+                <td>7.79</td>
+                <td><a href="http://stockpage.10jqka.com.cn/000818/" target="_blank">航锦科技</a></td>     
+                <td class="c-rise">10.32</td>  
+                <td class="c-rise">10.02</td>                     
+            </tr>
+                        <tr>
+                <td>32</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881269/" target="_blank">轨交设备</a></td>
+                <td class="c-rise">0.79</td>
+                <td>433.74</td>
+                <td>32.08</td>
+                <td>-1.66</td>
+                <td class="c-rise">23</td>
+                <td class="c-fall">7</td> 
+                <td>7.40</td>
+                <td><a href="http://stockpage.10jqka.com.cn/688569/" target="_blank">铁科轨道</a></td>     
+                <td class="c-rise">20.3</td>  
+                <td class="c-rise">4.53</td>                     
+            </tr>
+                        <tr>
+                <td>33</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881105/" target="_blank">煤炭开采加工</a></td>
+                <td class="c-rise">0.77</td>
+                <td>1688.56</td>
+                <td>155.84</td>
+                <td>11.53</td>
+                <td class="c-rise">25</td>
+                <td class="c-fall">6</td> 
+                <td>9.23</td>
+                <td><a href="http://stockpage.10jqka.com.cn/600726/" target="_blank">华电能源</a></td>     
+                <td class="c-rise">4.18</td>  
+                <td class="c-rise">5.82</td>                     
+            </tr>
+                        <tr>
+                <td>34</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881149/" target="_blank">公路铁路运输</a></td>
+                <td class="c-rise">0.75</td>
+                <td>1058.05</td>
+                <td>57.44</td>
+                <td>0.47</td>
+                <td class="c-rise">22</td>
+                <td class="c-fall">8</td> 
+                <td>5.43</td>
+                <td><a href="http://stockpage.10jqka.com.cn/000548/" target="_blank">湖南投资</a></td>     
+                <td class="c-rise">3.98</td>  
+                <td class="c-rise">2.84</td>                     
+            </tr>
+                        <tr>
+                <td>35</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881152/" target="_blank">物流</a></td>
+                <td class="c-rise">0.74</td>
+                <td>724.39</td>
+                <td>57.36</td>
+                <td>0.16</td>
+                <td class="c-rise">33</td>
+                <td class="c-fall">12</td> 
+                <td>7.92</td>
+                <td><a href="http://stockpage.10jqka.com.cn/002769/" target="_blank">普路通</a></td>     
+                <td class="c-rise">5.45</td>  
+                <td class="c-rise">4.81</td>                     
+            </tr>
+                        <tr>
+                <td>36</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881281/" target="_blank">电池</a></td>
+                <td class="c-rise">0.70</td>
+                <td>1395.56</td>
+                <td>389.51</td>
+                <td>23.65</td>
+                <td class="c-rise">64</td>
+                <td class="c-fall">39</td> 
+                <td>27.91</td>
+                <td><a href="http://stockpage.10jqka.com.cn/301222/" target="_blank">浙江恒威</a></td>     
+                <td class="c-rise">24.2</td>  
+                <td class="c-rise">14.37</td>                     
+            </tr>
+                        <tr>
+                <td>37</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881278/" target="_blank">电网设备</a></td>
+                <td class="c-rise">0.63</td>
+                <td>2020.17</td>
+                <td>245.96</td>
+                <td>5.75</td>
+                <td class="c-rise">87</td>
+                <td class="c-fall">49</td> 
+                <td>12.18</td>
+                <td><a href="http://stockpage.10jqka.com.cn/603191/" target="_blank">望变电气</a></td>     
+                <td class="c-rise">12.3</td>  
+                <td class="c-rise">10.02</td>                     
+            </tr>
+                        <tr>
+                <td>38</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881126/" target="_blank">汽车零部件</a></td>
+                <td class="c-rise">0.62</td>
+                <td>2785.39</td>
+                <td>446.74</td>
+                <td>7.57</td>
+                <td class="c-rise">184</td>
+                <td class="c-fall">84</td> 
+                <td>16.04</td>
+                <td><a href="http://stockpage.10jqka.com.cn/603166/" target="_blank">福达股份</a></td>     
+                <td class="c-rise">13.34</td>  
+                <td class="c-rise">9.97</td>                     
+            </tr>
+                        <tr>
+                <td>39</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881144/" target="_blank">医疗器械</a></td>
+                <td class="c-rise">0.61</td>
+                <td>760.85</td>
+                <td>184.66</td>
+                <td>-5.71</td>
+                <td class="c-rise">85</td>
+                <td class="c-fall">53</td> 
+                <td>24.27</td>
+                <td><a href="http://stockpage.10jqka.com.cn/002432/" target="_blank">九安医疗</a></td>     
+                <td class="c-rise">55.01</td>  
+                <td class="c-rise">10.00</td>                     
+            </tr>
+                        <tr>
+                <td>40</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881181/" target="_blank">环境治理</a></td>
+                <td class="c-rise">0.61</td>
+                <td>1482.02</td>
+                <td>91.18</td>
+                <td>2.03</td>
+                <td class="c-rise">75</td>
+                <td class="c-fall">32</td> 
+                <td>6.15</td>
+                <td><a href="http://stockpage.10jqka.com.cn/001230/" target="_blank">劲旅环境</a></td>     
+                <td class="c-rise">14.74</td>  
+                <td class="c-rise">10.00</td>                     
+            </tr>
+                        <tr>
+                <td>41</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881125/" target="_blank">汽车整车</a></td>
+                <td class="c-rise">0.56</td>
+                <td>842.19</td>
+                <td>91.20</td>
+                <td>3.24</td>
+                <td class="c-rise">18</td>
+                <td class="c-fall">5</td> 
+                <td>10.83</td>
+                <td><a href="http://stockpage.10jqka.com.cn/000625/" target="_blank">长安汽车</a></td>     
+                <td class="c-rise">6.58</td>  
+                <td class="c-rise">2.33</td>                     
+            </tr>
+                        <tr>
+                <td>42</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881115/" target="_blank">建筑材料</a></td>
+                <td class="c-rise">0.50</td>
+                <td>1305.02</td>
+                <td>165.58</td>
+                <td>6.14</td>
+                <td class="c-rise">48</td>
+                <td class="c-fall">23</td> 
+                <td>12.69</td>
+                <td><a href="http://stockpage.10jqka.com.cn/002694/" target="_blank">*ST顾地</a></td>     
+                <td class="c-rise">2.96</td>  
+                <td class="c-rise">7.25</td>                     
+            </tr>
+                        <tr>
+                <td>43</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881116/" target="_blank">建筑装饰</a></td>
+                <td class="c-rise">0.48</td>
+                <td>3347.10</td>
+                <td>189.32</td>
+                <td>2.09</td>
+                <td class="c-rise">90</td>
+                <td class="c-fall">47</td> 
+                <td>5.66</td>
+                <td><a href="http://stockpage.10jqka.com.cn/601886/" target="_blank">江河集团</a></td>     
+                <td class="c-rise">14.94</td>  
+                <td class="c-rise">7.79</td>                     
+            </tr>
+                        <tr>
+                <td>44</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881109/" target="_blank">化学制品</a></td>
+                <td class="c-rise">0.45</td>
+                <td>1823.58</td>
+                <td>240.62</td>
+                <td>3.10</td>
+                <td class="c-rise">109</td>
+                <td class="c-fall">68</td> 
+                <td>13.20</td>
+                <td><a href="http://stockpage.10jqka.com.cn/300741/" target="_blank">华宝股份</a></td>     
+                <td class="c-rise">25.38</td>  
+                <td class="c-rise">11.95</td>                     
+            </tr>
+                        <tr>
+                <td>45</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881180/" target="_blank">石油加工贸易</a></td>
+                <td class="c-rise">0.42</td>
+                <td>854.54</td>
+                <td>62.91</td>
+                <td>0.01</td>
+                <td class="c-rise">17</td>
+                <td class="c-fall">7</td> 
+                <td>7.36</td>
+                <td><a href="http://stockpage.10jqka.com.cn/002476/" target="_blank">新叶股份</a></td>     
+                <td class="c-rise">4.01</td>  
+                <td class="c-rise">7.22</td>                     
+            </tr>
+                        <tr>
+                <td>46</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881141/" target="_blank">中药</a></td>
+                <td class="c-rise">0.41</td>
+                <td>938.07</td>
+                <td>113.03</td>
+                <td>-0.04</td>
+                <td class="c-rise">47</td>
+                <td class="c-fall">21</td> 
+                <td>12.05</td>
+                <td><a href="http://stockpage.10jqka.com.cn/603439/" target="_blank">三力制药</a></td>     
+                <td class="c-rise">9.32</td>  
+                <td class="c-rise">3.21</td>                     
+            </tr>
+                        <tr>
+                <td>47</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881140/" target="_blank">化学制药</a></td>
+                <td class="c-rise">0.41</td>
+                <td>1941.87</td>
+                <td>230.26</td>
+                <td>6.10</td>
+                <td class="c-rise">97</td>
+                <td class="c-fall">56</td> 
+                <td>11.86</td>
+                <td><a href="http://stockpage.10jqka.com.cn/002099/" target="_blank">海翔药业</a></td>     
+                <td class="c-rise">6.6</td>  
+                <td class="c-rise">10.00</td>                     
+            </tr>
+                        <tr>
+                <td>48</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881277/" target="_blank">电机</a></td>
+                <td class="c-rise">0.27</td>
+                <td>256.17</td>
+                <td>43.78</td>
+                <td>-0.10</td>
+                <td class="c-rise">13</td>
+                <td class="c-fall">13</td> 
+                <td>17.09</td>
+                <td><a href="http://stockpage.10jqka.com.cn/603370/" target="_blank">华新精科</a></td>     
+                <td class="c-rise">30.23</td>  
+                <td class="c-rise">10.01</td>                     
+            </tr>
+                        <tr>
+                <td>49</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881112/" target="_blank">钢铁</a></td>
+                <td class="c-rise">0.25</td>
+                <td>1523.61</td>
+                <td>60.25</td>
+                <td>-0.91</td>
+                <td class="c-rise">18</td>
+                <td class="c-fall">15</td> 
+                <td>3.96</td>
+                <td><a href="http://stockpage.10jqka.com.cn/600126/" target="_blank">杭钢股份</a></td>     
+                <td class="c-rise">5.92</td>  
+                <td class="c-rise">10.04</td>                     
+            </tr>
+                        <tr>
+                <td>50</td>
+                <td><a href="http://q.10jqka.com.cn/thshy/detail/code/881268/" target="_blank">工程机械</a></td>
+                <td class="c-rise">0.24</td>
+                <td>916.22</td>
+                <td>102.15</td>
+                <td>0.27</td>
+                <td class="c-rise">20</td>
+                <td class="c-fall">14</td> 
+                <td>11.15</td>
+                <td><a href="http://stockpage.10jqka.com.cn/002685/" target="_blank">华东重机</a></td>     
+                <td class="c-rise">9.75</td>  
+                <td class="c-rise">4.28</td>                     
+            </tr>
+                        </tbody>
+        </table>
+          <input type="hidden" id="baseUrl" value='thshy/index'>
+        <div class="m-pager" id="m-page">
+         &nbsp;<a class="cur" page="1" href="javascript:void(0)">1</a>&nbsp;&nbsp;<a class="changePage" page="2" href="javascript:void(0);">2</a>&nbsp;&nbsp;<a class="changePage" page="2" href="javascript:void(0);">下一页</a><a class="changePage" page="2" href="javascript:void(0);">尾页</a><span class="page_info">1/2</span>
+        </div>

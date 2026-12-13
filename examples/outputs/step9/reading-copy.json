@@ -1,0 +1,11 @@
+{
+  "sha256": "60c875998fdd2087815bb3e4b6ec9715aa6b25219a1b6e63b9affacd926eb78e",
+  "source": {
+    "evidence": "44df8bf65d4c99da80771ca92c02a72a49f98ff93bb5d0d2754be4bb2448884e",
+    "research": "2b1fb839bce59608cda447204bfc0d7a794f060a263fdedaddefcf1fc93769c1",
+    "review": "566fe8bfd52c8de8fddbb60b1669c3a1d2838f7a5406bf102f792b0b55e9bb98",
+    "report": "6ef31715310c13a1f9625aa6057439d4018187a336ebc37ccf2e8a5023ed1de6",
+    "html": "cea436713308e49e46d16915aee3122717d55233b1e2ff5ca60f11567d759644"
+  },
+  "scope": "Presentation update only. Original review covers research.json. Human acceptance pending."
+}

@@ -42,6 +42,9 @@ def discovery_section(evidence):
              f'其中 {len(etfs)} 只场内 ETF 进入完整数据比较。不同份额和重合的行业名单只计一次。</p>')
     if not info["verified_run"]:
         html += '<p>本次仅有目录线索，须补采基金档案后核对跟踪标的。</p>'
+    elif "market.timing" in facts:
+        html += (f'<p>按已核实的标的名称去重得到 {info["mandates"]} 个跟踪标的。'
+                 '产品明细保留“该基金无跟踪标的”一类，但这一类没有对应指数，不计入标的数。</p>')
     summary, panels = [], []
     for group, counts in zip(groups,info["watchlist"]):
         signal = group["signal"]
@@ -71,6 +74,11 @@ def discovery_section(evidence):
         else:
             decision = "暂缓新增"
             reason = "本轮没有通过全部条件的场内产品，先核对跟踪标的、交易条件与风险。"
+        current = next((r for r in facts.get("market.timing",{}).get("industries",[]) if r["name"]==name),None)
+        if current and not current["ready"]:
+            decision = current["label"]
+            reason = f'<a href="#timing-{current["id"]}">查看该行业还需满足的买入条件</a>。'+(
+                reason if not current["products"] else "已有产品通过初筛，择时条件未齐，暂不新增。")
         summary.append([f'<a href="#{anchor}">{escape(name)}</a>',rank,percentage(signal["momentum_63"]),
                         pp(signal["relative_momentum_63"]),str(len(products)),decision])
         panel = (f'<details id="{anchor}" class="sector-case"><summary>{escape(name)} · {decision} · {len(products)} 只产品</summary>'
@@ -79,6 +87,18 @@ def discovery_section(evidence):
         if signal["momentum_63"] < 0:
             panel += '近63期跑赢基准的同时仍有亏损，排名上升也可能是跌幅较小。'
         panel += '</p>'+insurance_comparison(products)
+        if name=="银行" and "market.timing" in facts:
+            bank=[p["classes"][0]["code"] for p in products
+                  if p["mandate"]=="中证银行指数" and p["vehicle"]=="ETF"]
+            rejected={}
+            for code in bank:
+                if code not in etfs:
+                    rejected.setdefault(entry.get("unavailable",{}).get(code,"资料未齐"),[]).append(code)
+            if bank:
+                panel += (f'<p>中证银行指数共找到 {len(bank)} 只 ETF，'
+                          f'{sum(c in etfs for c in bank)} 只进入场内比较。联接、LOF 和其他份额单列。</p>')
+                for reason,codes in rejected.items():
+                    panel += f'<p>{escape("、".join(sorted(codes)))} 因{escape(reason)}。</p>'
         rows = []
         for product in products:
             code = product["classes"][0]["code"]

@@ -1,0 +1,13 @@
+{
+  "key": "managers-159867",
+  "url": "https://fundf10.eastmoney.com/jjjl_159867.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:09:26.336884+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jjjl_159867.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "a154d6c8e5f1a0d1dca2167e2c00e4fccdaf67d5dfb0ea63a4e0b138bb31e5e3",
+  "bytes": 77689,
+  "elapsed_seconds": 0.25
+}

@@ -1,0 +1,17 @@
+{
+  "key": "indexlevel-930781-f1016af8f7af",
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+  "parameters": {
+    "indexCode": "930781",
+    "startDate": "20230103",
+    "endDate": "20261211"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:08:46.956696+00:00",
+  "tls_verified": true,
+  "final_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=930781&startDate=20230103&endDate=20261211",
+  "content_type": "application/json;charset=UTF-8",
+  "sha256": "264db2cd735ce8ed3526d57ac4045641c63b4833d45ba4bd265fc69df351fa64",
+  "bytes": 349680,
+  "elapsed_seconds": 0.204
+}

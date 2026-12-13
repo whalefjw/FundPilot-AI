@@ -123,6 +123,17 @@ splits = ak.fund_open_fund_info_em(symbol="000001", indicator="拆分详情")
 4. 单独处理货币基金、QDII 披露滞后、节假日和不同份额；明确日历与对齐政策后才比较组合。
 5. 固定研究截至日期并缓存可提交的输入，保证核心案例可离线复查；费用和交易状态另行核对。
 
+## 第九步的最新数据与可追溯性
+
+2026年12月13日刷新，详见[第九步复算说明](step9-guide.md)。原始行情与来源摘要在[真实快照](../data/real/2026-12-13-market/)，三季报、估值与ETF在[配套快照](../data/decision-inputs/2026-12-13-market/2026-12-13/)。增量更新沿用的费用、经理表、持仓穿透、宏观与中证月报来自[上次封存](../data/real/2026-12-10-expanded/)，父级哈希见 snapshot-request.json。
+
+| 来源 | 计算口径 | 限制 |
+| --- | --- | --- |
+| [同花顺行业](https://q.10jqka.com.cn/thshy/)与[上证综指](https://finance.sina.com.cn/realstock/company/sh000001/nc.shtml) | 日收盘、成交额、涨跌家数、平台净流入 | 行业汇总的采集日与收盘日分开。AKShare的汇总适配器使用HTTP，信号另核对日线涨幅和成交额。 |
+| [东方财富财报](https://data.eastmoney.com/bbsj/) | RPT_LICO_FN_CPD 的公告日、归母净利润、同比与加权ROE | 按 PUBLISHNAME 匹配参考行业。财报修订与分类变更会影响跨期比较。 |
+| [东方财富估值](https://data.eastmoney.com/gzfx/) | RPT_VALUEANALYSIS_DET 的 PE_TTM 与 PB_MRQ | 当前交易日和12个季末。保留缺失，不以零替代。 |
+| [中证旅游](https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/930633factsheet.pdf)、[中证畜牧](https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/930707factsheet.pdf)、[中证影视](https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208175419-930781_Index_Methodology_cn.pdf) | 按产品档案匹配指数代码，调用中证官方行情与月报 | 行业分类和产品主题有交集，不能互换。 |
+
 ## 一手资料
 
 - [AKShare 维护者仓库](https://github.com/akfamily/akshare)

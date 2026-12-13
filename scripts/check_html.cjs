@@ -4,7 +4,8 @@ const path=require('path');
 const {pathToFileURL}=require('url');
 const {chromium}=require(path.resolve(process.argv[2]));
 const report=path.resolve(process.argv[3]),output=path.resolve(process.argv[4]);
-const discovery=process.argv.includes('--discovery');
+const timing=process.argv.includes('--timing');
+const discovery=timing||process.argv.includes('--discovery');
 const industry=discovery||process.argv.includes('--industry');
 (async()=>{
  fs.mkdirSync(output,{recursive:true});
@@ -27,7 +28,24 @@ const industry=discovery||process.argv.includes('--industry');
   if(!text.includes('10.24%')||!text.includes('26.55%'))throw Error('Weight scenario or bond overlap absent');
  }
  if(!await page.locator('#history-chart .curve').count())throw Error('No historical chart');
- if(industry){
+ if(timing){
+  const panel=page.locator('#timing');
+  if(await panel.locator('.timing-case').count()!==11)throw Error('Timing coverage');
+  for(const t of ['3,704.93','4,152.01','27 个','75 / 90','11 / 90','暂不新增'])
+   if(!(await panel.innerText()).includes(t))throw Error('Missing market rule '+t);
+  if(!(await page.locator('#verdict').innerText()).includes('行业新增金额为零'))throw Error('Timing veto ignored');
+  if(await page.locator('#industry-etfs details[id^=etf-]').count()!==28)throw Error('ETF count');
+  await panel.scrollIntoViewIfNeeded();
+  await page.screenshot({path:path.join(output,'timing.png')});
+  const bank=panel.locator('#timing-THS_881155');
+  await bank.locator('summary').click();
+  if(!(await bank.innerText()).includes('516310'))throw Error('Bank instrument missing');
+  await bank.locator('a[href="#sector-THS_881155"]').click();
+  await page.locator('#sector-THS_881155[open]').waitFor();
+  await page.locator('#sector-THS_881155 a[href="#timing-THS_881155"]').click();
+  await bank.locator('summary').click();
+  if(process.argv.includes('--reviewed')&&!(await page.locator('.status').innerText()).includes('已独立审核'))throw Error('Review absent');
+ }else if(industry){
   const summary=await page.locator('#verdict').innerText();
   const figures=discovery?['516310','30.32%','6.97%','18.93%','4.51%','11.27%']:['30.18%','6.94%','18.78%','4.48%','11.31%'];
   for(const value of ['年化收益率','区间收益率','28.86%','6.66%','2,500',...figures])
@@ -39,7 +57,7 @@ const industry=discovery||process.argv.includes('--industry');
  }
  await page.screenshot({path:path.join(output,'desktop.png')});
  if(discovery){
-  if(await page.locator('#discovery .sector-case').count()!==5)throw Error('Incomplete shortlist');
+  if(await page.locator('#discovery .sector-case').count()!==(timing?11:5))throw Error('Incomplete shortlist');
   await page.locator('#discovery a[href="#sector-THS_881156"]').click();
   const insurance=page.locator('#sector-THS_881156[open]');
   await insurance.waitFor();
@@ -83,7 +101,7 @@ const industry=discovery||process.argv.includes('--industry');
   const selected=page.locator('#etf-512800[open]');
   await selected.waitFor();
   const note=await selected.innerText();
-  if(!['93.25%','0.8970','0.8988','市净率','管理'].every(value=>note.includes(value)))throw Error('Incomplete offline ETF profile');
+  if(!(timing?['市净率','管理','追高检查']:['93.25%','0.8970','0.8988','市净率','管理']).every(value=>note.includes(value)))throw Error('Incomplete offline ETF profile');
  }
  await page.locator('#catalogue-search').fill('000620');
  if(!await file.getByRole('link',{name:'费率与申赎'}).count()||!(await file.innerText()).includes('易方达现金增利'))throw Error('Catalogue-only lookup failed');
@@ -98,6 +116,12 @@ const industry=discovery||process.argv.includes('--industry');
  const sectorScores=await page.locator('#sector-bars .numeric').allTextContents();
  if(sectorScores.some(s=>Number(s)>100||Number(s)<0))throw Error('Sector score displayed outside 0-100');
  await page.setViewportSize({width:390,height:844});
+ if(timing){
+  await page.locator('#timing-THS_881156 summary').click();
+  await page.locator('#timing-THS_881156').evaluate(n=>n.scrollIntoView({behavior:'instant'}));
+  await page.screenshot({path:path.join(output,'timing-mobile.png')});
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Timing overflow');
+ }
  if(discovery){
   await page.locator('#catalogue-search').fill('167301');
   await page.locator('#fund-file a[href="#sector-THS_881156"]').click();
@@ -112,7 +136,7 @@ const industry=discovery||process.argv.includes('--industry');
  await page.screenshot({path:path.join(output,'mobile.png')});
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
  const result={report:path.basename(report),decisionNotes:decisions,linkedPathRows:paths,downloadedNAVRows:csv.length-1,
-  quietInitialDirectory:true,deepLink:true,directoryOnlyCode:true,unknownCode:true,
+  timing,quietInitialDirectory:true,deepLink:true,directoryOnlyCode:true,unknownCode:true,
   desktopViewport:[1440,1000],mobileViewport:[390,844],mobileOverflow:overflow,consoleErrors:errors,externalRequests:requests,
   allocationToggle:true,drawdownToggle:true,fundSearch:true,twoFundComparison:true,industryMetricToggle:true,
   sectorDiscovery:discovery,sectorETFProfiles:industry,sideBySideReturns:industry,reportSHA256:require('crypto').createHash('sha256').update(fs.readFileSync(report)).digest('hex')};

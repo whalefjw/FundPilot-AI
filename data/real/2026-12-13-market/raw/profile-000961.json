@@ -1,0 +1,13 @@
+{
+  "key": "profile-000961",
+  "url": "https://fundf10.eastmoney.com/jbgk_000961.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:03:53.638333+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jbgk_000961.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "fba0db532dc0577dd4945668da13ede2f4df1db171eddcd0026a6e02fc335c9b",
+  "bytes": 50529,
+  "elapsed_seconds": 0.234
+}

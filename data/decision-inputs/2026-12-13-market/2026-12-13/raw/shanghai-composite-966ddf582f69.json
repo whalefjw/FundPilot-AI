@@ -1,0 +1,15 @@
+{
+  "key": "shanghai-composite-966ddf582f69",
+  "url": "https://finance.sina.com.cn/realstock/company/sh000001/hisdata/klc_kl.js",
+  "parameters": {
+    "d": "2020_2_4"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:07:22.748297+00:00",
+  "tls_verified": true,
+  "final_url": "https://finance.sina.com.cn/realstock/company/sh000001/hisdata/klc_kl.js?d=2020_2_4",
+  "content_type": "application/x-javascript",
+  "sha256": "ec2ca42a0f906913eea2197015da61309c2dabe1af369209cf5fcf6107b20ff1",
+  "bytes": 146605,
+  "elapsed_seconds": 0.469
+}

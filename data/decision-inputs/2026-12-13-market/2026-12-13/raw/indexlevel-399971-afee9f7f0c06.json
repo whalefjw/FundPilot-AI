@@ -1,0 +1,17 @@
+{
+  "key": "indexlevel-399971-afee9f7f0c06",
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+  "parameters": {
+    "indexCode": "399971",
+    "startDate": "20230103",
+    "endDate": "20261211"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:08:24.531311+00:00",
+  "tls_verified": true,
+  "final_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=399971&startDate=20230103&endDate=20261211",
+  "content_type": "application/json;charset=UTF-8",
+  "sha256": "35a3ba29a4aa952973b68087cbcd25155ea46cd4091c3b466c348f368af0ede5",
+  "bytes": 328805,
+  "elapsed_seconds": 0.203
+}

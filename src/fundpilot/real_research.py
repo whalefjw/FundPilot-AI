@@ -207,6 +207,8 @@ def prepare_real(snapshot, run_dir, intake):
     facts["investor.sector_etfs"] = decision["etfs"]
     facts["investor.industry_scenario"] = decision.get("scenario")
     facts["investor.discovery"] = decision.pop("discovery")
+    if "timing" in decision:
+        facts["market.timing"] = decision.pop("timing")
     facts["investor.market_entry"] = {k:v for k,v in decision.items() if k not in
                                       {"base_risk","managers","etfs","scenario"}}
     fund_rows = {row["fund_id"]: row for row in presentation["funds"]}
@@ -228,6 +230,7 @@ def prepare_real(snapshot, run_dir, intake):
     facts["market.sector_fund_connections"] = sector_connections(presentation["funds"], rotation, candidate["weights"])
     facts["market.rank_comparison"] = {"prior_date": rotation["prior_rank_date"], "end_date": rotation["as_of_date"],
         "leaders_and_laggards": rotation["sectors"][:3] + rotation["sectors"][-3:],
+        "all_shortlisted": [row for row in rotation["sectors"] if row["watchlist_eligible"]],
         "watchlist_count": sum(row["watchlist_eligible"] for row in rotation["sectors"])}
     facts["scope.published_peer_comparisons"] = quarter_peers(snapshot, min(dataset.manifest["as_of_date"],seal["collected_at_utc"][:10]))
     facts["portfolio.temporary_cash_metrics"] = presentation["paths"]["temporary"]["metrics"]
@@ -277,6 +280,11 @@ def prepare_real(snapshot, run_dir, intake):
     facts["client.request"] = request
     facts["scope.missing_data"] = ["customer_channel_specific_transaction_costs", "complete_ETF_lookthrough",
                                    "daily_industry_valuations_and_crowding", "historical_point_in_time_constituents"]
+    if "market.timing" in facts:
+        facts["scope.missing_data"][2]="exact_THS_index_valuation_history_and_crowding"
+        facts["scope.disclosures"] = {"statement_basis":"Eastmoney PUBLISHNAME peers, not THS constituent lists",
+            "source_refresh":load_json(snapshot/"snapshot-request.json").get("inherited_fields","none")
+                if (snapshot/"snapshot-request.json").exists() else "unknown"}
     facts["scope.delivery"] = "REAL_DATA_RESEARCH_DRAFT; final suitability and human acceptance pending"
     facts["scope.sampling"] = {"alignment": dataset.manifest["alignment"],
                                 "native_observation_counts": dataset.manifest["original_observation_counts"],

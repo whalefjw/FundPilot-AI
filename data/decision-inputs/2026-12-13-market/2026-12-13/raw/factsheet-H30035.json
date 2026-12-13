@@ -1,0 +1,13 @@
+{
+  "key": "factsheet-H30035",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30035factsheet.pdf",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T03:43:06.783049+00:00",
+  "tls_verified": true,
+  "final_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30035factsheet.pdf",
+  "content_type": "application/pdf",
+  "sha256": "ea0d82d2ef520253113a30c87763f2131405f93572b05a17f724033d530df64d",
+  "bytes": 432034,
+  "elapsed_seconds": 0.125
+}

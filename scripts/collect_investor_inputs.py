@@ -137,6 +137,10 @@ def collect(snapshot, output):
                 data["unavailable"][code] = str(exc)[:250]
                 print("Unavailable", code, exc, flush=True)
     print("Watchlist products", [(g["signal"]["name"],len(g["products"])) for g in groups])
+    if (output/"factors.json").exists():
+        data["factors"]=load_json(output/"factors.json")
+        if data["factors"]["as_of"]!=end:
+            raise ValidationError("Timing input date mismatch")
     dump_json(output/"inputs.json", data)
     dump_json(output/"sealed.json",{"files":{p.relative_to(output).as_posix():sha(p.read_bytes())
         for p in sorted(output.rglob("*")) if p.is_file()}, "snapshot_sha256":data["snapshot_sha256"]})

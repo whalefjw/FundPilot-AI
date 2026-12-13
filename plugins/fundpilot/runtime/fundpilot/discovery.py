@@ -78,6 +78,9 @@ def vehicle(fields):
 # A known index identity permits retrieval of its price history. Unknown mandates
 # remain in discovery regardless of whether this data adapter supports them.
 INDEX_IDS = {
+    "中证旅游主题指数":"930633", "中证影视主题指数":"930781", "中证畜牧养殖指数":"930707",
+    "中证传媒指数":"399971", "中证全指运输指数":"H30171", "中证食品饮料指数":"930653",
+    "细分食品":"000815",
     "中证银行指数":"399986", "中证酒指数":"399987", "中证全指家用电器指数":"930697",
     "中证全指半导体产品与设备指数":"H30184", "中证全指证券公司指数":"399975",
     "中证光伏产业指数":"931151", "沪深300非银行金融指数":"H30035",

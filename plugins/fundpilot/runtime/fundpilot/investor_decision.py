@@ -9,6 +9,7 @@ from statistics import mean, median, stdev
 from .data import FundSeries
 from .discovery import research_discovery
 from .metrics import summarize
+from .timing import apply_timing
 from .portfolio import buy_and_hold, validate_weights
 from .validation import ValidationError, load_json
 
@@ -265,6 +266,11 @@ def investor_evidence(dataset, presentation, request, weights, snapshot, today):
                            "date":f["file"]["report_source"].get("as_of_date"),"url":f["file"]["report_source"].get("source_url")}
                           for c,f in funds.items() if any(edge["fund_id"] == row["code"] for edge in f["file"]["target_edges"])]
         result["etfs"].append(row)
+    if data.get("factors"):
+        result["timing"] = apply_timing(snapshot,presentation["rotation"],position,data["factors"],result["etfs"],today)
+    else:
+        for row in result["etfs"]:
+            row["reasons"].append("缺行业财务与估值资料，更新后再评估")
     result["etfs"].sort(key=lambda r:(bool(r["reasons"]),r["rank"] or 999,r["fee"] if r["fee"] is not None else math.inf,-(r["amount20"] or 0),r["code"]))
     blocked = [row["fund_id"] for row in presentation["allocations"]["strategy"] if row["blocked"]]
     result["scenario"] = industry_scenario(request,funds,weights,result["etfs"],series,base_risk,blocked)

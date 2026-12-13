@@ -1,6 +1,6 @@
 # Codex 本地插件使用教程
 
-本项目使用 `fundpilot@fundpilot-local`，当前版本0.8.0。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。
+本项目使用 `fundpilot@fundpilot-local`，当前版本0.9.0。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。查看[第九步数据准备与买入条件](step9-guide.md)了解市场、行业和产品的三层检查。
 
 ## 第一步：安装或刷新
 

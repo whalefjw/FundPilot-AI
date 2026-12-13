@@ -18,6 +18,25 @@ CSS = r"""
 @media print{.frame{display:block}.sidebar,.switch,.toolbar,.print-button,.comparison{display:none}main{padding:0}.section{break-inside:avoid;padding:22px 0}details{display:block}details>div{display:block}table{font-size:10px}td,th{padding:6px}body{font-size:11px}.topline{margin-bottom:15px}.chart{max-height:220px}.table-wrap{overflow:visible}a{color:inherit;text-decoration:none}h1{font-size:28px}h2{font-size:20px}}
 """
 
+CSS += r"""
+.timing-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.timing-pair>div{background:#f2f6fa;border-radius:12px;padding:8px 20px}
+.timing-pair h3,.timing-pair h4{margin:12px 0 6px}.timing-pair p{font-size:15px;margin:.65em 0}
+.timing-bar{display:grid;grid-template-columns:102px 1fr 65px;gap:10px;align-items:center;margin:18px 0;font-size:14px}
+.timing-bar i,.timing-bar em{display:block;border-radius:8px;background:#d6e2ec;height:11px}.timing-bar em{background:#167d9a}
+.timing-next{background:#fff7e6;border-left:4px solid #b28228;padding:16px 20px;margin:15px 0;color:#654711}
+.timing-next p{margin:.3em 0}.timing-next a{display:block;margin-top:.5em;font-weight:bold}
+#timing .timing-case{margin:9px 0;padding:0;border:1px solid var(--line);border-radius:12px}
+#timing summary{cursor:pointer}#timing .timing-case summary{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:16px;gap:10px;font-size:15px}
+#timing .timing-case small{display:block;color:#50637a;font-weight:400;font-size:13px}
+#timing .timing-case[open] summary,#timing .timing-case summary:hover{background:#eaf5f8;border-radius:12px}
+#timing .timing-case summary b{color:#13576b}.timing-body{padding:0 16px 6px}
+.timing-method{margin-top:20px;font-size:14px}
+@media(max-width:1100px){#timing .timing-case summary{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.timing-pair{grid-template-columns:1fr}.timing-bar{grid-template-columns:90px 1fr 58px;gap:5px;font-size:13px}
+#timing .timing-case summary{font-size:14px;padding:11px}#timing .timing-case small{font-size:12px}.timing-body{padding:0 10px}.timing-next{padding:12px}}
+"""
+
 JS = r"""
 (()=>{'use strict';
 const D=JSON.parse(document.getElementById('report-data').textContent), P=D.presentation;
@@ -156,7 +175,7 @@ function catalogue(){
  }
 }
 function openFromHash(){
- if(/^#(sector-|etf-)/.test(location.hash)){
+ if(/^#(sector-|etf-|timing-)/.test(location.hash)){
   const target=$(location.hash.slice(1));
   if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
   return;

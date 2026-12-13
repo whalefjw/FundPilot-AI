@@ -1,0 +1,13 @@
+{
+  "key": "profile-515840",
+  "url": "https://fundf10.eastmoney.com/jbgk_515840.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:04:25.456455+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jbgk_515840.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "017eae5b86a53522db9385a5881f8b2305f492cea6a4f4706a1f4c761137507d",
+  "bytes": 53656,
+  "elapsed_seconds": 0.204
+}

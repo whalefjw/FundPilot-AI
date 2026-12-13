@@ -1,0 +1,13 @@
+{
+  "key": "summary-5fe0cab6baeb",
+  "url": "http://q.10jqka.com.cn/thshy/index/field/199112/order/desc/page/2/ajax/1/",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T04:00:16.299584+00:00",
+  "tls_verified": false,
+  "final_url": "http://q.10jqka.com.cn/thshy/index/field/199112/order/desc/page/2/ajax/1/",
+  "content_type": "text/html; charset=gbk",
+  "sha256": "ef7957339e179ba05c20b971db75df87f1e3e9dc1b8e4006e7e4e0213809679b",
+  "bytes": 28836,
+  "elapsed_seconds": 0.141
+}

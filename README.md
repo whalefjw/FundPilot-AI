@@ -6,15 +6,15 @@
 
 ## 当前可用功能
 
-版本 **0.8.0**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话，主要交付为可离线打开的 HTML 报告。
+版本 **0.9.0**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话，主要交付为可离线打开的 HTML 报告。
 
-默认研究入口使用真实数据，不存在接口失败后切换模拟数据的路径。2026-12-10已取得30,751个公开基金/份额目录条目，将详细数据研究池扩展到50只，并封存90个同花顺行业、沪深300基准、宏观与公开披露。目录不是可买清单或全市场优选。基金有954个共同观测，2023-01-03至2026-12-08；行业历史截至2026-12-09。
+默认研究入口使用真实数据，接口失败时保留缺口。2026年12月13日取得30,786个公开基金及份额目录条目，50只核心基金有956个共同净值观测，覆盖2023年1月3日至2026年12月10日。90个同花顺行业、上证综指和沪深300收盘行情截至12月11日。目录包括多个份额与非开放产品，可交易性需另核。
 
 配置研究包括费用、经理、相关性、证券重叠、行业强弱/趋势/宽度和申购限制。本轮核实26只联接基金与21只目标ETF的关系，并继续追溯已披露股票和黄金合约。网页显示真实已识别比例与未知部分，提供配置/现金情景切换、收益/回撤图、基金筛选与并排比较。完整实时穿透、日频行业估值/拥挤度和客户渠道费用仍有缺口。
 
 ## 先试插件入口
 
-打开[个人投资者研究网页](examples/outputs/step8/report.html)，进入“入围行业与基金”查看动态产品名单。该案例先筛选90个行业，再查30,751条基金和份额目录，核实139个代码、去重后72只产品，14只场内ETF完成行情与净值比较。搜索167301可以核对保险持仓，搜索516310可以检查银行ETF同标的排序。另有50只原研究池基金提供详细档案与净值下载。[第八步导读](docs/step8-guide.md)
+下载后打开[第九步研究网页](examples/outputs/step9/investor.html)，在“现在值得买吗”逐个展开11个入围行业。示例行情更新至2026年12月11日，基金目录30,786条，完成28只场内ETF比较。行业与大盘条件未满足时，新增行业额度为零。可查看[买入条件、口径与复算方法](docs/step9-guide.md)及[上一版动态选基报告](examples/outputs/step8/report.html)。搜索167301可核对保险持仓，搜索516310可查看银行ETF。
 
 在已安装插件的 Codex 中选择 FundPilot 的 **start** Skill，再输入需求，例如：
 
@@ -34,7 +34,7 @@
 
 ```powershell
 python -m unittest discover -s tests -v
-python scripts/run_workflow.py start --run-dir runs/my-research --snapshot data/real/2026-12-10-expanded --request examples/requests/sector-verification.json
+python scripts/run_workflow.py start --run-dir runs/my-research --snapshot data/real/2026-12-13-market --request examples/requests/sector-verification.json
 python scripts/run_workflow.py status --run-dir runs/my-research
 ```
 
