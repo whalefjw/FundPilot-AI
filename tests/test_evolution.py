@@ -12,6 +12,7 @@ sys.path.insert(0,str(ROOT/"src"))
 from fundpilot.evolution import RULE, diagnose, engine_hash, evaluate, validate_prefix
 from fundpilot.evolution_store import apply_policy, database, status, write
 from fundpilot.validation import ValidationError, load_json
+from fundpilot.real_research import normalize_request
 
 
 class EvolutionTests(unittest.TestCase):
@@ -48,6 +49,10 @@ class EvolutionTests(unittest.TestCase):
         self.assertEqual(effective["sector_budget_ratio"],0)
         self.assertEqual(effective["strategy_adoption"]["requested_sector_budget"],.05)
         self.assertEqual(original["sector_budget_ratio"],.05)
+        example = dict(load_json(ROOT/"examples/requests/account-verification.json"),is_fictional=False)
+        normalized = normalize_request(apply_policy(self.root,example))
+        self.assertEqual(normalized["strategy_adoption"]["id"],self.item)
+        self.assertEqual(normalized["sector_budget_ratio"],0)
         with self.assertRaises(ValidationError):
             write(self.path,"evaluate",self.item,dict(verdict="failed",fingerprint="modified"))
         self.assertIsNone(write(self.path,"rollback",self.item)["active"])

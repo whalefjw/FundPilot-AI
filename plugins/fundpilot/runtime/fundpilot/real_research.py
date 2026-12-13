@@ -36,7 +36,7 @@ CORE_PEERS = {"csi300", "policy_bank_1_3y", "policy_bank_7_10y", "sp500", "gold"
 def normalize_request(intake, tier=None):
     account = None
     if "account" in intake:
-        account = balance_sheet(intake)
+        account = balance_sheet({k:v for k,v in intake.items() if k!="strategy_adoption"})
         intake = dict(intake, capital=account["capital"]/100, liquidity_reserve_ratio=0,
                       historical_drawdown_review_threshold=account["loss_budget"]/account["capital"])
     elif any(field in intake for field in ("holdings","total_assets","liabilities","cash","loss_budget")):
