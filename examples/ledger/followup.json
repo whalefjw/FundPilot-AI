@@ -1,0 +1,49 @@
+{
+  "events": [
+    {
+      "id": "course-fee-correct",
+      "kind": "correct",
+      "target": "course-buy-b",
+      "reason": "课程模拟。按补发的回单更正实缴手续费和份额。",
+      "replacement": {
+        "kind": "buy",
+        "date": "2026-12-14",
+        "code": "006409",
+        "cash": "5000.00",
+        "shares": "4501",
+        "fee": "2.40",
+        "stage": "first",
+        "reason": "课程模拟。首批第二部分，以更正后的回单为准。"
+      }
+    },
+    {
+      "id": "course-sell",
+      "kind": "sell",
+      "date": "2026-12-16",
+      "code": "000198",
+      "cash": "1000.00",
+      "shares": "1000",
+      "fee": "0",
+      "settled": false,
+      "reason": "课程模拟。赎回部分流动性资产，回款金额已确认。"
+    },
+    {
+      "id": "course-cash-settle",
+      "kind": "settle",
+      "date": "2026-12-17",
+      "target": "course-sell",
+      "cash": "1000.00",
+      "reason": "课程模拟。赎回款转为实际可用现金。"
+    },
+    {
+      "id": "course-dividend",
+      "kind": "dividend",
+      "date": "2026-12-18",
+      "code": "006409",
+      "cash": "12.34",
+      "settled": true,
+      "fee": "0",
+      "reason": "课程模拟。现金分红已入账。"
+    }
+  ]
+}

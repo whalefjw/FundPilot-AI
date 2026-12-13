@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "cash": "80000.00",
+  "positions": {
+    "110020": {
+      "shares": null,
+      "cost": null
+    },
+    "000051": {
+      "shares": null,
+      "cost": null
+    },
+    "006409": {
+      "shares": null,
+      "cost": null
+    },
+    "050025": {
+      "shares": null,
+      "cost": null
+    }
+  }
+}

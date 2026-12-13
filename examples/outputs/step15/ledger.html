@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>FundPilot 交易账本</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f1f6f7;color:#18374e;font:16px/1.6 "Microsoft YaHei UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(16px,4vw,54px)}h1,h2,p{margin:0 0 10px}
+header{background:#103350;color:white;padding:clamp(18px,4vw,38px);border-radius:12px}
+header p{color:#d2e5ee}nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0}
+a{color:#09665a}section{border-top:1px solid #cbdce2;padding:23px 0}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px;margin:22px 0 0}
+dt{color:#b8d7e2;font-size:14px}dd{margin:1px 0 0;font-size:clamp(19px,3vw,31px);font-weight:700;overflow-wrap:anywhere}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;background:white;font-variant-numeric:tabular-nums}
+td,th{padding:9px 11px;border-bottom:1px solid #deeaec;text-align:left;vertical-align:top;white-space:nowrap}
+th{background:#e2eef0}td:nth-child(n+10){white-space:normal;min-width:11rem;overflow-wrap:anywhere}
+small{color:#496577}@media print{main{padding:0}nav{display:none}td,th{white-space:normal}}
+</style></head>
+<body><main><header><h1>FundPilot 交易账本</h1>
+<p>课程演示 · 模拟成交　course　期初 2026-12-14</p>
+<dl><div><dt>可用现金（元）</dt><dd>68,012.34</dd></div>
+<div><dt>待到账（元）</dt><dd>0.00</dd></div>
+<div><dt>有效记录</dt><dd>6 笔</dd></div></dl>
+</header><nav aria-label="账本目录"><a href="#activity">交易与回款</a><a href="#positions">持仓与成本</a><a href="#audit">更正记录</a></nav>
+<section id="activity"><h2>交易与回款</h2><p>买入按含费实扣金额登记，卖出按费后应收金额登记。待到账金额在回款后进入可用现金。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">日期</th><th scope="col">事项</th><th scope="col">基金</th><th scope="col">编号</th><th scope="col">成交份额</th><th scope="col">金额（元）</th><th scope="col">现金变化（元）</th><th scope="col">费用（元）</th><th scope="col">已实现盈亏（元）</th><th scope="col">理由</th><th scope="col">计划 / 策略</th><th scope="col">执行差异</th></tr></thead><tbody><tr><td>2026-12-18</td><td>现金分红</td><td>006409</td><td>course-dividend</td><td>—</td><td>12.34</td><td>12.34</td><td>0.00</td><td>—</td><td>课程模拟。现金分红已入账。</td><td>—</td><td>—</td></tr><tr><td>2026-12-17</td><td>回款到账</td><td>—</td><td>course-cash-settle</td><td>—</td><td>1,000.00</td><td>1,000.00（course-sell）</td><td>—</td><td>—</td><td>课程模拟。赎回款转为实际可用现金。</td><td>—</td><td>—</td></tr><tr><td>2026-12-16</td><td>卖出</td><td>000198</td><td>course-sell</td><td>1,000</td><td>1,000.00</td><td>另见到账记录</td><td>0.00</td><td>0.00</td><td>课程模拟。赎回部分流动性资产，回款金额已确认。</td><td>—</td><td>—</td></tr><tr><td>2026-12-14</td><td>买入</td><td>000198</td><td>course-cash-buy</td><td>5,000</td><td>5,000.00</td><td>-5,000.00</td><td>0.00</td><td>—</td><td>课程模拟。保留组合内流动性。</td><td>FP-20261213-9024e570c02a5c15 / FP-staged-1-943532a123</td><td>累计首笔等于计划上限</td></tr><tr><td>2026-12-14</td><td>买入</td><td>006409</td><td>course-buy-b</td><td>4,501</td><td>5,000.00</td><td>-5,000.00</td><td>2.40</td><td>—</td><td>课程模拟。首批第二部分，以更正后的回单为准。</td><td>FP-20261213-9024e570c02a5c15 / FP-staged-1-943532a123</td><td>累计首笔等于计划上限</td></tr><tr><td>2026-12-14</td><td>买入</td><td>006409</td><td>course-buy-a</td><td>2,800</td><td>3,000.00</td><td>-3,000.00</td><td>1.50</td><td>—</td><td>课程模拟。为债券配置分两次成交，先确认第一部分。</td><td>FP-20261213-9024e570c02a5c15 / FP-staged-1-943532a123</td><td>距首笔上限还有 5,000.00 元</td></tr></tbody></table></div></section>
+<section id="positions"><h2>持仓与成本</h2><p>成交份额与成本以对账数据为准。已知成本按先进先出分摊。缺少期初份额时仍可核对已记录的净变动。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">基金代码</th><th scope="col">账面份额</th><th scope="col">期初以来净增份额</th><th scope="col">剩余成本（元）</th></tr></thead><tbody><tr><td>000051</td><td>待核对</td><td>0</td><td>待核对</td></tr><tr><td>000198</td><td>4,000</td><td>4,000</td><td>4,000.00</td></tr><tr><td>006409</td><td>待核对</td><td>7,301</td><td>待核对</td></tr><tr><td>050025</td><td>待核对</td><td>0</td><td>待核对</td></tr><tr><td>110020</td><td>待核对</td><td>0</td><td>待核对</td></tr></tbody></table></div></section>
+<section id="audit"><h2>更正记录</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">更正编号</th><th scope="col">事项</th><th scope="col">原记录</th><th scope="col">更正理由</th></tr></thead><tbody><tr><td>course-fee-correct</td><td>更正</td><td>course-buy-b</td><td>课程模拟。按补发的回单更正实缴手续费和份额。</td></tr></tbody></table></div></section>
+</main></body></html>
