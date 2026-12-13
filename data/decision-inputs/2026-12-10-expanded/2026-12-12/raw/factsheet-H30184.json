@@ -1,0 +1,13 @@
+{
+  "key": "factsheet-H30184",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30184factsheet.pdf",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-12T05:41:01.484942+00:00",
+  "tls_verified": true,
+  "final_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30184factsheet.pdf",
+  "content_type": "application/pdf",
+  "sha256": "7c1d4cf1a23d713ca6aa949068162403a8ef509fe75e3fadc516310310057432",
+  "bytes": 434363,
+  "elapsed_seconds": 0.25
+}

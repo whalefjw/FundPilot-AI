@@ -6,7 +6,7 @@
 
 ## 当前可用功能
 
-版本 **0.6.1**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话，主要交付为可离线打开的HTML报告。
+版本 **0.8.0**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话，主要交付为可离线打开的 HTML 报告。
 
 默认研究入口使用真实数据，不存在接口失败后切换模拟数据的路径。2026-12-10已取得30,751个公开基金/份额目录条目，将详细数据研究池扩展到50只，并封存90个同花顺行业、沪深300基准、宏观与公开披露。目录不是可买清单或全市场优选。基金有954个共同观测，2023-01-03至2026-12-08；行业历史截至2026-12-09。
 
@@ -14,15 +14,15 @@
 
 ## 先试插件入口
 
-也可以直接打开[配置研究网页](examples/outputs/step5-preview/report.html)，输入六位基金代码。50只详细基金提供离线档案和可下载的总回报序列。目录内其他份额可打开对应的档案、净值、经理、费率、持仓和公告。网页逐只列出同组备选和不利证据，并演示改变权重时的收益与回撤、行业名次变化和披露持仓交集。示例使用课程输入，审核状态见报告页首。
+打开[个人投资者研究网页](examples/outputs/step8/report.html)，进入“入围行业与基金”查看动态产品名单。该案例先筛选90个行业，再查30,751条基金和份额目录，核实139个代码、去重后72只产品，14只场内ETF完成行情与净值比较。搜索167301可以核对保险持仓，搜索516310可以检查银行ETF同标的排序。另有50只原研究池基金提供详细档案与净值下载。[第八步导读](docs/step8-guide.md)
 
 在已安装插件的 Codex 中选择 FundPilot 的 **start** Skill，再输入需求，例如：
 
-> 这是课程验证示例：10万元，投资5年，中等风险，保留5%应急现金，历史回撤达到15%时复核，单只基金最多30%。请生成真实数据研究报告。
+> 这是课程验证示例。10万元，投资5年，中等风险，保留5%应急现金，历史回撤达到15%时复核，单只基金最多30%。可以交易场内ETF，行业配置上限为本金的5%，行业压力亏损预算为本金的1%。请说明同类取舍和暂缓条件。
 
 实际使用时换成本次客户的需求。CLI 可通过 `/skills` 选择该 Skill，或通过 `$` 菜单提及；桌面使用技能/插件选择器。没有注册名为 `/fundpilot` 的原生命令。缺少关键需求时入口会合并追问，不套用示例参数，也不要求客户手填 JSON。
 
-安装与完整步骤见[插件教程](docs/codex-plugin-guide.md)。2026-12-12 已完成新的真实研究和独立审核，研究报告仍待人工验收。之前的网络超时与计算预览作为历史记录保留。[查看完整报告和核验文件](examples/outputs/step6/)
+安装与完整步骤见[插件教程](docs/codex-plugin-guide.md)。[本次报告及证据](examples/outputs/step8/)、[旧版固定候选池](examples/outputs/step7/)和[此前宽基配置报告](examples/outputs/step6/)分别归档。每份报告的模型审核与人工验收状态见页首。
 
 ## 环境与运行
 
@@ -34,7 +34,7 @@
 
 ```powershell
 python -m unittest discover -s tests -v
-python scripts/run_workflow.py start --run-dir runs/my-research --request examples/requests/verification_request.json
+python scripts/run_workflow.py start --run-dir runs/my-research --snapshot data/real/2026-12-10-expanded --request examples/requests/sector-verification.json
 python scripts/run_workflow.py status --run-dir runs/my-research
 ```
 
@@ -45,6 +45,7 @@ python scripts/run_workflow.py status --run-dir runs/my-research
 ```powershell
 python -m pip install -r requirements-live.txt
 python scripts/collect_real_data.py --output data/real/new-snapshot
+python scripts/collect_investor_inputs.py --snapshot data/real/new-snapshot --output data/decision-inputs/new-snapshot/YYYY-MM-DD
 ```
 
 采集入口先取得官方估值 PDF 与行业即时宽度，再收集基金和行业历史，成功后才会封存并更新 `data/real/latest.json`。封存后禁止覆盖，失败保留具体错误，基金数据过期会阻止研究。各来源观察期不同，不能把最新取得的月报称为当天估值。
@@ -54,7 +55,7 @@ python scripts/collect_real_data.py --output data/real/new-snapshot
 | 文件 | 用途 |
 | --- | --- |
 | [第五步教程](docs/step5-guide.md) | 基金扩池、多层穿透、网页阅读与运行方式 |
-| [HTML研究报告](examples/outputs/step6/report.html) | 按代码查档案、逐只同类取舍、权重情景、轮动与持仓交集 |
+| [HTML研究报告](examples/outputs/step8/report.html) | 行业筛选、基金查询、同指数ETF选择、买入位置、风险金额与宽基替代情景 |
 | [第五步验证](docs/step5-verification.md) | 实际独立审核、浏览器与测试证据 |
 | [第四步教程](docs/step4-guide.md) | 本次 Controller、真实数据、恢复和改进过程 |
 | [插件教程](docs/codex-plugin-guide.md) | 安装、按次输入需求、状态命令和七个 Skills |

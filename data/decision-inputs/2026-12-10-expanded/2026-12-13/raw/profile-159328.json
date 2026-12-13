@@ -1,0 +1,13 @@
+{
+  "key": "profile-159328",
+  "url": "https://fundf10.eastmoney.com/jbgk_159328.html",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T03:41:03.886591+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/jbgk_159328.html",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "38860c208be723a2f975b4e6a35c70f364c11793b9bfa0f252828cd7905e057c",
+  "bytes": 50902,
+  "elapsed_seconds": 0.078
+}

@@ -7,6 +7,12 @@ CSS = r"""
 @media(max-width:720px){html{scroll-padding-top:12px}.frame{display:block}.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 20px;gap:9px}.brand{font-size:21px}.brand small,.sidebar>.small{display:none}.sidebar nav{display:flex;flex-wrap:wrap;gap:0 18px}.sidebar a{font-size:12px;padding:3px 0}main{padding:24px 20px}.topline{font-size:12px;align-items:flex-start;margin-bottom:25px}.print-button{padding:6px 9px;font-size:12px}.section{padding:31px 0}h1{font-size:31px}h2{font-size:23px}.brief{gap:14px 25px}.brief dd{font-size:20px}.metrics{gap:8px}.metric{padding-left:9px}.metric strong{font-size:22px}.metric span{font-size:11px}td,th{padding:10px 11px}.asset-row{grid-template-columns:minmax(90px,140px) 1fr 57px;gap:9px}.scope-line{gap:18px}.scope-line strong{font-size:22px}.toolbar input{width:100%}.callout{padding:14px 15px}.chart{min-height:160px}button{font-size:14px;padding:7px 11px}}
 @media(max-width:720px){.topline{display:grid;grid-template-columns:1fr auto;gap:10px}.topline>span:first-child{grid-column:1/-1}.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0;gap:12px}.intro{font-size:14px}.chart text{font-size:28px}}
 .chart .curve{vector-effect:non-scaling-stroke}
+.insurer{display:grid;grid-template-columns:minmax(13rem,1fr) 1.5fr auto;align-items:center;gap:14px;margin-top:20px;font-size:.94rem}
+.exposure-bar{display:block;background:#e1eaf1;height:11px;border-radius:3px;overflow:hidden}
+.exposure-bar i{display:block;background:#167d9a;height:100%}
+.sector-case[open]{border-left:3px solid var(--teal);padding-left:16px}
+@media(max-width:720px){.insurer{grid-template-columns:1fr auto}.insurer a{grid-column:1/-1}.sector-case[open]{padding-left:8px}}
+.investor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:20px;margin:22px 0}.investor-grid article{padding:12px 16px;border-left:3px solid var(--teal);background:var(--soft)}.investor-grid h3{font-size:17px;margin:0}.investor-grid p{font-size:14px;margin:6px 0}.position-scale{height:14px;position:relative;background:linear-gradient(to right,#c2dfdd 20%,#dfe8ef 20% 80%,#f1d8b5 80%);border-radius:4px;margin:20px 5px}.position-scale i{position:absolute;top:-5px;height:24px;width:3px;background:var(--blue)}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:720px){.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.investor-grid{gap:9px}}
 .lookup{margin:1.5rem 0;padding:1.35rem clamp(1rem,3vw,2rem);background:var(--soft);border-left:4px solid var(--teal);border-radius:4px}.lookup>label{display:block;font-weight:650;margin-bottom:8px}.lookup input{width:min(100%,34rem)}.lookup h3,.decision h3{color:var(--blue)}#catalogue-body,.source-menu{display:flex;flex-wrap:wrap;gap:8px 20px}#catalogue-body a,.source-menu a{font-size:.9rem}.file-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px 20px}.file-fields dt{color:var(--muted);font-size:.8rem}.file-fields dd{margin:0;overflow-wrap:anywhere}.decision{border-top:1px solid var(--line);padding:1rem 0;scroll-margin-top:20px}.decision h3{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.decision h3>span{font-variant-numeric:tabular-nums}.decision h3 a{text-decoration:none}.decision h3 small{font-size:.8rem;color:var(--muted)}.decision h4{margin-bottom:0}.decision td,.decision th{white-space:nowrap}.fact-value{max-height:22rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83rem}.decision p,#allocation p,#rotation p{max-width:80ch}.lookup:has(#fund-file:not(:empty)) #fund-file{margin-top:1rem;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.frame{display:block}.sidebar,.switch,.toolbar,.print-button,.comparison{display:none}main{padding:0}.section{break-inside:avoid;padding:22px 0}details{display:block}details>div{display:block}table{font-size:10px}td,th{padding:6px}body{font-size:11px}.topline{margin-bottom:15px}.chart{max-height:220px}.table-wrap{overflow:visible}a{color:inherit;text-decoration:none}h1{font-size:28px}h2{font-size:20px}}
@@ -28,7 +34,7 @@ function allocation(){
  rows.forEach(r=>{const tr=el('tr'),name=el('td',r.name);name.append(el('span',r.fund_id==='UNINVESTED_CASH'?'保留现金，未自动购买货币基金':r.fund_id,'small'));if(r.fund_id!=='UNINVESTED_CASH'){const reason=el('a','查看选基依据');reason.href='#decision-'+r.fund_id;name.append(reason)}if(r.blocked)name.append(el('span','存在申购限制','pill warn'));tr.append(name,el('td',pct(r.weight),'numeric'),el('td',money(r.budget_cents/100),'numeric'));$('allocation-body').append(tr)});
  $('mode-note').textContent=mode==='strategy'?'战略权重是研究目标，受限部分尚不能按此执行。':'暂停、限额或未知状态的目标资金先留作客户现金；实际渠道仍需确认。';
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
- const m=P.paths[mode].metrics;$('metric-return').textContent=pct(m.cumulative_return);$('metric-volatility').textContent=pct(m.annualized_volatility);$('metric-drawdown').textContent=pct(m.max_drawdown);chart();
+ const m=P.paths[mode].metrics;$('metric-return').textContent=pct(m.cumulative_return);$('metric-cagr').textContent=pct(m.annualized_return);$('metric-volatility').textContent=pct(m.annualized_volatility);$('metric-drawdown').textContent=pct(m.max_drawdown);chart();
 }
 function chart(){const values=P.paths[mode][metric],svg=$('history-chart');if(!values.length)return;
  const W=900,H=270,left=64,right=18,top=18,bottom=35,min=Math.min(...values),max=Math.max(...values),pad=(max-min)*.1||1,lo=min-pad,hi=max+pad;
@@ -55,9 +61,9 @@ function fundTable(){const q=$('fund-search').value.trim().toLowerCase(),kind=$(
  if(!q&&!kind){$('fund-count').textContent='输入或选择类别开始比较。';$('fund-body').replaceChildren();return}
  const rows=P.funds.filter(f=>(!kind||f.asset_class===kind)&&(!q||(f.fund_id+f.name+f.peer_group+(peers[f.peer_group]||'')).toLowerCase().includes(q))).sort((a,b)=>{const value=f=>sortKey==='fund_id'?f.fund_id:sortKey==='fee'?f.annual_recurring_fee:f.metrics[sortKey];let x=value(a),y=value(b);if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*(sortAsc?1:-1)});
  $('fund-count').textContent='当前显示 '+rows.length+' / '+P.funds.length+' 只已取得详细数据的基金。';$('fund-body').replaceChildren();
- rows.forEach(f=>{const tr=el('tr'),check=el('input');check.type='checkbox';check.checked=selected.has(f.fund_id);check.setAttribute('aria-label','比较 '+f.name);check.addEventListener('change',()=>{if(check.checked&&selected.size>=3){check.checked=false;$('compare-message').textContent='最多同时比较3只基金；请先取消一只。';return}check.checked?selected.add(f.fund_id):selected.delete(f.fund_id);compare()});const td=el('td');td.append(check);const name=el('td',f.name);name.append(el('span',f.fund_id+' / '+(labels[f.asset_class]||f.asset_class),'small'));tr.append(td,name,el('td',pct(f.metrics.cumulative_return),'numeric'),el('td',pct(f.metrics.max_drawdown),'numeric'),el('td',pct(f.annual_recurring_fee),'numeric'),el('td',f.subscription.subscription_status==='open'?'采集时开放':f.subscription.subscription_status==='limited'?'有限额':f.subscription.subscription_status==='suspended'?'暂停申购':'待确认'));$('fund-body').append(tr)});
+ rows.forEach(f=>{const tr=el('tr'),check=el('input');check.type='checkbox';check.checked=selected.has(f.fund_id);check.setAttribute('aria-label','比较 '+f.name);check.addEventListener('change',()=>{if(check.checked&&selected.size>=3){check.checked=false;$('compare-message').textContent='最多同时比较3只基金；请先取消一只。';return}check.checked?selected.add(f.fund_id):selected.delete(f.fund_id);compare()});const td=el('td');td.append(check);const name=el('td',f.name);name.append(el('span',f.fund_id+' / '+(labels[f.asset_class]||f.asset_class),'small'));tr.append(td,name,el('td',pct(f.metrics.cumulative_return),'numeric'),el('td',pct(f.metrics.annualized_return),'numeric'),el('td',pct(f.metrics.max_drawdown),'numeric'),el('td',pct(f.annual_recurring_fee),'numeric'),el('td',f.subscription.subscription_status==='open'?'采集时开放':f.subscription.subscription_status==='limited'?'有限额':f.subscription.subscription_status==='suspended'?'暂停申购':'待确认'));$('fund-body').append(tr)});
 }
-function compare(){$('compare-message').textContent='';$('comparison').replaceChildren();if(!selected.size)return;const table=el('table'),thead=el('thead'),head=el('tr');head.append(el('th','比较项目'));const funds=[...selected].map(code=>P.funds.find(f=>f.fund_id===code));funds.forEach(f=>head.append(el('th',f.name)));thead.append(head);table.append(thead);const body=el('tbody');[['同类分组',f=>peers[f.peer_group]||f.peer_group],['区间收益',f=>pct(f.metrics.cumulative_return)],['年化波动',f=>pct(f.metrics.annualized_volatility)],['历史最大回撤',f=>pct(f.metrics.max_drawdown)],['已披露经常性年费率',f=>pct(f.annual_recurring_fee)],['具体证券穿透覆盖',f=>pct(f.lookthrough.resolved_nav_weight)]].forEach(([label,fn])=>{const row=el('tr');row.append(el('td',label));funds.forEach(f=>row.append(el('td',fn(f))));body.append(row)});table.append(body);const wrap=el('div',undefined,'table-wrap');wrap.append(table);$('comparison').append(wrap,el('p','分组、指数、久期或份额不同时，不能直接按收益高低判断优劣。同一底层资产的多只基金不代表新增分散。','small'))}
+function compare(){$('compare-message').textContent='';$('comparison').replaceChildren();if(!selected.size)return;const table=el('table'),thead=el('thead'),head=el('tr');head.append(el('th','比较项目'));const funds=[...selected].map(code=>P.funds.find(f=>f.fund_id===code));funds.forEach(f=>head.append(el('th',f.name)));thead.append(head);table.append(thead);const body=el('tbody');[['同类分组',f=>peers[f.peer_group]||f.peer_group],['区间收益率',f=>pct(f.metrics.cumulative_return)],['年化收益率',f=>pct(f.metrics.annualized_return)],['年化波动',f=>pct(f.metrics.annualized_volatility)],['历史最大回撤',f=>pct(f.metrics.max_drawdown)],['已披露经常性年费率',f=>pct(f.annual_recurring_fee)],['具体证券穿透覆盖',f=>pct(f.lookthrough.resolved_nav_weight)]].forEach(([label,fn])=>{const row=el('tr');row.append(el('td',label));funds.forEach(f=>row.append(el('td',fn(f))));body.append(row)});table.append(body);const wrap=el('div',undefined,'table-wrap');wrap.append(table);$('comparison').append(wrap,el('p','分组、指数、久期或份额不同时，不能直接按收益高低判断优劣。同一底层资产的多只基金不代表新增分散。','small'))}
 const directory = new Map(P.catalogue.map(f=>[f.fund_id,f]));
 const files = new Map(P.funds.map(f=>[f.fund_id,f]));
 for(const f of P.funds)if(!directory.has(f.fund_id))directory.set(f.fund_id,f);
@@ -88,13 +94,28 @@ function disclosure(title,child){const node=el('details');node.append(el('summar
 function showFile(entry){
  const panel=$('fund-file'),code=entry.fund_id,f=files.get(code);
  panel.replaceChildren(el('h3',entry.name+'　'+code),sourceMenu(code));
+ for(const group of P.discovery||[]){
+  const product=group.products.find(p=>p.classes.some(s=>s.code===code));
+  if(!product)continue;
+  const a=el('a',group.signal.name+' · 查看同方向产品与筛查依据');
+  a.href='#sector-'+group.signal.sector_id;
+  const line=el('p');
+  line.append(a);panel.append(line);
+  if(!f){
+   panel.append(fieldList([['产品全称',product.title],['产品类型',product.vehicle],['跟踪标的',product.mandate],['行业匹配',product.relation],['同基金份额',product.classes.map(s=>s.code).join(' / ')]]));
+   const exposure=product.exposure;
+   if(exposure?.weight!=null)panel.append(el('p',exposure.period+' 前十大持仓中可识别保险股合计占净值 '+pct(exposure.weight)+'。'));
+  }
+ }
+ const listed=(D.listedEtfs||[]).find(r=>r.code===code);
+ if(listed){panel.append(fieldList([['跟踪标的',listed.mandate],['区间收益率 / 年化收益率',pct(listed.metrics.cumulative_return)+' / '+pct(listed.metrics.annualized_return)],['年化波动 / 最大回撤',pct(listed.metrics.annualized_volatility)+' / '+pct(listed.metrics.max_drawdown)],['管理团队',listed.manager?.team],['本轮研究',listed.reasons.join('。')||'通过产品筛查']]));const link=el('a','查看行业相对强弱、估值、经理与风险判断');link.href='#etf-'+code;link.onclick=()=>{const item=$('etf-'+code);if(item)item.open=true};panel.append(link);return}
  if(!f){panel.append(el('p','公开目录收录 · '+(entry.source_type||'类型待核对')+'。以上链接联网打开该份额的公开资料。完整历史、费用和可买条件尚未纳入本次统一测算。','note'));return}
  const detail=f.file||{},profile=detail.profile||{};
  panel.append(el('p','本次研究池 · '+(peers[f.peer_group]||f.peer_group)+' · 净值截至 '+f.metrics.end_date,'small'));
  const summary=fieldList([['管理人',profile['基金管理人']],['基金经理',profile['基金经理人']],['成立日期 / 规模',profile['成立日期/规模']],
   ['净资产规模与披露日',profile['净资产规模']],['跟踪标的',profile['跟踪标的']],['合同业绩比较基准',profile['业绩比较基准']],
   ['管理 / 托管 / 销售服务费率',['管理费率','托管费率','销售服务费率'].map(k=>profile[k]??'未取得').join(' / ')],
-  ['披露申赎状态',f.subscription.source_text],['区间总回报',pct(f.metrics.cumulative_return)],['年化波动 / 最大回撤',pct(f.metrics.annualized_volatility)+' / '+pct(f.metrics.max_drawdown)]]);
+  ['披露申赎状态',f.subscription.source_text],['区间收益率 / 年化收益率',pct(f.metrics.cumulative_return)+' / '+pct(f.metrics.annualized_return)],['年化波动 / 最大回撤',pct(f.metrics.annualized_volatility)+' / '+pct(f.metrics.max_drawdown)]]);
  panel.append(summary);
  const win=detail.technical?.windows||{};
  if(Object.keys(win).length)panel.append(dataTable(['总回报窗口','起点','终点','区间涨跌'],Object.entries(win).map(([k,v])=>[k+'个共同观测期',v.start_date,f.metrics.end_date,pct(v.return)])));
@@ -107,6 +128,12 @@ function showFile(entry){
   });
   panel.append(download,el('p','CSV 提供共同观测日与含分红再投资的总回报指数。货币基金按万份收益复利，可用同一序列重算区间收益、波动、回撤和均线。','small'));
  }
+ if(detail.manager_assessment){const record=detail.manager_assessment,m=record.overlap_metrics;
+  panel.append(el('h4','经理任职期如何表现'),fieldList([['当前团队',record.team],['当前团队起始日',record.since],
+   ['平台披露任期回报',record.reported_return],['与本研究共同窗口的交集',m?m.start_date+' 至 '+m.end_date:'记录不足'],
+   ['交集区间收益 / 最大回撤',m?pct(m.cumulative_return)+' / '+pct(m.max_drawdown):'记录不足'],
+   ['相对其他同组基金同期回报中位数',record.vs_other_peer_median==null?'同组样本不足':(100*record.vs_other_peer_median).toFixed(2)+' 个百分点（'+record.other_peers+'只）']]));
+  panel.append(el('p','任期回报受市场和投资范围影响，共管回报归于团队。指数经理重点看偏离和执行，主动经理需再看风格与同类。','small'))}
  if(detail.manager_history)panel.append(disclosure('历任基金经理',dataTable(detail.manager_history.columns,detail.manager_history.rows)));
  if(detail.fee_tables?.length){const fee=el('div');for(const t of detail.fee_tables)fee.append(dataTable(t.columns.map(k=>/^\d+$/.test(k)?'':k),t.rows));panel.append(disclosure('费用、确认时间与渠道费率原表',fee))}
  panel.append(el('p','已穿透至具体证券或合约的比例 '+pct(f.lookthrough.resolved_nav_weight)+'。','small'));
@@ -129,6 +156,11 @@ function catalogue(){
  }
 }
 function openFromHash(){
+ if(/^#(sector-|etf-)/.test(location.hash)){
+  const target=$(location.hash.slice(1));
+  if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
+  return;
+ }
  const code=/^#fund-([0-9]{6})$/.exec(location.hash)?.[1];
  if(!code||!directory.has(code))return;
  $('catalogue-search').value=code;catalogue();$('lookup').scrollIntoView();

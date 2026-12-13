@@ -1,0 +1,40 @@
+{
+  "observations": 954,
+  "calendar_days": 1435,
+  "start": "2023-01-03",
+  "end": "2026-12-08",
+  "verified_etfs": [
+    "159864",
+    "159996",
+    "512480",
+    "512690",
+    "512700",
+    "512800",
+    "512880",
+    "515290"
+  ],
+  "verified_source_files": 142,
+  "period_results": {
+    "strategy": {
+      "cumulative_return": 0.28858477046145037,
+      "annualized_return": 0.06661536301490156,
+      "max_drawdown": 0.11531515430942696
+    },
+    "temporary": {
+      "cumulative_return": 0.17464120749700007,
+      "annualized_return": 0.04179141282865073,
+      "max_drawdown": 0.12228159653202808
+    },
+    "sector": {
+      "cumulative_return": 0.30176240830896406,
+      "annualized_return": 0.06937927505693908,
+      "max_drawdown": 0.10699676325430107
+    },
+    "sector_with_restricted_cash": {
+      "cumulative_return": 0.18781884534451376,
+      "annualized_return": 0.044751780479299175,
+      "max_drawdown": 0.1130840281742651
+    }
+  },
+  "evidence_sha256": "20106cc9623de8f5405a7a22fbf78352982c2302e9c2f925a97521ef6e0a04ef"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "nav-512690",
+  "url": "https://fund.eastmoney.com/pingzhongdata/512690.js",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-12T05:38:50.958473+00:00",
+  "tls_verified": true,
+  "final_url": "https://fund.eastmoney.com/pingzhongdata/512690.js",
+  "content_type": "application/javascript",
+  "sha256": "680c064af72a40605f6b8f9d345613413846d5a258933faba427af2d00e4db60",
+  "bytes": 296021,
+  "elapsed_seconds": 0.156
+}

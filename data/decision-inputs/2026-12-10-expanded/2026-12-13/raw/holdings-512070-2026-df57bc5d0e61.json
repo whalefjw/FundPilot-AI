@@ -1,0 +1,20 @@
+{
+  "key": "holdings-512070-2026-df57bc5d0e61",
+  "url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx",
+  "parameters": {
+    "type": "jjcc",
+    "code": "512070",
+    "rt": "0.5317957984890630",
+    "topline": "100",
+    "year": "2026",
+    "month": ""
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T03:41:28.176215+00:00",
+  "tls_verified": true,
+  "final_url": "https://fundf10.eastmoney.com/FundArchivesDatas.aspx?type=jjcc&code=512070&rt=0.5317957984890630&topline=100&year=2026&month=",
+  "content_type": "text/html; charset=utf-8",
+  "sha256": "a16765e5d03aef274e6fed47c98edac0a2d3d9733674ef7ec91b4e848bc38931",
+  "bytes": 42053,
+  "elapsed_seconds": 0.172
+}

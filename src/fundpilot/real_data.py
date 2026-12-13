@@ -96,7 +96,17 @@ def fund_index(client, code, start, end):
     import pandas as pd
     dividend_html = client.text(f"dividends-{code}", f"https://fundf10.eastmoney.com/fhsp_{code}.html")
     dividends = {}
+    splits = {}
     for table in pd.read_html(StringIO(dividend_html)):
+        if {"拆分折算日", "拆分折算比例"}.issubset(table.columns):
+            for _, item in table.iterrows():
+                split_day = str(item["拆分折算日"])
+                if not start <= split_day <= end or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", split_day):
+                    continue
+                ratio = re.fullmatch(r"1\s*[:：]\s*(\d+(?:\.\d+)?)", str(item["拆分折算比例"]).strip())
+                if not ratio or float(ratio[1]) <= 0 or split_day in splits:
+                    raise ValidationError(f"{code}: unresolved split ratio")
+                splits[split_day] = float(ratio[1])
         if "除息日" not in table.columns:
             continue
         for _, item in table.iterrows():
@@ -124,7 +134,12 @@ def fund_index(client, code, start, end):
         if date > end:
             continue
         dividend = dividends.get(date, 0.0)
-        if note:
+        split = splits.get(date, 1.0)
+        if date in splits:
+            if "拆分" not in note or dividend:
+                raise ValidationError(f"{code}: split needs matching NAV annotation and unambiguous dividend basis")
+            actions.append({"date":date, "new_units_per_old_unit":split, "original_text":note})
+        elif note:
             match = re.search(r"每份派现金([\d.]+)元", note)
             if not match and date not in dividends:
                 raise ValidationError(f"{code}: unhandled corporate action: {note}")
@@ -135,12 +150,14 @@ def fund_index(client, code, start, end):
         if dividend:
             actions.append({"date": date, "cash_per_unit": dividend, "original_text": note})
         if previous_nav is not None:
-            index *= (nav + dividend) / previous_nav
+            index *= (nav * split + dividend) / previous_nav
         result.append((date, index))
         previous_nav = nav
     if len(result) < 253:
         raise ValidationError(f"{code}: inadequate real history")
-    return result, {"method": "NAV_plus_disclosed_cash_dividend_reinvested; unsupported_splits_block",
+    if set(splits) - {a["date"] for a in actions if "new_units_per_old_unit" in a}:
+        raise ValidationError(f"{code}: disclosed split date absent from NAV series")
+    return result, {"method": "NAV_plus_disclosed_cash_dividend_reinvested_and_verified_share_splits",
                     "corporate_actions": actions, "source_rows": len(rows)}
 
 

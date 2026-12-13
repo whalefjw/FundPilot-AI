@@ -1,0 +1,13 @@
+{
+  "key": "quotes-512820-1effa764cc54",
+  "url": "https://finance.sina.com.cn/realstock/company/sh512820/hisdata_klc2/klc_kl.js",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T03:43:21.221359+00:00",
+  "tls_verified": true,
+  "final_url": "https://finance.sina.com.cn/realstock/company/sh512820/hisdata_klc2/klc_kl.js",
+  "content_type": "application/x-javascript",
+  "sha256": "ab9691402d65bb2bf970bb6d7f1db4c63fbcae2660dce218a508817c8c3990ef",
+  "bytes": 21267,
+  "elapsed_seconds": 0.313
+}

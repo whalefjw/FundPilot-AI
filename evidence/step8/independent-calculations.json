@@ -1,0 +1,100 @@
+{
+  "discovery_check": {
+    "watchlist": [
+      "THS_881132",
+      "THS_881155",
+      "THS_881156",
+      "THS_881173",
+      "THS_881273"
+    ],
+    "verified_codes": 139,
+    "identified_insurer_weights": {
+      "001552": 0.23130000000000003,
+      "012605": 0.2851,
+      "160625": 0.23120000000000002,
+      "167301": 0.7585,
+      "512070": 0.3674,
+      "515630": 0.24169999999999997
+    },
+    "rank_dates": [
+      "2026-11-10",
+      "2026-12-09"
+    ],
+    "watchlist_ranks": [
+      {
+        "sector_id": "THS_881155",
+        "name": "\u94f6\u884c",
+        "prior_rank": 3,
+        "rank": 1
+      },
+      {
+        "sector_id": "THS_881273",
+        "name": "\u767d\u9152",
+        "prior_rank": 4,
+        "rank": 2
+      },
+      {
+        "sector_id": "THS_881132",
+        "name": "\u9ed1\u8272\u5bb6\u7535",
+        "prior_rank": 10,
+        "rank": 3
+      },
+      {
+        "sector_id": "THS_881173",
+        "name": "\u5c0f\u5bb6\u7535",
+        "prior_rank": 6,
+        "rank": 4
+      },
+      {
+        "sector_id": "THS_881156",
+        "name": "\u4fdd\u9669",
+        "prior_rank": 23,
+        "rank": 5
+      }
+    ]
+  },
+  "observations": 954,
+  "calendar_days": 1435,
+  "start": "2023-01-03",
+  "end": "2026-12-08",
+  "verified_etfs": [
+    "159996",
+    "512070",
+    "512690",
+    "512700",
+    "512730",
+    "512800",
+    "512820",
+    "515020",
+    "515290",
+    "515630",
+    "516210",
+    "516310",
+    "560880",
+    "561120"
+  ],
+  "verified_source_files": 464,
+  "period_results": {
+    "strategy": {
+      "cumulative_return": 0.28858477046145037,
+      "annualized_return": 0.06661536301490156,
+      "max_drawdown": 0.11531515430942696
+    },
+    "temporary": {
+      "cumulative_return": 0.17464120749700007,
+      "annualized_return": 0.04179141282865073,
+      "max_drawdown": 0.12228159653202808
+    },
+    "sector": {
+      "cumulative_return": 0.3032174649990196,
+      "annualized_return": 0.06968318157368336,
+      "max_drawdown": 0.10661135584124093
+    },
+    "sector_with_restricted_cash": {
+      "cumulative_return": 0.18927390203456929,
+      "annualized_return": 0.04507715649706623,
+      "max_drawdown": 0.11266015905548799
+    }
+  },
+  "evidence_sha256": "c5824a49d75f17734b2a942b69559f6fe83ac410188d653b96834cae176e388f"
+}

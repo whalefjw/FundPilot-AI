@@ -1,0 +1,30 @@
+{
+  "report": "report.html",
+  "decisionNotes": 6,
+  "linkedPathRows": 11,
+  "downloadedNAVRows": 954,
+  "quietInitialDirectory": true,
+  "deepLink": true,
+  "directoryOnlyCode": true,
+  "unknownCode": true,
+  "desktopViewport": [
+    1440,
+    1000
+  ],
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "mobileOverflow": false,
+  "consoleErrors": [],
+  "externalRequests": [],
+  "allocationToggle": true,
+  "drawdownToggle": true,
+  "fundSearch": true,
+  "twoFundComparison": true,
+  "industryMetricToggle": true,
+  "sectorDiscovery": true,
+  "sectorETFProfiles": true,
+  "sideBySideReturns": true,
+  "reportSHA256": "e0b84806753d8caf5f18c29d72cfd5e0f7ed0dec2b6ac4880cd7e10c32a1d03e"
+}

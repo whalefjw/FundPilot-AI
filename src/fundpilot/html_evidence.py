@@ -38,6 +38,19 @@ def table(headers, rows):
     return '<div class="table-wrap"><table><thead><tr>' + headings + "</tr></thead><tbody>" + body + "</tbody></table></div>"
 
 
+def managers_note(record):
+    if not record:
+        return "缺少可核对的现任团队记录，暂缓判断。"
+    first = f'{escape(record["team"])}自{escape(record["since"])}起共同或单独管理。平台披露该任期回报{escape(record.get("reported_return") or "未知")}。'
+    m = record.get("overlap_metrics")
+    if m:
+        first += (f'在可复算的任期交集 {m["start_date"]} 至 {m["end_date"]}，共{m["observations"]}个观测，'
+                  f'累计{percentage(m["cumulative_return"])}、最大回撤{percentage(m["max_drawdown"])}。')
+        if record["other_peers"]:
+            first += f'同期对其他{record["other_peers"]}只同组产品的收益中位数，差值为{record["vs_other_peer_median"]*100:+.2f}个百分点。'
+    return first
+
+
 def fund_anchor(fund):
     code = escape(fund["fund_id"])
     return f'<a href="#fund-{code}">{escape(fund["name"])} <small>{code}</small></a>'
@@ -142,8 +155,8 @@ def fund_decisions(evidence, assessments=None):
             why = "两者年费率相同，样本波动是本次取舍的依据" if abs(fee_delta) < 1e-12 else f"年费率相差{pp(fee_delta)}，费用顺序决定本次取舍"
             parts.append(f'<p><strong>与备选{fund_anchor(other)}相比，</strong>{why}。入选份额的年化波动较它相差{pp(vol_delta)}，全区间回报相差{pp(fund["metrics"]["cumulative_return"]-other["metrics"]["cumulative_return"])}。若渠道费用或下一窗口的波动顺序变化，需要重排。</p>')
         comparison = [funds[i] for i in ranked if i in peers] + [funds[i] for i in peers if i not in ranked]
-        parts.append(table(["同组基金 / 份额", "年费率合计", "区间收益", "年化波动", "最大回撤", "最近63期", "资料"], [
-            [fund_anchor(f), percentage(f["annual_recurring_fee"]), percentage(f["metrics"]["cumulative_return"]),
+        parts.append(table(["同组基金 / 份额", "年费率合计", "区间收益率", "年化收益率", "年化波动", "最大回撤", "最近63期", "资料"], [
+            [fund_anchor(f), percentage(f["annual_recurring_fee"]), percentage(f["metrics"]["cumulative_return"]), percentage(f["metrics"].get("annualized_return")),
              percentage(f["metrics"]["annualized_volatility"]), percentage(f["metrics"]["max_drawdown"]),
              percentage(f["file"]["technical"]["windows"].get("63", {}).get("return")), source_link(f["source_url"], "档案")]
             for f in comparison]))
@@ -160,6 +173,11 @@ def fund_decisions(evidence, assessments=None):
         if different:
             parts.append(f'<p>同一预算也考察了{fund_anchor(different)}。它的跟踪标的是{escape(different["file"]["profile"].get("跟踪标的","未披露"))}，年化波动{different["metrics"]["annualized_volatility"]:.2%}。换入会改变期限或市场暴露。</p>')
         parts.append(quarterly_comparison(code, fund["peer_group"], facts))
+        manager = facts.get("investor.manager_records",{}).get(code)
+        if manager:
+            parts.append('<p><strong>谁在管理这只基金。</strong>'+managers_note(manager)
+                         +' 任职起点各异，需同时看观察期、回撤及投资风格。 '+source_link(
+                         f"https://fundf10.eastmoney.com/jjjl_{code}.html","核对历任经理")+'</p>')
         tracking = fund["file"]["tracking_quarter"]
         if tracking:
             parts.append(f'<p><strong>跟踪表现。</strong>截至{escape(tracking["end_date"])}的季度，管理人披露份额收益{tracking["return"]:.2%}，同期合同基准{tracking["benchmark"]:.2%}，相差{pp(tracking["excess"])}。单季差值衡量该季偏离；要估计跟踪误差，还需要连续的合同基准收益序列。</p>')
@@ -214,7 +232,7 @@ def rotation_note(evidence):
                     key=lambda f: f["metrics"]["cumulative_return"])[:3]
     if losses:
         note += '<h3>近期行业走强时，也要看基金长期经历了什么</h3><p>下表选取详细研究池中未入选、全区间累计亏损最大的三只。行业排名观察最近几个窗口，基金回报涵盖整个共同样本。两者可能指向不同方向。</p>'
-        note += table(["基金", "全样本起止", "区间累计回报", "历史最大回撤"], [
+        note += table(["基金", "全样本起止", "区间累计回报", "年化收益率", "历史最大回撤"], [
             [fund_anchor(f), f['metrics']['start_date'] + ' 至 ' + f['metrics']['end_date'],
-             percentage(f['metrics']['cumulative_return']), percentage(f['metrics']['max_drawdown'])] for f in losses])
-    return note + '<p class="small">行业价格未计股息。缺少同口径行业估值、拥挤度和经验证的战术额度，本次行业信号只影响观察名单。 ' + source_link("https://q.10jqka.com.cn/thshy/", "同花顺行业行情") + ' · ' + source_link("https://finance.sina.com.cn/realstock/company/sh000300/nc.shtml", "沪深300行情") + '</p>'
+             percentage(f['metrics']['cumulative_return']), percentage(f['metrics'].get('annualized_return')), percentage(f['metrics']['max_drawdown'])] for f in losses])
+    return note + '<p class="small">行业价格未计股息。行业排名用于筛选观察方向；具体场内产品和风险预算按本报告可取得的独立证据判断。 ' + source_link("https://q.10jqka.com.cn/thshy/", "同花顺行业行情") + ' · ' + source_link("https://finance.sina.com.cn/realstock/company/sh000300/nc.shtml", "沪深300行情") + '</p>'

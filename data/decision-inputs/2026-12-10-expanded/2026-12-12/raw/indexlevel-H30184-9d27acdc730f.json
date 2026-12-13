@@ -1,0 +1,17 @@
+{
+  "key": "indexlevel-H30184-9d27acdc730f",
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+  "parameters": {
+    "indexCode": "H30184",
+    "startDate": "20230103",
+    "endDate": "20261209"
+  },
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-12T05:41:05.554338+00:00",
+  "tls_verified": true,
+  "final_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H30184&startDate=20230103&endDate=20261209",
+  "content_type": "application/json;charset=UTF-8",
+  "sha256": "3e0d7adcf9b5b647fd9a268f900966a398df0e9e1481cb6395ca413931d8e870",
+  "bytes": 407295,
+  "elapsed_seconds": 0.219
+}

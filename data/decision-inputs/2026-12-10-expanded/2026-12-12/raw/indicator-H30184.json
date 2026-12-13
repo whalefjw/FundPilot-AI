@@ -1,0 +1,13 @@
+{
+  "key": "indicator-H30184",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/H30184indicator.xls",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-12T05:41:05.490568+00:00",
+  "tls_verified": true,
+  "final_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/H30184indicator.xls",
+  "content_type": "application/vnd.ms-excel",
+  "sha256": "4d96d659a594ef3d7c7cd87d1e45a91c946a9aaa5f00c1906e6aa4aab4d27925",
+  "bytes": 8192,
+  "elapsed_seconds": 0.032
+}

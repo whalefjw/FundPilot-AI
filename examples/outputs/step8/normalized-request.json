@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "request_id": "sector-example-20261212",
+  "is_fictional": true,
+  "currency": "CNY",
+  "capital": 100000,
+  "investment_horizon_years": 5,
+  "risk_preference": "moderate",
+  "liquidity_reserve_ratio": 0.05,
+  "historical_drawdown_review_threshold": 0.15,
+  "drawdown_threshold_is_future_guarantee": false,
+  "human_acceptance_required": true,
+  "illustrative_asset_class_targets": {
+    "domestic_equity": 0.3,
+    "bond": 0.4,
+    "overseas_equity": 0.15,
+    "gold": 0.1,
+    "cash": 0.05
+  },
+  "constraints": {
+    "public_mutual_funds_only": true,
+    "allow_leverage": false,
+    "allow_short_selling": false,
+    "max_single_fund_weight": 0.3
+  },
+  "policy": "disclosed strategic template; no tactical sector tilt or return guarantee",
+  "original_request_text": "课程演示，资金10万元，期限5年，中等风险，期初预留5%，历史回撤超过15%要复核，单只上限30%。有场内ETF权限，最多从境内股票预算转5%总资金研究行业ETF；按该ETF的历史最大回撤作压力情景时，单行业亏损预算为总资金的1%。这些是演示参数。",
+  "sector_budget_ratio": 0.05,
+  "sector_loss_budget_ratio": 0.01,
+  "exchange_etf_access": true
+}

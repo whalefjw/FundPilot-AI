@@ -1,6 +1,6 @@
 # Codex 本地插件使用教程
 
-本项目使用 `fundpilot@fundpilot-local`，当前版本0.6.1。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。
+本项目使用 `fundpilot@fundpilot-local`，当前版本0.8.0。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。
 
 ## 第一步：安装或刷新
 
@@ -13,7 +13,7 @@ codex plugin add fundpilot@fundpilot-local --json
 codex plugin list --marketplace fundpilot-local --json
 ```
 
-marketplace已添加时只需刷新plugin。后续会话可在插件或技能选择器中选择FundPilot。本机已安装0.6.1。
+marketplace已添加时只需刷新plugin。后续会话可在插件或技能选择器中选择FundPilot。
 
 ## 第二步：在入口后输入本次需求
 
@@ -23,7 +23,7 @@ CLI 输入 `/skills` 选择 FundPilot 的 **start**，或通过 `$` 菜单提及
 
 正式使用时写真实客户参数，不必沿用示例。回撤阈值用于历史风险复核，不能理解为保证未来最多亏损15%。只写“帮我选基金”时，入口会追问金额、期限、风险偏好、流动性和回撤复核阈值。
 
-用户没有声明的个人财务信息不会使用教程默认值。未支持的约束需先明确，不能偷偷丢弃。当前只研究场外公募基金池，不要求客户开通场内 ETF 账户。客户渠道费率和当前可买状态须另行核对。
+需要行业配置时，可在需求后加上“我能买场内ETF。行业仓位最多占本金5%，按行业基金自身历史最大回撤估算，这部分对本金造成的损失希望控制在1%以内。”也可以写“我只买场外基金”或“行业只观察”。系统按输入保留应急与核心资产预算，再计算可从境内股票转出的金额。缺少场内权限或正的行业额度时，行业新增金额为零。客户渠道费率和当前可买状态须另行核对。[行业研究导读](step7-guide.md)
 
 官方入口说明见 [Codex Skills](https://learn.chatgpt.com/docs/build-skills)。本地没有注册 `/fundpilot` 原生 slash command；入口 Skill 实现的是选择命令后输入需求的体验。
 
@@ -82,7 +82,7 @@ python scripts/run_workflow.py accept --run-dir runs/my-research --confirm-human
 | start | 本次自然语言需求、缺项追问、启动 Controller |
 | research | 组织研究并引用冻结 facts |
 | data | 核对真实来源、口径、日期和缺口 |
-| rotation | 分析行业价格强弱、趋势和观察名单 |
+| rotation | 先筛选行业，再核对候选代码、份额、跟踪标的及对应持仓 |
 | selection | 同类基金费用、风险、经理和持仓比较 |
 | allocation | 解释战略候选、预算、相关性与执行条件 |
 | review | 独立审阅，列出必修问题与一般改进 |

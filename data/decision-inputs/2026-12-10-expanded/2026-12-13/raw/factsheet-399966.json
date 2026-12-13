@@ -1,0 +1,13 @@
+{
+  "key": "factsheet-399966",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/399966factsheet.pdf",
+  "parameters": {},
+  "status_code": 200,
+  "fetched_at_utc": "2026-12-13T03:43:30.580768+00:00",
+  "tls_verified": true,
+  "final_url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/399966factsheet.pdf",
+  "content_type": "application/pdf",
+  "sha256": "5c7cca2009153c21f80bfd9ffe52b8c594d20ce6cc05efbb65dca562a4085382",
+  "bytes": 424028,
+  "elapsed_seconds": 0.125
+}

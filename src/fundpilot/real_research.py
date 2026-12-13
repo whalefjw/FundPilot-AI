@@ -14,12 +14,13 @@ from .decision_analysis import equity_to_bonds, quarter_peers, sector_connection
 from .diagnostics import correlation_matrix, holding_overlap, trading_disclosure
 from .lookthrough import portfolio_exposure, expand_fund
 from .metrics import summarize
+from .investor_decision import investor_evidence
 from .portfolio import validate_request, validate_weights
 from .real_data import verify_snapshot
 from .research import canonical_hash
 from .rotation import sector_rotation
 from .sources import dump_json
-from .validation import ValidationError, load_json
+from .validation import ValidationError, load_json, number
 
 POLICIES = {
     "conservative": {"domestic_equity": .10, "bond": .65, "overseas_equity": .05, "gold": .05, "cash": .15},
@@ -69,6 +70,13 @@ def normalize_request(intake):
                                "max_single_fund_weight": intake.get("max_single_fund_weight", .30)},
                "policy": "disclosed strategic template; no tactical sector tilt or return guarantee",
                "original_request_text": intake["original_request_text"]}
+    for key in ("sector_budget_ratio","sector_loss_budget_ratio"):
+        if key in intake and intake[key] is not None:
+            request[key] = number(intake[key],key,0,1)
+    if intake.get("exchange_etf_access") is not None:
+        if not isinstance(intake["exchange_etf_access"], bool):
+            raise ValidationError("exchange_etf_access must be a boolean")
+        request["exchange_etf_access"] = intake["exchange_etf_access"]
     if "focus_fund_codes" in intake:
         if not isinstance(intake["focus_fund_codes"], list) or any(not isinstance(code,str) or not re.fullmatch(r"\d{6}",code) for code in intake["focus_fund_codes"]):
             raise ValidationError("Focus funds must be a list of six-digit code strings")
@@ -193,6 +201,14 @@ def prepare_real(snapshot, run_dir, intake):
     facts["scope.unavailable_fund_disclosures"] = {code: profile["unavailable_fields"] for code,profile in profiles.items() if profile.get("unavailable_fields")}
     from .presentation import build_presentation
     presentation = build_presentation(dataset, profiles, candidate["weights"], trading, nodes, catalogue, calculations, rotation)
+    decision = investor_evidence(dataset,presentation,request,candidate["weights"],snapshot,research_day.isoformat())
+    facts["investor.risk"] = decision["base_risk"]
+    facts["investor.manager_records"] = {c:decision["managers"][c] for c in sorted(shortlist)}
+    facts["investor.sector_etfs"] = decision["etfs"]
+    facts["investor.industry_scenario"] = decision.get("scenario")
+    facts["investor.discovery"] = decision.pop("discovery")
+    facts["investor.market_entry"] = {k:v for k,v in decision.items() if k not in
+                                      {"base_risk","managers","etfs","scenario"}}
     fund_rows = {row["fund_id"]: row for row in presentation["funds"]}
     for code, weight in candidate["weights"].items():
         fund = fund_rows[code]
@@ -265,7 +281,7 @@ def prepare_real(snapshot, run_dir, intake):
     facts["scope.sampling"] = {"alignment": dataset.manifest["alignment"],
                                 "native_observation_counts": dataset.manifest["original_observation_counts"],
                                 "warning": "QDII observation dates do not imply synchronous economic exposures"}
-    evidence = {"schema_version": "1.0", "data_kind": "real", "as_of_date": seal["collected_at_utc"][:10],
+    evidence = {"schema_version": "1.0", "data_kind": "real", "as_of_date": max(seal["collected_at_utc"][:10], decision.get("retrieved","")),
                 "request": request, "calculations": calculations, "rotation": rotation, "facts": facts,
                 "snapshot_sha256": sha256(snapshot / "sealed.json"),
                 "presentation": presentation,
