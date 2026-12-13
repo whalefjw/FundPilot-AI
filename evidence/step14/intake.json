@@ -1,0 +1,82 @@
+{
+  "verification_only": true,
+  "passed": true,
+  "ui_trigger_tested": false,
+  "skill_sha256": "a968b8f386446d2aff25d2971aa107b3219710d7967488539ef14bde68f37893",
+  "guide_sha256": "59a99eeba6adecd31df9199ea8bbaffd260024717f316ac392e20fcc2cb1222b",
+  "cases": {
+    "complete": "课程测试。总资产46万，负债6万，手上现金18万，另持有000051市值2万和006409市值一万元。应急留4万，这次预留还本2万，其他支出3万。剩余现金最多再投7万，投4年，进取型，亏1.2万时复核。",
+    "partial": "我总资产30万元，中等风险，想配置5年，其他情况还没说。",
+    "course": "课程验证示例。总资产35万元，负债8万元，现金13.5万元，预留应急金3万元、到期债务本金1.5万元和其他计划开支1万元。现有基金市值110020为8000元，000051为5000元，006409为4000元，050025为3000元。剩余现金都可用于本次配置，保留已有持仓。期限5年，中等风险，亏损1.5万元时复核，单只不超过30%。能买场内ETF，行业配置上限5%，单行业压力亏损预算1%，均以配置本金为基数。"
+  },
+  "actual": {
+    "complete": {
+      "total_assets": 460000,
+      "liabilities": 60000,
+      "cash": 180000,
+      "emergency": 40000,
+      "debt_due": 20000,
+      "planned_spending": 30000,
+      "cash_limit": 70000,
+      "loss_budget": 12000,
+      "investment_horizon_years": 4,
+      "risk_preference": "growth",
+      "holdings": [
+        {
+          "code": "000051",
+          "value": 20000
+        },
+        {
+          "code": "006409",
+          "value": 10000
+        }
+      ]
+    },
+    "partial": {
+      "total_assets": 300000,
+      "liabilities": null,
+      "cash": null,
+      "emergency": null,
+      "debt_due": null,
+      "planned_spending": null,
+      "cash_limit": null,
+      "loss_budget": null,
+      "investment_horizon_years": 5,
+      "risk_preference": "moderate",
+      "holdings": null
+    },
+    "course": {
+      "total_assets": 350000,
+      "liabilities": 80000,
+      "cash": 135000,
+      "emergency": 30000,
+      "debt_due": 15000,
+      "planned_spending": 10000,
+      "cash_limit": null,
+      "loss_budget": 15000,
+      "investment_horizon_years": 5,
+      "risk_preference": "moderate",
+      "holdings": [
+        {
+          "code": "110020",
+          "value": 8000
+        },
+        {
+          "code": "000051",
+          "value": 5000
+        },
+        {
+          "code": "006409",
+          "value": 4000
+        },
+        {
+          "code": "050025",
+          "value": 3000
+        }
+      ]
+    }
+  },
+  "result_sha256": "c10fbdc6b1a2f90b0d175f7048267f8d3e1e033e8b08a2aa9759b487d0e8cb93",
+  "capital": 100000.0,
+  "horizon_tier": "moderate"
+}

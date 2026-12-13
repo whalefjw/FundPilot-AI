@@ -1,6 +1,6 @@
 # Codex 本地插件使用教程
 
-本项目使用 `fundpilot@fundpilot-local`，当前版本0.13.0。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。选择 backtest 可运行[第十三步历史检验](step13-guide.md)。查看[第十二步分批建仓与退出](step12-guide.md)区分首笔、后续批次、卖出复核和现金去向。查看[第十一步个人配置命令](step11-guide.md)了解已有持仓和现金预算计算。查看[第十步履历与同类取舍](step10-guide.md)了解经理任期、滚动对照和独立复算。查看[第九步数据准备与买入条件](step9-guide.md)了解市场、行业和产品的三层检查。
+本项目使用 `fundpilot@fundpilot-local`，当前版本0.14.0。插件包含Skills、角色合同、提示词和Python runtime。模型调用使用本机Codex已登录配置，完整研究输出report.html。选择 **personal-report** 直接输入中文需求，生成[整合报告与计划编号](step14-guide.md)。选择 backtest 可运行[第十三步历史检验](step13-guide.md)。查看[第十二步分批建仓与退出](step12-guide.md)区分首笔、后续批次、卖出复核和现金去向。查看[第十一步个人配置命令](step11-guide.md)了解已有持仓和现金预算计算。查看[第十步履历与同类取舍](step10-guide.md)了解经理任期、滚动对照和独立复算。查看[第九步数据准备与买入条件](step9-guide.md)了解市场、行业和产品的三层检查。
 
 ## 第一步：安装或刷新
 
@@ -17,7 +17,7 @@ marketplace已添加时只需刷新plugin。后续会话可在插件或技能选
 
 ## 第二步：在入口后输入本次需求
 
-CLI 输入 `/skills` 选择 FundPilot 的 **start** 或 **allocation**，或通过 `$` 菜单提及 Skill；桌面使用插件/技能选择器。选择后写自然语言，不必编辑 JSON。例如：
+CLI 输入 `/skills` 选择 FundPilot 的 **personal-report**、**start** 或 **allocation**，或通过 `$` 菜单提及 Skill；桌面使用插件/技能选择器。选择后写自然语言，不必编辑 JSON。例如：
 
 > 课程示例。总资产46万元，负债6万元，现金18万元，另外有000051市值2万元和006409市值1万元。应急留4万元，预留还本2万元，其他支出3万元。这次最多再投7万元，期限4年，进取型，亏1.2万元时复核。请生成配置报告，列出首笔金额和加减仓、退出及到账后资金安排。
 

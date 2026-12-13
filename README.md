@@ -4,9 +4,15 @@
 
 本项目用于 AI Coding in Finance 期末作业。姓名、学号待学生填写。仓库：[whalefjw/FundPilot-AI](https://github.com/whalefjw/FundPilot-AI)。
 
+## 直接生成个人报告
+
+在 Codex 打开本项目，选择 FundPilot 的 **personal-report**，用中文说明总资产、现金、负债、应急及近期预留、持仓代码和市值、投资期限、风险偏好与亏损复核预算。插件会核对缺项，通过研究与独立审核后返回本地报告。已安装的 start 和 allocation 也支持同一套个人入口。
+
+[查看第十四步使用说明与示例输入](docs/step14-guide.md) · [下载单文件 HTML 示例](examples/outputs/step14/report.html) · [计划明细](examples/outputs/step14/plan.json)
+
 ## 当前可用功能
 
-版本 **0.13.0**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话，主要交付为可离线打开的 HTML 报告。
+版本 **0.14.0**，运行宿主为 **Codex 本地 plugin**。Controller 已实现持久状态、锁、调用与时间预算、代码检查、有限修复、暂停恢复和显式人工验收。研究与 Critic 使用两个新的只读 Codex 会话，主要交付为可离线打开的 HTML 报告。
 
 默认研究入口使用真实数据，接口失败时保留缺口。2026年12月13日取得30,786个公开基金及份额目录条目，50只核心基金有956个共同净值观测，覆盖2023年1月3日至2026年12月10日。90个同花顺行业、上证综指和沪深300收盘行情截至12月11日。目录包括多个份额与非开放产品，可交易性需另核。
 

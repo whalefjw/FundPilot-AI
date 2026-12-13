@@ -299,11 +299,22 @@ def run(folder, runner=None):
                         with report_path.open("w", encoding="utf-8", newline="\n") as stream:
                             stream.write(render(evidence, load_json(research_path), review))
                         from .html_report import render_html
+                        study, plan = None, None
+                        if "client.execution" in evidence.get("facts", {}):
+                            from .personal_plan import build_plan, reference_study
+                            study = reference_study(state["workspace"])
+                            plan = build_plan(evidence, study)
+                            dump_json(folder / "plan.json", plan)
+                            with report_path.open("a", encoding="utf-8", newline="\n") as stream:
+                                stream.write(f'\n\n计划编号 {plan["plan_id"]}　策略编号 {plan["strategy_id"]}\n')
                         html_path = folder / "report.html"
                         with html_path.open("w", encoding="utf-8", newline="\n") as stream:
-                            stream.write(render_html(evidence, load_json(research_path), review))
+                            stream.write(render_html(evidence, load_json(research_path), review, study=study))
                         state["artifacts"] = {"evidence": str(evidence_path), "research": str(research_path),
                                               "review": str(review_path), "report": str(report_path), "html": str(html_path)}
+                        if plan:
+                            state["artifacts"]["plan"] = str(folder / "plan.json")
+                            state["plan_id"], state["strategy_id"] = plan["plan_id"], plan["strategy_id"]
                         state["delivery_hashes"] = {key: sha256(path) for key, path in state["artifacts"].items()}
                         state["status"] = "AWAITING_HUMAN"
                         save(folder, state, "reviewed_candidate_frozen_for_human")
@@ -324,7 +335,7 @@ def run(folder, runner=None):
 
 def main(argv=None, project_root=None, plugin_root=None):
     parser = argparse.ArgumentParser(description="FundPilot real-data workflow")
-    parser.add_argument("action", choices=("profile", "start", "resume", "status", "pause", "cancel", "accept"))
+    parser.add_argument("action", choices=("report", "profile", "start", "resume", "status", "pause", "cancel", "accept"))
     parser.add_argument("--project-root", type=Path, default=project_root)
     parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--snapshot", type=Path)
@@ -348,9 +359,18 @@ def main(argv=None, project_root=None, plugin_root=None):
                 "holdings_cny": {k: v/100 for k,v in a["holdings"].items()},
                 "horizon_tier": a["horizon_tier"]}, ensure_ascii=True, indent=2))
             return 0
+        if args.action == "report":
+            if root is None or not args.request:
+                parser.error("report requires --project-root and --request")
+            if "account_cents" not in normalize_request(load_json(args.request)):
+                raise ValidationError("个人报告需要明确资产、现金、预留和持仓")
+            if not args.run_dir:
+                stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+                args.run_dir = root / "runs" / ("personal-" + stamp)
+            print("Run directory: " + str(args.run_dir.resolve()), flush=True)
         if not args.run_dir:
             parser.error("--run-dir is required")
-        if args.action == "start":
+        if args.action in {"start", "report"}:
             if root is None or args.request is None:
                 parser.error("start requires project-root and request; use the plugin start Skill for intake")
             snapshot = args.snapshot or latest_snapshot(root)
@@ -368,7 +388,7 @@ def main(argv=None, project_root=None, plugin_root=None):
             state = accept(args.run_dir, args.confirm_human_acceptance)
         else:
             state = load_json(args.run_dir / "state.json")
-        print(json.dumps({key: state.get(key) for key in ("status", "revision", "round", "calls", "artifacts", "error")}, ensure_ascii=True, indent=2))
+        print(json.dumps({key: state.get(key) for key in ("status", "revision", "round", "calls", "artifacts", "error", "plan_id", "strategy_id")}, ensure_ascii=True, indent=2))
         return 0 if state["status"] not in {"FAILED", "EXHAUSTED", "NEEDS_RECONCILIATION"} else 2
     except (ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

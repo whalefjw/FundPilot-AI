@@ -1,0 +1,14 @@
+{
+  "plan": "FP-20261213-9024e570c02a5c15",
+  "strategy": "FP-staged-1-943532a123",
+  "viewports": [
+    1440,
+    390
+  ],
+  "first": 2,
+  "searchableIndustries": 90,
+  "actionsAndPeers": true,
+  "studyDownload": true,
+  "studyStrategies": 14,
+  "issues": []
+}

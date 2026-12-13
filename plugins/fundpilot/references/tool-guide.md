@@ -1,6 +1,6 @@
 # 如何调用计算工具
 
-0.4 正式入口为 start，先阅读 [真实工作流](live-workflow.md)。以下保留第三步的手动交接说明；prepare 默认要求真实请求和封存快照，历史模拟复现必须显式加 --synthetic-demo，不能作为正式入口的回退。
+个人配置使用 personal-report 技能和 report 命令，独立新资金研究使用 start，先阅读 [真实工作流](live-workflow.md)。以下保留第三步的手动交接说明；prepare 默认要求真实请求和封存快照，历史模拟复现必须显式加 --synthetic-demo，不能作为正式入口的回退。
 
 插件已内置 runtime，安装缓存里的路径与源码不同。先定位当前 Skill 的插件根目录 P；不要假定 P 的父目录是用户项目。用户明确选定的 FundPilot 工作区绝对路径记为 W；运行输出使用 W 下全新的 runs 子目录 R。
 

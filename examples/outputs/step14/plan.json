@@ -1,0 +1,176 @@
+{
+  "schema": "fundpilot-plan-1",
+  "strategy_id": "FP-staged-1-943532a123",
+  "strategy": {
+    "version": "staged-1",
+    "policy": "no sales; class shortfalls then pro rata cash; closed or unknown subscriptions stay in cash",
+    "risk": "moderate",
+    "targets": {
+      "domestic_equity": 0.3,
+      "bond": 0.4,
+      "overseas_equity": 0.15,
+      "gold": 0.1,
+      "cash": 0.05
+    },
+    "constraints": {
+      "public_mutual_funds_only": true,
+      "allow_leverage": false,
+      "allow_short_selling": false,
+      "max_single_fund_weight": 0.3
+    },
+    "etf_access": true,
+    "sector_budget": 0.05,
+    "sector_loss_budget": 0.01
+  },
+  "evidence_sha256": "26b8b6e8bd4b38d2affc704e134268c5ca972d5ace9382201a8a6e3a575b59b1",
+  "is_fictional": true,
+  "unit": "CNY cents",
+  "capital": 10000000,
+  "investable_cash": 8000000,
+  "first": 1300000,
+  "remaining": 6700000,
+  "pauses": [],
+  "loss_budget": 1500000,
+  "reviewed_on": "2026-12-13",
+  "market_day": "2026-12-11",
+  "check_date": "2026-12-14",
+  "next_review": "2026-12-21",
+  "funds": {
+    "110020": {
+      "name": "易方达沪深300ETF联接A",
+      "asset": "domestic_equity",
+      "current": 800000,
+      "quota": 1700000,
+      "available": 1700000,
+      "first": 0,
+      "steps": [
+        425000,
+        425000,
+        850000
+      ],
+      "waits": [
+        "上证收复60日线（本期 3,704.93 点）",
+        "沪深300收复60日线（本期 4,152.01 点）",
+        "站上126日线的行业至少 27 个",
+        "尚未连续两期站在各自20期均线上或上方"
+      ],
+      "signal": "hold",
+      "sale_review": 0,
+      "target": 3000000
+    },
+    "006409": {
+      "name": "富国中债-1-3年国开行债券指数A",
+      "asset": "bond",
+      "current": 400000,
+      "quota": 1600000,
+      "available": 1600000,
+      "first": 800000,
+      "steps": [
+        800000,
+        800000
+      ],
+      "waits": [],
+      "signal": "hold",
+      "sale_review": 0,
+      "target": 2000000
+    },
+    "006491": {
+      "name": "南方中债1-3年国开行债券指数A",
+      "asset": "bond",
+      "current": 0,
+      "quota": 2000000,
+      "available": 2000000,
+      "first": 0,
+      "steps": [
+        1000000,
+        1000000
+      ],
+      "waits": [
+        "近5期涨幅超过防追高上限",
+        "高于20期均线太多"
+      ],
+      "signal": "hold",
+      "sale_review": 0,
+      "target": 2000000
+    },
+    "050025": {
+      "name": "博时标普500ETF联接A",
+      "asset": "overseas_equity",
+      "current": 300000,
+      "quota": 1200000,
+      "available": 0,
+      "first": 0,
+      "steps": [
+        300000,
+        300000,
+        600000
+      ],
+      "waits": [
+        "最新披露未对齐市场日期，等净值更新后重算",
+        "接口未同时确认开放申购与赎回",
+        "现有仓位的减仓信号也需用新披露复核",
+        "产品档案未明确开放申购",
+        "尚未连续两期站在各自20期均线上或上方"
+      ],
+      "signal": "hold",
+      "sale_review": 0,
+      "target": 1500000
+    },
+    "002610": {
+      "name": "博时黄金ETF联接A",
+      "asset": "gold",
+      "current": 0,
+      "quota": 1000000,
+      "available": 1000000,
+      "first": 0,
+      "steps": [
+        250000,
+        250000,
+        500000
+      ],
+      "waits": [
+        "尚未连续两期站在各自20期均线上或上方"
+      ],
+      "signal": "hold",
+      "sale_review": 0,
+      "target": 1000000
+    },
+    "000198": {
+      "name": "天弘余额宝货币",
+      "asset": "cash",
+      "current": 0,
+      "quota": 500000,
+      "available": 500000,
+      "first": 500000,
+      "steps": [
+        500000
+      ],
+      "waits": [],
+      "signal": "hold",
+      "sale_review": 0,
+      "target": 500000
+    },
+    "000051": {
+      "name": "华夏沪深300ETF联接A",
+      "asset": "domestic_equity",
+      "current": 500000,
+      "quota": 0,
+      "available": 0,
+      "first": 0,
+      "steps": [],
+      "waits": [
+        "上证收复60日线（本期 3,704.93 点）",
+        "沪深300收复60日线（本期 4,152.01 点）",
+        "站上126日线的行业至少 27 个",
+        "尚未连续两期站在各自20期均线上或上方",
+        "没有可分配的新增额度"
+      ],
+      "signal": "hold",
+      "sale_review": 0,
+      "target": 0
+    }
+  },
+  "reference_study_sha256": "f14240441648131b0fa0006cb57a17d6d141cff7031434f844195a88dfd2f22c",
+  "status": "proposal_only",
+  "plan_id": "FP-20261213-9024e570c02a5c15"
+}

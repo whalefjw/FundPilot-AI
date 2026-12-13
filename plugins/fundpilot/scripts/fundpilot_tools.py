@@ -11,7 +11,7 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["backtest"]:
         from fundpilot.backtest_report import main as backtest
         raise SystemExit(backtest())
-    if len(sys.argv) > 1 and sys.argv[1] in {"profile", "start", "resume", "status", "pause", "cancel", "accept"}:
+    if len(sys.argv) > 1 and sys.argv[1] in {"report", "profile", "start", "resume", "status", "pause", "cancel", "accept"}:
         from fundpilot.controller import main as workflow
         raise SystemExit(workflow(plugin_root=PLUGIN))
     raise SystemExit(main(plugin_root=PLUGIN))
